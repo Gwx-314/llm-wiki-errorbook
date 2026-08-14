@@ -73,6 +73,10 @@ python experiment.py
 
 未配置 API 时自动回退到 bge 语义相似度 + 模态词/话题重叠启发式。
 
+**判定缓存**：LLM 判定结果自动落盘到 `.llm_cache.json`（已 gitignore），
+同一规则对只调用一次 API，之后重跑实验直接读缓存、零消耗；
+不同模型（LLM_MODEL）的判定互不混淆，删除该文件即可强制重判。
+
 ## 实验设计
 
 控制变量法，4 组对比 + 1 个随机 baseline：

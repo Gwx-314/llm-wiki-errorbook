@@ -11,6 +11,7 @@ LLM 工具模块
 """
 
 import os
+import json
 import numpy as np
 
 # ============================================================
@@ -70,6 +71,62 @@ def get_embeddings(texts):
 def cosine_sim(a, b):
     """余弦相似度"""
     return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-8))
+
+
+# ============================================================
+# LLM 判定缓存（避免重复调用，重跑实验零消耗）
+# ============================================================
+
+LLM_CACHE_FILE = os.environ.get("LLM_CACHE_FILE", ".llm_cache.json")
+_llm_cache = {}
+_cache_loaded = False
+
+
+def _load_llm_cache():
+    """加载缓存文件到内存（只加载一次）"""
+    global _cache_loaded
+    if _cache_loaded:
+        return
+    _cache_loaded = True
+    if os.path.exists(LLM_CACHE_FILE):
+        try:
+            with open(LLM_CACHE_FILE, "r", encoding="utf-8") as f:
+                _llm_cache.update(json.load(f))
+            print(f"[LLM] 已加载判定缓存 {len(_llm_cache)} 条")
+        except Exception:
+            pass
+
+
+def _save_llm_cache():
+    """把内存缓存写回文件"""
+    try:
+        with open(LLM_CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump(_llm_cache, f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        print(f"[LLM] 缓存写入失败: {e}")
+
+
+def _cached_llm(kind, key_parts, prompt_builder,
+                system_prompt=None, temperature=0.0, max_tokens=100):
+    """
+    带缓存的 LLM 调用。
+    - kind: 判定类型（redundant/conflict/merge/level）
+    - key_parts: 用于构造缓存键的文本序列（规则对等，顺序无关）
+    - prompt_builder: 生成 prompt 的闭包（命中缓存时不执行）
+    命中缓存直接返回历史结果；未命中则调用 LLM 并落盘。
+    """
+    if not HAS_API:
+        return None
+    _load_llm_cache()
+    key = f"{LLM_MODEL}|{kind}|" + "\u241e".join(sorted(key_parts))
+    if key in _llm_cache:
+        return _llm_cache[key]
+    result = call_llm(prompt_builder(), system_prompt=system_prompt,
+                      temperature=temperature, max_tokens=max_tokens)
+    if result is not None:
+        _llm_cache[key] = result
+        _save_llm_cache()
+    return result
 
 
 # ============================================================
@@ -194,14 +251,16 @@ def check_redundant(text1, text2, sim_threshold=0.65):
       4. 共享领域强词 ≥ 2 个（如 frontmatter+created）→ 冗余
       5. 相似度 ≥ sim_threshold 且话题重叠率 ≥ 0.6 → 冗余
     """
-    # 1. 优先用 LLM
+    # 1. 优先用 LLM（带缓存：同一规则对只判断一次）
     if HAS_API:
-        prompt = (
-            "判断以下两条Wiki编辑规则是否表达相同的约束要求（即是否冗余）。\n"
-            "只需回答\"是\"或\"否\"。\n\n"
-            f"规则1：{text1}\n规则2：{text2}"
-        )
-        result = call_llm(prompt, system_prompt="你是规则分析专家。")
+        def _prompt_redundant():
+            return (
+                "判断以下两条Wiki编辑规则是否表达相同的约束要求（即是否冗余）。\n"
+                "只需回答\"是\"或\"否\"。\n\n"
+                f"规则1：{text1}\n规则2：{text2}"
+            )
+        result = _cached_llm("redundant", [text1, text2], _prompt_redundant,
+                             system_prompt="你是规则分析专家。")
         if result is not None:
             return "是" in result and "否" not in result
 
@@ -249,15 +308,17 @@ def check_conflict(text1, text2):
     判断两条约束是否冲突。
     策略：LLM > 相似度初筛 + 模态反向 + 话题重叠（含子串）
     """
-    # 1. 优先用 LLM
+    # 1. 优先用 LLM（带缓存）
     if HAS_API:
-        prompt = (
-            "判断以下两条Wiki编辑规则是否存在语义冲突"
-            "（一个要求做某事，另一个要求不做或可省略同一件事）。\n"
-            "只需回答\"冲突\"或\"不冲突\"。\n\n"
-            f"规则1：{text1}\n规则2：{text2}"
-        )
-        result = call_llm(prompt, system_prompt="你是规则冲突检测专家。")
+        def _prompt_conflict():
+            return (
+                "判断以下两条Wiki编辑规则是否存在语义冲突"
+                "（一个要求做某事，另一个要求不做或可省略同一件事）。\n"
+                "只需回答\"冲突\"或\"不冲突\"。\n\n"
+                f"规则1：{text1}\n规则2：{text2}"
+            )
+        result = _cached_llm("conflict", [text1, text2], _prompt_conflict,
+                             system_prompt="你是规则冲突检测专家。")
         if result is not None:
             return "冲突" in result and "不冲突" not in result
 
@@ -297,12 +358,14 @@ def merge_texts(texts):
 
     if HAS_API:
         combined = "\n".join(f"规则{i+1}：{t}" for i, t in enumerate(texts))
-        prompt = (
-            "将以下多条Wiki编辑规则合并为一条最完整、最准确的规则，"
-            "保留所有关键信息，去除重复内容：\n\n"
-            f"{combined}\n\n只输出合并后的规则文本。"
-        )
-        result = call_llm(prompt, system_prompt="你是规则合并专家。")
+        def _prompt_merge():
+            return (
+                "将以下多条Wiki编辑规则合并为一条最完整、最准确的规则，"
+                "保留所有关键信息，去除重复内容：\n\n"
+                f"{combined}\n\n只输出合并后的规则文本。"
+            )
+        result = _cached_llm("merge", texts, _prompt_merge,
+                             system_prompt="你是规则合并专家。", max_tokens=300)
         if result:
             return result
 
@@ -318,15 +381,17 @@ def classify_level(text, examples):
         example_text = "\n".join(
             f"[{ex['level']}] {ex['content']}" for ex in examples[:15]
         )
-        prompt = (
-            "判断以下Wiki编辑规则属于哪个层级：\n"
-            "- global：适用于所有页面的通用规则\n"
-            "- domain：适用于特定类型页面（人物、组织、事件等）的规则\n"
-            "- page：适用于特定具体页面的规则\n\n"
-            f"参考示例：\n{example_text}\n\n"
-            f"待分类规则：{text}\n\n只回答 global、domain 或 page。"
-        )
-        result = call_llm(prompt, system_prompt="你是规则分类专家。")
+        def _prompt_level():
+            return (
+                "判断以下Wiki编辑规则属于哪个层级：\n"
+                "- global：适用于所有页面的通用规则\n"
+                "- domain：适用于特定类型页面（人物、组织、事件等）的规则\n"
+                "- page：适用于特定具体页面的规则\n\n"
+                f"参考示例：\n{example_text}\n\n"
+                f"待分类规则：{text}\n\n只回答 global、domain 或 page。"
+            )
+        result = _cached_llm("level", [text], _prompt_level,
+                             system_prompt="你是规则分类专家。")
         if result:
             r = result.strip().lower()
             if r in ("global", "domain", "page"):
