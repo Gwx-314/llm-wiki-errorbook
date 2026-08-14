@@ -1,0 +1,67 @@
+{
+  "n_constraints_original": 36,
+  "tokens_original": 771,
+  "llm_used": false,
+  "D": {
+    "n_constraints": 29,
+    "tokens": 634,
+    "token_reduction": 0.1777,
+    "redundancy": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333
+    }
+  },
+  "C": {
+    "n_constraints": 34,
+    "tokens": 724,
+    "token_reduction": 0.061,
+    "conflict_detected": 4,
+    "conflict_resolved": 2,
+    "conflict_unresolved": 2,
+    "conflict": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8
+    }
+  },
+  "F": {
+    "n_constraints": 27,
+    "tokens": 587,
+    "token_reduction": 0.2387,
+    "constraint_reduction": 0.25,
+    "redundancy": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333
+    },
+    "conflict_detected": 4,
+    "conflict_resolved": 2,
+    "conflict_unresolved": 2,
+    "conflict": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8
+    },
+    "key_coverage": 0.9
+  },
+  "R": {
+    "token_reduction_mean": 0.2494,
+    "token_reduction_std": 0.014,
+    "coverage_mean": 0.744,
+    "coverage_std": 0.0618,
+    "n_runs": 100
+  }
+}
