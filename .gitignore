@@ -25,4 +25,4 @@ venv/
 
 # ============ 敏感配置与 LLM 判定缓存 ============
 .env
-.llm_cache.json
+.llm_cache.*

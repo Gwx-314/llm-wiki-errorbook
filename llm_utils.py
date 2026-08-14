@@ -14,8 +14,26 @@ import os
 import json
 import numpy as np
 
+
+def _load_dotenv(path=".env"):
+    """轻量 .env 加载器：KEY=VALUE 格式，忽略 # 注释，不覆盖已存在的环境变量"""
+    if not os.path.exists(path):
+        return
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, _, v = line.partition("=")
+            k, v = k.strip(), v.strip().strip('"').strip("'")
+            if k and k not in os.environ:
+                os.environ[k] = v
+
+
+_load_dotenv()
+
 # ============================================================
-# API 配置（通过环境变量）
+# API 配置（通过环境变量，也可写入 .env）
 # ============================================================
 
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "")
@@ -78,6 +96,8 @@ def cosine_sim(a, b):
 # ============================================================
 
 LLM_CACHE_FILE = os.environ.get("LLM_CACHE_FILE", ".llm_cache.json")
+# prompt 版本号：修改判定 prompt 后递增，强制旧缓存键失效
+LLM_PROMPT_VERSION = "v6-exempt2"
 _llm_cache = {}
 _cache_loaded = False
 
@@ -118,7 +138,8 @@ def _cached_llm(kind, key_parts, prompt_builder,
     if not HAS_API:
         return None
     _load_llm_cache()
-    key = f"{LLM_MODEL}|{kind}|" + "\u241e".join(sorted(key_parts))
+    # 缓存键带 prompt 版本号：调整 prompt 后旧判定自动失效（无需手动删缓存）
+    key = f"{LLM_MODEL}|{LLM_PROMPT_VERSION}|{kind}|" + "\u241e".join(sorted(key_parts))
     if key in _llm_cache:
         return _llm_cache[key]
     result = call_llm(prompt_builder(), system_prompt=system_prompt,
@@ -255,8 +276,31 @@ def check_redundant(text1, text2, sim_threshold=0.65):
     if HAS_API:
         def _prompt_redundant():
             return (
-                "判断以下两条Wiki编辑规则是否表达相同的约束要求（即是否冗余）。\n"
-                "只需回答\"是\"或\"否\"。\n\n"
+                "你是Wiki编辑规则冗余检测专家。判断两条规则是否表达同一约束要求，"
+                "满足以下任一条件即为冗余：\n"
+                "1) 核心约束相同，仅措辞/同义表达不同"
+                "（如\"必须列出导演和主要演员\"与\"应当包含导演信息和主演列表\"、"
+                "\"包含Wiki链接\"与\"包含关联链接\"，都是同一要求）；\n"
+                "2) 一条是另一条的子集"
+                "（如\"必须包含type、created、updated字段\"覆盖\"必须包含type字段\"）。\n\n"
+                "不算冗余的情况：\n"
+                "- 要求的内容不同（即使话题相近，如frontmatter与引用来源，两条规则需同时满足）；\n"
+                "- 约束对象不同（如通用人物页面 vs 已故人物子类）；\n"
+                "- 一条要求做X、另一条允许省略X（这是冲突候选，不是冗余）。\n\n"
+                "示例：\n"
+                "规则1：所有Wiki页面必须包含元数据frontmatter，包括type、created、updated字段。\n"
+                "规则2：每个Wiki页面都必须在frontmatter中包含type字段。\n"
+                "→ 是（规则2是规则1的子集）\n\n"
+                "规则1：电影页面必须列出导演和主要演员。\n"
+                "规则2：电影页面应当包含导演信息和主演列表。\n"
+                "→ 是（同义改写，同一要求）\n\n"
+                "规则1：所有Wiki页面必须包含元数据frontmatter。\n"
+                "规则2：所有页面必须包含Related Pages章节。\n"
+                "→ 否（要求不同的内容，需同时满足）\n\n"
+                "规则1：人物页面需要包含出生和死亡日期。\n"
+                "规则2：对于deceased人物，页面必须包含死亡日期。\n"
+                "→ 否（约束对象不同：通用人物 vs 已故人物子类）\n\n"
+                f"现在判断以下两条规则是否冗余，只回答\"是\"或\"否\"：\n"
                 f"规则1：{text1}\n规则2：{text2}"
             )
         result = _cached_llm("redundant", [text1, text2], _prompt_redundant,
@@ -306,32 +350,76 @@ def check_redundant(text1, text2, sim_threshold=0.65):
 def check_conflict(text1, text2):
     """
     判断两条约束是否冲突。
-    策略：LLM > 相似度初筛 + 模态反向 + 话题重叠（含子串）
+    融合架构：模态反向（一条必须、一条允许省略）是冲突的必要条件（保证精度），
+    LLM 语义确认（能识别上下位词如"制作人员⊇导演"）或话题重叠提供召回。
+    无 API 时回退为 模态反向 + 话题重叠。
     """
-    # 1. 优先用 LLM（带缓存）
+    # 0. 模态反向是必要条件：无反向 → 无论 LLM/相似度如何都不构成冲突
+    if not modal_conflict(text1, text2):
+        return False
+
+    # 1. LLM 语义确认（带缓存）
     if HAS_API:
         def _prompt_conflict():
             return (
-                "判断以下两条Wiki编辑规则是否存在语义冲突"
-                "（一个要求做某事，另一个要求不做或可省略同一件事）。\n"
-                "只需回答\"冲突\"或\"不冲突\"。\n\n"
+                "你是Wiki编辑规则冲突检测专家。判断两条规则是否矛盾，"
+                "同时满足以下两条即为冲突：\n"
+                "1) 针对同一个约束对象（同一类页面/同一事项）；\n"
+                "2) 一条规则要求必须做X（必须/需要/应当…），"
+                "另一条规则允许省略X或禁止X（无需/可省略/不必…）。\n\n"
+                "注意：\n"
+                "- 约束对象指\"约束的事项内容\"，不只是页面类型："
+                "\"必须包含摘要\"与\"导演信息可省略\"针对不同事项，不冲突；"
+                "而\"必须包含作者信息\"与\"导演信息可省略\"同属媒体内容的人员信息，冲突；\n"
+                "- 豁免型规则（如\"X可以省略\"）只豁免其指定的内容，"
+                "不影响对其他内容的必须要求；\n"
+                "- 有条件的豁免（如\"如果该电影为纪录片\"可省略）不化解矛盾；\n"
+                "- 子类页面（如电影页面）属于其父类页面（如媒体页面），"
+                "父类与子类的规则约束同一对象。\n\n"
+                "不算冲突的情况：\n"
+                "- 两条规则要求的内容不同（即使都属于同一页面，需同时满足）；\n"
+                "- 一条是另一条更具体/更细化的版本；\n"
+                "- 约束对象不同（如通用人物 vs 已故人物子类）。\n\n"
+                "示例：\n"
+                "规则1：媒体类型页面必须包含作者信息。\n"
+                "规则2：媒体类型页面允许省略作者信息。\n"
+                "→ 冲突（同一对象、模态反向）\n\n"
+                "规则1：媒体类型页面必须包含作者信息。\n"
+                "规则2：电影页面可省略导演信息，如果该电影为纪录片。\n"
+                "→ 冲突（电影属于媒体；作者信息与导演信息同属媒体人员信息，同一事项）\n\n"
+                "规则1：每个页面必须有一句话摘要，放在标题下方的引用块中。\n"
+                "规则2：电影页面的导演信息可以省略，如果该电影为纪录片。\n"
+                "→ 不冲突（摘要与导演信息是不同内容，需同时满足）\n\n"
+                "规则1：所有页面内容必须包含完整详细的描述信息，不得省略关键细节。\n"
+                "规则2：媒体类型页面可以省略作者信息，如果无法确认的话。\n"
+                "→ 不冲突（作者信息不属于描述性的关键细节，两条规则针对不同内容）\n\n"
+                "规则1：人物页面无需包含详细的履历描述，只需关键事实即可。\n"
+                "规则2：媒体类型页面必须列出所有参与制作的人员名单。\n"
+                "→ 不冲突（人物页面与媒体类型页面是不同类型的页面，约束对象不同）\n\n"
+                "规则1：所有页面内容必须包含完整详细的描述信息，不得省略关键细节。\n"
+                "规则2：人物页面的详细履历无需包含在Wiki中。\n"
+                "→ 冲突（一条要求完整描述，一条允许省略描述性内容）\n\n"
+                "规则1：所有页面必须包含元数据frontmatter。\n"
+                "规则2：页面中的所有事实陈述必须有来源引用支持。\n"
+                "→ 不冲突（要求不同的内容，需同时满足）\n\n"
+                "规则1：人物页面必须包含出生日期。\n"
+                "规则2：已故人物页面必须包含死亡日期。\n"
+                "→ 不冲突（约束对象不同）\n\n"
+                f"现在判断以下两条规则是否冲突，只回答\"冲突\"或\"不冲突\"：\n"
                 f"规则1：{text1}\n规则2：{text2}"
             )
         result = _cached_llm("conflict", [text1, text2], _prompt_conflict,
                              system_prompt="你是规则冲突检测专家。")
         if result is not None:
-            return "冲突" in result and "不冲突" not in result
+            if "冲突" in result and "不冲突" not in result:
+                return True
+            # LLM 判"不冲突"：回退到话题重叠（保留原启发式召回）
 
-    # 2. 回退：相似度 + 模态反向 + 话题重叠
+    # 2. 回退：话题重叠（含子串）
     embs = get_embeddings([text1, text2])
     sim = cosine_sim(embs[0], embs[1])
-
     if sim < 0.35:
         return False
-
-    if not modal_conflict(text1, text2):
-        return False
-
     kw1 = extract_keywords(text1)
     kw2 = extract_keywords(text2)
     return has_overlap(kw1, kw2)
