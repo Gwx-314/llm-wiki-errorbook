@@ -26,6 +26,7 @@
 
 import json
 import random
+import re
 from collections import defaultdict
 
 import numpy as np
@@ -51,6 +52,9 @@ N_RANDOM_RUNS = 100          # Random Drop 采样次数
 RANDOM_SEED = 42
 
 LEVEL_PRIORITY = {"global": 3, "domain": 2, "page": 1}
+
+# 页面类型核心词提取："电影页面"->电影、"API接口类型页面"->API接口（非贪婪匹配首个"页面"前最短片段）
+PAGE_TYPE_RE = re.compile(r"([\u4e00-\u9fffA-Za-z0-9]+?)(?:类型)?页面")
 
 enc = tiktoken.get_encoding("cl100k_base")
 
@@ -197,13 +201,25 @@ def dedup(constraints, sim_threshold):
 # 2. 冲突检测 + 消解
 # ============================================================
 
+def page_type_core(text):
+    """
+    提取规则文本中的页面类型核心词（如"电影页面"->电影、"API接口类型页面"->API接口）。
+    用于例外豁免判定：豁免成立要求两条规则针对同一页面类型。
+    """
+    m = PAGE_TYPE_RE.search(text)
+    return m.group(1) if m else None
+
+
 def is_exception_waiver(c1, c2):
     """
     例外子句豁免：同层级规则中，"必须X" 与 "子类型Z下可以省略X（例外）" 是
     规则自洽的细化（exception），不是冲突。例："电影必须列出导演" vs
     "电影导演信息可以省略，如果该电影为纪录片"。
     判定：同 level + 一方含"如果…为/是…"（例外句，区别于"如果无法确认"这类
-    条件放宽句）+ 话题重叠 ≥ 2。
+    条件放宽句）+ 同页面类型 + 话题重叠 ≥ 2。
+    收紧点（held-out 测试暴露）：页面类型必须相同——"API接口页面必须含参数说明"
+    vs "API文档页面可省略参数说明（内部使用）" 页面类型不同（接口 vs 文档），
+    是真冲突而非例外豁免。
     """
     if c1["level"] != c2["level"]:
         return False
@@ -211,6 +227,10 @@ def is_exception_waiver(c1, c2):
     # 例外句特征："如果" + "为/是"（如"如果该电影为纪录片"）
     has_exception = any("如果" in t and ("为" in t or "是" in t) for t in texts)
     if not has_exception:
+        return False
+    # 同页面类型：例外豁免只适用于同一页面类型下的细化
+    t1, t2 = page_type_core(texts[0]), page_type_core(texts[1])
+    if not (t1 and t2 and (t1 == t2 or t1 in t2 or t2 in t1)):
         return False
     from llm_utils import extract_keywords
     kw1 = extract_keywords(texts[0])

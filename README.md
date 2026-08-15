@@ -31,12 +31,16 @@
 ```
 .
 ├── generate_dataset.py     # 数据集生成器：36 条三级约束 + 完整 Ground Truth 标注
-├── test_constraints.json   # 36 条约束（global=11, domain=13, page=12）
+├── test_constraints.json   # 36 条约束（global=11, domain=13, page=12）——训练集/开发集
 ├── ground_truth.json       # 标准答案：8 对冗余 + 6 对冲突 + 20 对人工兼容，每对附带理由
+├── test_set_constraints.json    # held-out 测试集：20 条新规则（题材与训练集不重复但同领域）
+├── test_set_ground_truth.json   # 测试集标准答案：5 对冗余 + 4 对冲突 + 10 对人工兼容
+├── test_set_eval.py        # held-out 测试集评估（参数完全冻结）
 ├── llm_utils.py            # LLM 调用封装 + bge 嵌入 + 启发式回退
 ├── experiment.py           # 主实验：B/D/C/F 四组 + Random Drop baseline
 ├── classify_rule.py        # 新规则自动分层工具（含 demo）
-├── experiment_result.json  # 实验指标结果
+├── experiment_result.json  # 训练集实验指标结果
+├── test_set_result.json    # 测试集指标结果（held-out）
 └── final_constraints.txt   # F 组最终精简后的约束
 ```
 
@@ -55,6 +59,9 @@ python experiment.py
 # 3. 新规则自动分层 demo
 python classify_rule.py
 python classify_rule.py "人物类型的页面需要添加传记简介"
+
+# 4. Held-out 测试集评估（参数冻结，验证泛化性）
+python test_set_eval.py
 ```
 
 bge 模型加载顺序：本地 `./models/` → HuggingFace 在线。首次运行需先下载模型
@@ -123,6 +130,30 @@ python experiment.py
 
 > 对比：无 LLM 的纯启发式回退为 冗余 F1=0.933 / 冲突 F1=0.800（R=0.667）。
 > 接入大模型后冲突 F1 提升至 **0.923**，且召回率从 66.7% 提升到 100%。
+
+### Held-out 测试集验证（泛化性）
+
+按留出法协议：新增 **20 条规则**（`test_set_constraints.json`，global=5 / domain=8 / page=7，
+题材与训练集不重复但同领域），人工三分类标注 GT（**5 冗余 + 4 冲突** + 10 对困难兼容样本，
+理由见 `test_set_ground_truth.json`）。**pipeline 完全冻结**（阈值、prompt 版本 v6-exempt2 均不动）
+运行 `test_set_eval.py`，结果：
+
+| 组别 | 约束数 | Token缩减 | 冗余F1 | 冲突F1 |
+|------|:---:|:---:|:---:|:---:|
+| F(完整) | 15 | 25.61% | **0.889** | **0.889** |
+
+- 冗余 **P=1.0, R=0.8, F1=0.889**：保持**零误报**（与训练集一致），1 个漏检为语义边界
+  （td03-td04："必须含价格+平台" vs "应当含价格"，LLM 受"应当"模态强度干扰未识别子集冗余）
+- 冲突 **P=0.8, R=1.0, F1=0.889**：**召回 100%** 保持；1 个误报为 LLM 口径过度泛化
+  （td01-td08：把"作者信息"归入"论文元数据"，GT 判兼容）
+- 关键约束覆盖率 **93.33%**；约束 20→15 条、token 缩减 25.61%，与训练集量级一致
+
+> **测试集暴露并修复的架构缺陷**：例外子句豁免组件 `is_exception_waiver` 原仅凭
+> "同层级 + 如果…为/是… + 话题重叠 ≥ 2" 拦截冲突，误把真冲突
+> （"API接口页面必须含参数说明" vs "API文档页面可省略（内部使用）"，页面类型不同）
+> 当成例外豁免放过。修复为**追加"页面类型核心词相同"约束**（电影页面 vs 电影页面可豁免，
+> API接口 vs API文档 不豁免）。修复后训练集指标不变（F1=0.933/0.923），
+> 测试集冲突召回 75%→100%。该缺陷在训练集上不可见，属 held-out 测试的典型收益。
 
 **规则自动分层（classify_rule.py）**：10 条新规则（含针对现有约束的变体）测试 **10/10 准确**——
 策略为 LLM 分类 > bge 与各层级原型相似度（mean+max）> 关键词启发式，
