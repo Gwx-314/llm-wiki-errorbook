@@ -32,7 +32,7 @@
 .
 ├── generate_dataset.py     # 数据集生成器：36 条三级约束 + 完整 Ground Truth 标注
 ├── test_constraints.json   # 36 条约束（global=11, domain=13, page=12）
-├── ground_truth.json       # 标准答案：8 对冗余 + 6 对冲突 + 理由
+├── ground_truth.json       # 标准答案：8 对冗余 + 6 对冲突 + 20 对人工兼容，每对附带理由
 ├── llm_utils.py            # LLM 调用封装 + bge 嵌入 + 启发式回退
 ├── experiment.py           # 主实验：B/D/C/F 四组 + Random Drop baseline
 ├── classify_rule.py        # 新规则自动分层工具（含 demo）
@@ -123,6 +123,10 @@ python experiment.py
 
 > 对比：无 LLM 的纯启发式回退为 冗余 F1=0.933 / 冲突 F1=0.800（R=0.667）。
 > 接入大模型后冲突 F1 提升至 **0.923**，且召回率从 66.7% 提升到 100%。
+
+**规则自动分层（classify_rule.py）**：10 条新规则（含针对现有约束的变体）测试 **10/10 准确**——
+策略为 LLM 分类 > bge 与各层级原型相似度（mean+max）> 关键词启发式，
+外加具体实体页面修正（英文专名 / "公司、创始人、故居"等实体标记词归为 page）。
 
 ## 备注
 
