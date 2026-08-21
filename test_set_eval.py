@@ -1,21 +1,19 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Held-out 测试集评估
-====================
-方案 A：独立测试集（held-out test set）验证。
+测试集评估（Test Set Evaluation）— 一次性运行
+=============================================
+测试集为全新生成、从未用于调参的数据。此脚本仅在所有参数冻结后运行一次，
+报告最终泛化结果。不允许基于此结果修改阈值、prompt 或任何参数。
 
-与 experiment.py 的唯一区别：数据换成 test_set_constraints.json（20 条新规则，
-题材与训练集不重复但同领域）。pipeline、阈值、prompt 全部冻结：
-  - DEDUP_SIM_THRESHOLD    = 0.60   （与 experiment.py 完全一致）
+数据：test_set_constraints.json（20 条全新规则）
+pipeline、阈值、prompt 与 experiment.py / dev_eval.py 完全一致：
+  - DEDUP_SIM_THRESHOLD    = 0.60
   - CONFLICT_SIM_LOW/HIGH  = 0.35 / 0.90
-  - check_redundant 内部 sim_threshold = 0.65（llm_utils 默认值，未改）
-  - LLM_PROMPT_VERSION     = v6-exempt2（llm_utils 中固定，未改）
-
-不重新调参、不迭代 prompt；GT 为人工三分类标注（5 冗余 / 4 冲突 / 其余兼容）。
+  - LLM_PROMPT_VERSION     = v6-exempt2
 
 输出：
-  test_set_result.json : 测试集指标
+  test_set_result.json : 测试集指标（最终泛化结果）
   test_set_final_constraints.txt : F 组最终约束
 """
 
@@ -31,7 +29,6 @@ from experiment import (
     evaluate_pairs,
     token_count,
     coverage_of,
-    load_data,
 )
 from llm_utils import HAS_API
 
@@ -40,7 +37,6 @@ GT_FILE = "test_set_ground_truth.json"
 
 
 def main():
-    # 1. 加载测试集（替换 load_data 默认文件）
     with open(DATA_FILE, encoding="utf-8") as f:
         constraints = json.load(f)
     with open(GT_FILE, encoding="utf-8") as f:
@@ -49,7 +45,7 @@ def main():
     n_total = len(constraints)
     print(f"[Test Set] {n_total} 条约束 | GT: 冗余 {len(gt['redundant_pairs'])} 对, "
           f"冲突 {len(gt['conflict_pairs'])} 对")
-    print(f"[Test Set] pipeline 已冻结（与训练集实验参数一致）| LLM: "
+    print(f"[Test Set] pipeline 冻结（参数与开发集完全一致）| LLM: "
           f"{'使用 API' if HAS_API else '未配置 API，bge+启发式回退'}")
 
     key_ids = set()
@@ -67,8 +63,9 @@ def main():
             "dedup_sim_threshold": DEDUP_SIM_THRESHOLD,
             "conflict_sim_low": CONFLICT_SIM_LOW,
             "conflict_sim_high": CONFLICT_SIM_HIGH,
-            "llm_prompt_version": "v6-exempt2 (fixed in llm_utils)",
+            "llm_prompt_version": "v6-exempt2 (frozen)",
         },
+        "note": "一次性运行，参数全部冻结，结果为最终泛化指标",
     }
 
     # ---------- D: Dedup-only ----------
@@ -131,7 +128,7 @@ def main():
 
     # ---------- 汇总 ----------
     print("\n" + "=" * 70)
-    print("测试集汇总表（B/D/C/F，参数冻结）")
+    print("测试集汇总表（B/D/C/F，参数冻结，一次性运行）")
     print("=" * 70)
     print(f"{'组别':<8}{'约束数':<8}{'Token':<8}{'Token缩减':<12}{'冗余F1':<10}{'冲突F1':<10}")
     print(f"{'B(原始)':<10}{n_total:<10}{tokens_b:<10}{'0%':<14}{'-':<12}{'-':<12}")

@@ -1,22 +1,102 @@
 [
-  {"id": "tg01", "level": "global", "content": "所有Wiki页面必须包含概述章节，概述置于正文开头"},
-  {"id": "tg02", "level": "global", "content": "每个页面必须在正文开头设置独立的概述章节"},
-  {"id": "tg03", "level": "global", "content": "所有页面中的代码示例必须标注所使用的编程语言"},
-  {"id": "tg04", "level": "global", "content": "页面中出现的表格必须包含表头行"},
-  {"id": "tg05", "level": "global", "content": "所有Wiki页面必须使用Markdown格式编写"},
-  {"id": "td01", "level": "domain", "content": "科研论文类型页面必须包含摘要、关键词和DOI信息"},
-  {"id": "td02", "level": "domain", "content": "学术论文类型页面需要包含摘要和DOI"},
-  {"id": "td03", "level": "domain", "content": "产品类型页面必须包含价格和适用平台"},
-  {"id": "td04", "level": "domain", "content": "产品页面应当包含价格信息"},
-  {"id": "td05", "level": "domain", "content": "API接口类型页面必须包含请求参数说明"},
-  {"id": "td06", "level": "domain", "content": "API文档页面可以省略请求参数说明，如果接口为内部使用"},
-  {"id": "td07", "level": "domain", "content": "学术论文类型页面必须包含全部作者信息"},
-  {"id": "td08", "level": "domain", "content": "期刊文章页面可以省略部分作者信息，如果作者要求匿名"},
-  {"id": "tp01", "level": "page", "content": "深度学习页面必须包含损失函数的定义"},
-  {"id": "tp02", "level": "page", "content": "深度学习页面需要包含损失函数定义和常用优化器"},
-  {"id": "tp03", "level": "page", "content": "《Attention机制》页面必须包含引用其官方仓库的Wiki链接"},
-  {"id": "tp04", "level": "page", "content": "《Attention机制》页面需要包含指向官方仓库的链接"},
-  {"id": "tp05", "level": "page", "content": "产品页面的价格信息可以省略，如果该产品尚未发布"},
-  {"id": "tp06", "level": "page", "content": "食谱类型页面必须包含食材清单"},
-  {"id": "tp07", "level": "page", "content": "旅游景点页面必须包含开放时间"}
+  {
+    "id": "tg01",
+    "level": "global",
+    "content": "所有Wiki页面必须包含导航栏，提供主要章节的跳转链接"
+  },
+  {
+    "id": "tg02",
+    "level": "global",
+    "content": "每个页面需要在末尾添加分类标签"
+  },
+  {
+    "id": "tg03",
+    "level": "global",
+    "content": "所有Wiki页面的导航栏必须包含主要章节链接"
+  },
+  {
+    "id": "tg04",
+    "level": "global",
+    "content": "页面中所有外部链接必须使用完整URL格式"
+  },
+  {
+    "id": "tg05",
+    "level": "global",
+    "content": "每个Wiki页面末尾应当添加分类标签"
+  },
+  {
+    "id": "td01",
+    "level": "domain",
+    "content": "软件工具类型页面必须包含版本号和许可证信息"
+  },
+  {
+    "id": "td02",
+    "level": "domain",
+    "content": "软件工具页面需要包含许可证信息"
+  },
+  {
+    "id": "td03",
+    "level": "domain",
+    "content": "体育赛事类型页面必须包含比赛日期和场地信息"
+  },
+  {
+    "id": "td04",
+    "level": "domain",
+    "content": "游戏作品类型页面必须包含开发者和发行日期"
+  },
+  {
+    "id": "td05",
+    "level": "domain",
+    "content": "游戏作品类型页面可以省略发行日期，如果游戏尚未正式发布"
+  },
+  {
+    "id": "td06",
+    "level": "domain",
+    "content": "电视节目类型页面必须包含播出平台和集数信息"
+  },
+  {
+    "id": "td07",
+    "level": "domain",
+    "content": "编程语言类型页面必须包含安装指南和语法说明"
+  },
+  {
+    "id": "td08",
+    "level": "domain",
+    "content": "电视节目类型页面可以省略集数信息，如果节目仍在连载中"
+  },
+  {
+    "id": "tp01",
+    "level": "page",
+    "content": "曹雪芹页面必须包含其著作《红楼梦》的Wiki链接"
+  },
+  {
+    "id": "tp02",
+    "level": "page",
+    "content": "曹雪芹页面需要包含指向《红楼梦》的关联链接"
+  },
+  {
+    "id": "tp03",
+    "level": "page",
+    "content": "《原神》页面必须包含开发商米哈游的介绍"
+  },
+  {
+    "id": "tp04",
+    "level": "page",
+    "content": "《原神》页面应当包含开发公司米哈游的相关信息"
+  },
+  {
+    "id": "tp05",
+    "level": "page",
+    "content": "2024年巴黎奥运会页面必须包含参赛国家列表"
+  },
+  {
+    "id": "tp06",
+    "level": "page",
+    "content": "Python语言页面必须包含安装指南和基本语法示例"
+  },
+  {
+    "id": "tp07",
+    "level": "page",
+    "content": "游戏作品页面的发行日期无需包含，如果该游戏为测试版"
+  }
 ]

@@ -1,18 +1,19 @@
 {
   "dataset": "test_set_constraints.json",
   "n_constraints_original": 20,
-  "tokens_original": 410,
+  "tokens_original": 464,
   "llm_used": true,
   "frozen_params": {
     "dedup_sim_threshold": 0.6,
     "conflict_sim_low": 0.35,
     "conflict_sim_high": 0.9,
-    "llm_prompt_version": "v6-exempt2 (fixed in llm_utils)"
+    "llm_prompt_version": "v6-exempt2 (frozen)"
   },
+  "note": "一次性运行，参数全部冻结，结果为最终泛化指标",
   "D": {
     "n_constraints": 16,
-    "tokens": 325,
-    "token_reduction": 0.2073,
+    "tokens": 387,
+    "token_reduction": 0.1659,
     "redundancy": {
       "tp": 4,
       "fp": 0,
@@ -24,24 +25,24 @@
   },
   "C": {
     "n_constraints": 19,
-    "tokens": 390,
-    "token_reduction": 0.0488,
-    "conflict_detected": 5,
+    "tokens": 438,
+    "token_reduction": 0.056,
+    "conflict_detected": 6,
     "conflict_resolved": 1,
     "conflict_unresolved": 3,
     "conflict": {
-      "tp": 4,
-      "fp": 1,
+      "tp": 3,
+      "fp": 3,
       "fn": 0,
-      "precision": 0.8,
+      "precision": 0.5,
       "recall": 1.0,
-      "f1": 0.8889
+      "f1": 0.6667
     }
   },
   "F": {
     "n_constraints": 15,
-    "tokens": 305,
-    "token_reduction": 0.2561,
+    "tokens": 361,
+    "token_reduction": 0.222,
     "constraint_reduction": 0.25,
     "redundancy": {
       "tp": 4,
@@ -51,16 +52,16 @@
       "recall": 0.8,
       "f1": 0.8889
     },
-    "conflict_detected": 5,
+    "conflict_detected": 6,
     "conflict_resolved": 1,
     "conflict_unresolved": 3,
     "conflict": {
-      "tp": 4,
-      "fp": 1,
+      "tp": 3,
+      "fp": 3,
       "fn": 0,
-      "precision": 0.8,
+      "precision": 0.5,
       "recall": 1.0,
-      "f1": 0.8889
+      "f1": 0.6667
     },
     "key_coverage": 0.9333
   }
