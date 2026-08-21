@@ -1,0 +1,72 @@
+[
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "NEB",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task01_NEB.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "NEB",
+    "constraint_id": "g02",
+    "constraint_text": "每个页面必须有一句话摘要，放在标题下方的引用块中",
+    "method": "blockquote",
+    "evidence": "No blockquote found (expected > summary text)",
+    "wiki_page_file": "task01_NEB.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "NEB",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如出生年份1339、出生地Lectoure、父亲Ernest I、继位年份1371、婚姻对象Jeanne de Périgord、子女John VI、死亡日期和地点等）均未提供具体、可验证的来源引用。唯一的“References”部分仅写有“Original source data provided for this page.”，这不是有效的来源引用，无法支持页面中的事实陈述。因此，页面违反“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task01_NEB.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "NEB",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task01_NEB.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "NEB",
+    "constraint_id": "d01",
+    "constraint_text": "人物类型页面必须包含Key Facts章节，列出出生日期、国籍等关键事实。",
+    "method": "key-facts-section",
+    "evidence": "No Key Facts section found",
+    "wiki_page_file": "task01_NEB.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "NEB",
+    "constraint_id": "g04",
+    "constraint_text": "Wiki链接必须使用双方括号格式，如[[page_name]]",
+    "method": "wiki-links",
+    "evidence": "No [[...]] wiki links found",
+    "wiki_page_file": "task02_NEB.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "NEB",
+    "constraint_id": "g10",
+    "constraint_text": "所有Wiki页面的标题必须与文件名保持一致",
+    "method": "title-filename",
+    "evidence": "Title 'Symphony No. 5' does not match filename 'Symphony_No_5'",
+    "wiki_page_file": "task08_NEB.md"
+  }
+]

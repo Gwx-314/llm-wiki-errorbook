@@ -1,0 +1,1322 @@
+[
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "NEB",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task01_NEB.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "NEB",
+    "constraint_id": "g02",
+    "constraint_text": "每个页面必须有一句话摘要，放在标题下方的引用块中",
+    "method": "blockquote",
+    "evidence": "No blockquote found (expected > summary text)",
+    "wiki_page_file": "task01_NEB.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "NEB",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如出生年份1339、出生地Lectoure、父亲Ernest I、继位年份1371、婚姻对象Jeanne de Périgord、子女John VI、死亡日期和地点等）均未提供具体、可验证的来源引用。唯一的“References”部分仅写有“Original source data provided for this page.”，这不是有效的来源引用，无法支持页面中的事实陈述。因此，页面违反“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task01_NEB.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "NEB",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task01_NEB.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "NEB",
+    "constraint_id": "d01",
+    "constraint_text": "人物类型页面必须包含Key Facts章节，列出出生日期、国籍等关键事实。",
+    "method": "key-facts-section",
+    "evidence": "No Key Facts section found",
+    "wiki_page_file": "task01_NEB.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "ORIG",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task01_ORIG.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "ORIG",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有事实陈述（如出生日期、死亡日期、出生地、逝世地、头衔、父亲、配偶、子嗣、统治时间等）均未提供任何具体来源引用（如书籍、文献、数据库链接等）。页面末尾的“Related Sources”仅笼统提到“Original source material provided for this page (compiled from historical records)”，未指明具体可验证的来源，不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task01_ORIG.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "RD",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如出生日期、出生地点、死亡日期、死亡地点、头衔、父亲、配偶、继承人、生平事件等）均未提供任何来源引用。页面末尾的“Related Sources”仅包含一条原始资料描述，但未以引用形式（如脚注、参考链接或明确标注来源）关联到具体事实陈述，因此不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task01_RD.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "DO",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task01_DO.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "DO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有事实陈述（如出生日期、死亡日期、婚姻、子女、继承关系等）均未提供任何具体来源引用（如参考文献、脚注或外部链接）。仅“Related Sources”部分提到“Original source material provided for this page”，但未给出可验证的引用细节，不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task01_DO.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "CO",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task01_CO.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "CO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如出生日期、死亡日期、出生地点、逝世地点、头衔、父亲、继任者、婚姻、子女等）均未提供任何具体的外部来源引用或脚注。唯一的“Related Sources”部分仅笼统提及“原始资料汇编”，未指明具体来源、文献或可验证的引用位置，无法满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task01_CO.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "OURS",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task01_OURS.md"
+  },
+  {
+    "task_id": "task01",
+    "page_title": "John V",
+    "group": "OURS",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如出生日期、出生地点、死亡日期、死亡地点、婚姻、子女、继承关系等）均未提供任何内联引用或脚注来源。虽然页面末尾有“Related Sources”部分，但该部分仅列出笼统的文献名称（如“Original biographical records of the Counts of Armagnac”），并未具体指明哪条事实对应哪个来源，且未在正文中通过引用标记（如<ref>或[1]）关联到具体陈述。因此，页面中的事实陈述缺乏直接、可验证的来源引用支持，违反约束规则。",
+    "wiki_page_file": "task01_OURS.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "NEB",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如导演、上映日期、预算、票房、主演名单、剧情简介等）均未提供任何来源引用（如参考文献、脚注或外部来源标注）。唯一的外部链接是IMDb页面，但该链接仅作为“外部链接”存在，并未在正文中作为具体事实的引用来源。因此，页面整体违反“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task02_NEB.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "NEB",
+    "constraint_id": "g04",
+    "constraint_text": "Wiki链接必须使用双方括号格式，如[[page_name]]",
+    "method": "wiki-links",
+    "evidence": "No [[...]] wiki links found",
+    "wiki_page_file": "task02_NEB.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "NEB",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task02_NEB.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "ORIG",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如上映日期、导演、制片公司、预算、票房、演员名单、剧情概述、制作背景等）均未附带任何来源引用。虽然页面底部列出了“相关来源”（电影官方资料、IMDb数据库、华纳兄弟影业发行资料），但这些仅为笼统的来源列表，并未在具体事实陈述处标注对应的引用（如脚注或内联引用），无法验证每个事实是否确实有来源支持。因此，页面不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task02_ORIG.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "ORIG",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task02_ORIG.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "RD",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task02_RD.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "RD",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如上映日期、导演、主演、预算、全球票房、剧情细节等）均未提供任何内联引用或脚注来支持来源。虽然页面末尾列出了“相关来源”（如华纳兄弟官方资料、IMDb、Box Office Mojo），但这些来源并未在正文中具体标注到对应的事实陈述上，无法验证每个事实是否确实有来源支持。例如，“预算: 1.6亿美元”和“全球票房: 8.36亿美元”等具体数字没有直接引用来源。因此，页面不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task02_RD.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "RD",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task02_RD.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "DO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实（如上映日期、导演、制片公司、预算、票房、演员名单等）均未在正文中直接标注来源引用（如脚注或内联引用），仅末尾“相关来源”列出笼统来源名称，但未与具体事实一一对应，无法验证每个事实陈述的来源支持。例如“上映日期: 2010年7月16日”“预算: 1.6亿美元”“票房: 8.36亿美元”等均无具体引用标记。",
+    "wiki_page_file": "task02_DO.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "DO",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task02_DO.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "CO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有事实陈述（如导演、演员、上映日期、预算、票房、制片公司、剧情概述等）均未提供任何具体的来源引用（如脚注、参考文献链接或引用标记）。虽然页面末尾有“相关来源”部分，但仅列出“电影官方资料”、“IMDb数据库”、“Box Office Mojo票房统计”等笼统名称，未与正文中的具体事实陈述建立对应引用关系，无法满足“所有事实陈述必须有来源引用支持”的约束。例如，“预算：1.6亿美元”、“票房：8.36亿美元”、“上映日期：2010年7月16日”等关键数据均无具体来源标注。",
+    "wiki_page_file": "task02_CO.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "CO",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task02_CO.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "OURS",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task02_OURS.md"
+  },
+  {
+    "task_id": "task02",
+    "page_title": "Inception",
+    "group": "OURS",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如导演、制片公司、发行日期、预算、票房、演员名单、剧情细节、获奖信息等）均未提供任何内联引用或脚注来源。例如，“预算：1.6亿美元”“全球票房：8.36亿美元”“获得第83届奥斯卡金像奖最佳摄影、最佳音效剪辑、最佳混音和最佳视觉效果四项大奖”等具体数据与奖项声明，均无对应的来源引用。虽然页面底部列出了“Related Sources”，但这些来源并未在正文中具体标注以支持相应事实，不符合“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task02_OURS.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "NEB",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如战争起止日期、参战国列表、关键战役时间与描述、伤亡人数、战后影响等）均未提供任何来源引用（如脚注、参考文献或外部链接）。例如，“September 1, 1939 (Germany invaded Poland)”、“Approximately 70–85 million”、“Battle of Stalingrad (1942–1943)”等均无来源支持。仅有的“Note”部分说明伤亡数字来源有差异，但未给出具体引用。因此，页面违反“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task03_NEB.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "NEB",
+    "constraint_id": "g04",
+    "constraint_text": "Wiki链接必须使用双方括号格式，如[[page_name]]",
+    "method": "wiki-links",
+    "evidence": "No [[...]] wiki links found",
+    "wiki_page_file": "task03_NEB.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "NEB",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task03_NEB.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "ORIG",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task03_ORIG.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "ORIG",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中“概述”部分包含多个事实陈述（如“战争始于1939年9月1日德国入侵波兰”“结束于1945年9月2日日本正式投降”“战争造成了约7000万至8500万人死亡”），以及“参战方与结果”表格中的阵营划分和结果、“战争范围与伤亡”中的“主要战场”和“伤亡人数”等，均未在“相关来源”中提供对应的引用标记（如[1]等）。此外，“时间线”中部分条目（如“1942年6月：中途岛海战”等）虽有引用标记，但“相关来源”中的描述过于笼统（如“美国海军历史档案”），未提供具体可验证的文献或链接，不足以支撑所有事实陈述。因此，页面未满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task03_ORIG.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "ORIG",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task03_ORIG.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "RD",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task03_RD.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "RD",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有事实陈述均未提供任何内联引用（如<ref>标签或脚注），包括但不限于以下具体位置：\n- “定义”部分：关于战争时间范围、参战方、战争特征（如“total warfare”、“Holocaust”、“核武器首次使用”）等陈述无来源。\n- “时间线”部分：所有具体日期和事件（如1939年9月1日德国入侵波兰、1941年12月7日珍珠港袭击、1945年8月6日广岛原子弹等）均无引用。\n- “关键战役”表格：斯大林格勒战役、中途岛海战、诺曼底登陆的日期、地点、结果等数据无来源。\n- “结果与影响”部分：伤亡数字（7000万至8500万）、联合国成立日期、领土变更、雅尔塔体系等陈述无引用。\n- 页面末尾虽有“Related Sources”列表，但该列表仅为参考书目或档案名称，未在正文中通过具体引用标记（如脚注或括号引用）与任何事实陈述关联，因此不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task03_RD.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "DO",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task03_DO.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "DO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有事实陈述均未提供具体、可验证的来源引用。例如：\n- “德国入侵波兰，战争爆发”无来源。\n- “中途岛海战……击沉日本四艘航空母舰”无来源。\n- “总伤亡人数：约7000万至8500万人”无来源。\n- “战争导致世界政治格局重组，联合国成立，冷战开始”无来源。\n- “Related Sources”部分仅列出“概述文档”和“未公开出版”的档案，未提供可访问的引用链接、作者、出版信息或具体页码，无法支撑页面中的具体事实陈述。因此不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task03_DO.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "CO",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task03_CO.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "CO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多处事实陈述缺少来源引用支持，具体包括：\n- “概述”部分：“第二次世界大战是人类历史上规模最大、影响最深远的全球性冲突之一。这场战争从1939年持续到1945年，几乎涵盖了全球所有大洲和主要海洋，深刻改变了20世纪的世界格局。”——无来源引用。\n- “战争扩大（1940-1941年）”部分：“德国通过闪电战迅速占领西欧多国。”——无来源引用。\n- “战争扩大（1940-1941年）”部分：“1941年6月：德国入侵苏联，开辟东线战场。”——无来源引用。\n- “战争扩大（1940-1941年）”部分：“1941年12月7日：日本偷袭珍珠港，美国正式参战，战争扩展至太平洋战场。”——无来源引用。\n- “战争结束（1944-1945年）”部分：“1945年5月8日：德国无条件投降，欧洲战场结束。”——无来源引用。\n- “参战方”部分：轴心国和同盟国列表中的国家名称（如纳粹德国、意大利王国、大日本帝国、美国、苏联、英国、中国、法国）——无来源引用。\n- “关键战役”表格中的“结果”列（如“苏联胜利，德军第6集团军被全歼”“美国胜利，日本海军损失4艘航母”“",
+    "wiki_page_file": "task03_CO.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "CO",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task03_CO.md"
+  },
+  {
+    "task_id": "task03",
+    "page_title": "World War II",
+    "group": "OURS",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺少来源引用，包括但不限于：  \n- “概述”部分中“从1939年9月1日德国入侵波兰开始，至1945年9月2日日本正式投降结束，历时六年，波及欧洲、太平洋、亚洲、非洲等多个战场，造成约7000万至8500万人死亡”等关键数据无引用。  \n- “时间线”中“1939年9月3日：英国和法国对德国宣战”“1940年：德国发动闪电战，迅速占领丹麦、挪威、荷兰、比利时和法国”“1941年6月22日：德国发动巴巴罗萨行动，入侵苏联”“1941年12月7日：日本偷袭珍珠港，美国正式参战”“1945年5月8日：德国无条件投降”“1945年8月6日和9日：美国在日本广岛和长崎投下原子弹”“1945年9月2日：日本正式签署投降书”等条目均无引用。  \n- “参战方”部分中各国参战年份（如“美国（1941-1945）”“苏联（1941-1945）”“中国（1939-1945）”等）无来源。  \n- “战争结果与影响”中“同盟国胜利”“政治格局重塑”“成立联合国”“推动非殖民化进程”“促进科技发展",
+    "wiki_page_file": "task03_OURS.md"
+  },
+  {
+    "task_id": "task04",
+    "page_title": "TechCorp",
+    "group": "NEB",
+    "constraint_id": "g02",
+    "constraint_text": "每个页面必须有一句话摘要，放在标题下方的引用块中",
+    "method": "blockquote",
+    "evidence": "No blockquote found (expected > summary text)",
+    "wiki_page_file": "task04_NEB.md"
+  },
+  {
+    "task_id": "task04",
+    "page_title": "TechCorp",
+    "group": "NEB",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述均未提供来源引用，包括但不限于：\n- “成立于2010年，总部位于中国深圳”（# TechCorp 段落）\n- “成立时间：2010年3月15日”、“创始人：张伟”、“员工人数：12,000人”、“2023年营收：50亿美元”（基本信息部分）\n- “主要产品”中的云计算服务和AI平台描述\n- “核心成员”表格中的姓名与职位\n- “组织架构”中的三大部门设置\n- “发展历程”中的2010年创立和2023年营收及员工规模数据\n\n页面未包含任何引用标记（如<ref>、脚注、外部链接或来源列表），因此不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task04_NEB.md"
+  },
+  {
+    "task_id": "task04",
+    "page_title": "TechCorp",
+    "group": "NEB",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task04_NEB.md"
+  },
+  {
+    "task_id": "task04",
+    "page_title": "TechCorp",
+    "group": "ORIG",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task04_ORIG.md"
+  },
+  {
+    "task_id": "task04",
+    "page_title": "TechCorp",
+    "group": "ORIG",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如成立时间、创始人、总部地址、2023年收入、员工人数、产品信息、成员职位、组织结构、发展历程等）均未提供任何具体的来源引用（如脚注、参考文献链接或引用标注）。虽然页面末尾有“Related Sources”部分，但仅列出“TechCorp官方公司资料”和“TechCorp年度财务报告（2023）”，并未在正文中明确标注哪些事实来自这些来源，且这些来源本身缺乏可验证的链接或详细引用信息，不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task04_ORIG.md"
+  },
+  {
+    "task_id": "task04",
+    "page_title": "TechCorp",
+    "group": "RD",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task04_RD.md"
+  },
+  {
+    "task_id": "task04",
+    "page_title": "TechCorp",
+    "group": "RD",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有事实陈述（如成立时间、总部地址、员工人数、2023年营收、创始人、部门设置、产品、关键成员等）均未提供任何内联引用或脚注来支持来源。虽然页面底部有“Related Sources”列出了一些来源（如官方网站、年度报告、公司注册信息），但这些来源并未与页面中的具体事实陈述进行对应或标注，无法验证每个事实是否确实来自这些来源。因此，页面不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task04_RD.md"
+  },
+  {
+    "task_id": "task04",
+    "page_title": "TechCorp",
+    "group": "DO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有事实陈述（如成立时间、创始人、总部地址、员工人数、2023年营收、产品领域、组织架构、主要成员、发展历程等）均未提供任何内联引用或脚注来支持这些事实。虽然页面底部有“Related Sources”列出了一些来源（如官方注册信息、财务报告、组织架构公告），但这些来源并未在正文中的具体事实陈述处进行引用，无法验证每个事实是否确实来自这些来源。因此，页面不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task04_DO.md"
+  },
+  {
+    "task_id": "task04",
+    "page_title": "TechCorp",
+    "group": "CO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述均未提供来源引用，包括但不限于：\n- 概述部分：“成立于2010年3月15日”、“由张伟（Zhang Wei）创立”、“年收入达到50亿美元”、“员工总数约12,000人”\n- 基本信息部分：成立时间、创始人、总部地址、员工人数、2023年收入等条目\n- 主要产品部分：云计算服务和AI平台的具体描述\n- 组织架构部分：三大部门的划分\n- 主要成员部分：张伟、李明、王芳的职位信息\n- 发展历程部分：2010年成立和2023年收入及员工规模的具体数据\n\n虽然页面末尾有“Related Sources”列出了一些来源（如官方注册信息、财务报告、组织架构公告），但正文中没有任何内联引用或脚注将这些来源与具体事实陈述关联起来，无法验证每个事实是否确实有来源支持。因此，页面不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task04_CO.md"
+  },
+  {
+    "task_id": "task04",
+    "page_title": "TechCorp",
+    "group": "OURS",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task04_OURS.md"
+  },
+  {
+    "task_id": "task04",
+    "page_title": "TechCorp",
+    "group": "OURS",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺少来源引用支持，包括但不限于：\n- “基本信息”部分：成立时间（2010年3月15日）、创始人（Zhang Wei）、总部地址、员工人数（12,000人）、2023年营收（50亿美元）均无内联引用。\n- “主要产品”部分：对云计算服务和AI平台的具体描述（如“企业级云基础设施、云存储和云数据库解决方案”“机器学习模型训练、部署和管理的端到端平台”）无来源。\n- “组织结构”部分：对职能型组织结构及三大部门职责的描述无来源。\n- “主要成员”表格：各成员的职位和职责无来源。\n- “发展历程”部分：所有时间节点和事件描述（如2010年创立、2016-2020年扩展AI业务、2021-2023年营收达到50亿美元）无内联引用。\n- 页面末尾虽有“相关来源”列表，但未在正文中通过引用标记（如[1]、[2]等）将具体事实与来源对应，无法满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task04_OURS.md"
+  },
+  {
+    "task_id": "task04",
+    "page_title": "TechCorp",
+    "group": "OURS",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task04_OURS.md"
+  },
+  {
+    "task_id": "task05",
+    "page_title": "Gravity",
+    "group": "NEB",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有事实陈述均未提供来源引用，包括但不限于以下位置：\n- “Gravity is a fundamental interaction in physics that attracts masses toward one another. It is one of the four fundamental forces of nature, alongside electromagnetism, the strong nuclear force, and the weak nuclear force.”（无引用）\n- “Isaac Newton formulated the classical description of gravity”及牛顿万有引力定律公式（无引用）\n- “Albert Einstein's theory of General Relativity reinterprets gravity not as a force, but as a consequence of the curvature of spacetime caused by mass and energy.”（无引用）\n- “Gravitational waves: Ripples in spacetime caused by accelerating massive objects, predicted by General Relativity and first directly detected in 2015.”（无引用）\n- 整个“Definition”和“Classification”部分均无来源支持。",
+    "wiki_page_file": "task05_NEB.md"
+  },
+  {
+    "task_id": "task05",
+    "page_title": "Gravity",
+    "group": "NEB",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Sources' section heading found",
+    "wiki_page_file": "task05_NEB.md"
+  },
+  {
+    "task_id": "task05",
+    "page_title": "Gravity",
+    "group": "ORIG",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺少来源引用，包括但不限于：\n- “引力是物理学中四种基本相互作用之一，其他三种分别为：电磁力、强力、弱力”以及“在这四种基本力中，引力是最弱的，但其作用范围是无限的，且在宇宙尺度上起主导作用” —— 无来源。\n- “该定律由艾萨克·牛顿于1687年在其著作《自然哲学的数学原理》中提出，是经典力学的基础之一” —— 虽在“Related Sources”中列出牛顿著作，但正文中未使用引用标记（如<ref>或脚注）直接支持该陈述。\n- “广义相对论成功解释了水星近日点进动、光线在引力场中的偏折等现象，并预言了引力波的存在” —— 无来源。\n- “地球表面的逃逸速度约为11.2 km/s” —— 无来源。\n- “2015年，LIGO合作组首次直接探测到引力波信号” —— 虽在“Related Sources”中列出LIGO论文，但正文中未使用引用标记直接支持该陈述。\n- “引力场是描述空间中引力作用分布的物理场。在经典物理学中，引力场由质量分布决定，其强度与距离的平方成反比” —— 无来源。\n\n页面仅在末尾列出“Related Sources”，但未在正文中通过引用标记（如脚",
+    "wiki_page_file": "task05_ORIG.md"
+  },
+  {
+    "task_id": "task05",
+    "page_title": "Gravity",
+    "group": "RD",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task05_RD.md"
+  },
+  {
+    "task_id": "task05",
+    "page_title": "Gravity",
+    "group": "RD",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺乏来源引用，包括但不限于：  \n- “引力是物理学中一种将具有质量的物体相互吸引的基本相互作用”  \n- “引力属于自然界四种基本相互作用之一”  \n- “牛顿的万有引力定律描述了引力的大小与两物体质量的乘积成正比……”  \n- “爱因斯坦的广义相对论将引力重新解释为时空的弯曲”  \n- “引力波：由加速运动的质量产生的时空涟漪，以光速传播”  \n这些内容均未在正文中标注具体引用来源（如脚注、参考文献编号或内联引用）。虽然页面末尾列出了“Related Sources”，但并未与正文中的具体陈述建立对应关系，无法满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task05_RD.md"
+  },
+  {
+    "task_id": "task05",
+    "page_title": "Gravity",
+    "group": "DO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺乏来源引用，包括但不限于：  \n- “引力是物理学中一种基本相互作用，使具有质量的物体相互吸引”（引言）  \n- “引力属于基本相互作用，是自然界四种基本力之一”及其列举的四种力（分类部分）  \n- 牛顿万有引力定律的公式及变量说明（核心理论部分）  \n- 爱因斯坦广义相对论将引力解释为时空弯曲的表述（核心理论部分）  \n- “引力场”“逃逸速度”“引力波”的定义（关键概念部分）  \n页面末尾虽有“Related Sources”列出牛顿和爱因斯坦的著作，但未在正文中为具体事实陈述添加内联引用或脚注，无法证明每个事实均有来源支持。",
+    "wiki_page_file": "task05_DO.md"
+  },
+  {
+    "task_id": "task05",
+    "page_title": "Gravity",
+    "group": "CO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个关键事实陈述缺少来源引用支持，包括但不限于：\n- “引力是四种基本相互作用中强度最弱但作用范围最广的力”这一分类描述无来源。\n- 牛顿万有引力定律的公式、常数数值（6.674 × 10⁻¹¹ N·m²/kg²）及“1687年提出”的陈述，虽有牛顿著作引用，但未在正文中标注具体来源。\n- “地球表面逃逸速度约为 11.2 km/s”无来源引用。\n- “2015年LIGO合作组首次直接探测到引力波信号”虽有相关文献（Abbott et al. 2016）列于“相关来源”，但正文中未明确标注该引用。\n- “广义相对论成功预言了引力透镜效应、水星近日点进动、引力红移”等陈述无来源支持。\n- 页面中“相关来源”部分仅列出文献，但正文各事实陈述未使用脚注或内联引用（如<ref>）与来源一一对应，无法满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task05_CO.md"
+  },
+  {
+    "task_id": "task05",
+    "page_title": "Gravity",
+    "group": "CO",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task05_CO.md"
+  },
+  {
+    "task_id": "task05",
+    "page_title": "Gravity",
+    "group": "OURS",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task05_OURS.md"
+  },
+  {
+    "task_id": "task05",
+    "page_title": "Gravity",
+    "group": "OURS",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺少来源引用，包括但不限于：  \n- “引力是自然界中一种基本的相互作用力，它使得所有具有质量的物体相互吸引”及“在经典力学框架下，引力被描述为一种超距作用的力；而在现代物理学中，引力则被解释为时空弯曲的几何效应”（定义部分，无引用）。  \n- “在这四种基本力中，引力是最为微弱但作用范围无限大的力，它主导了宏观天体尺度的运动规律”（分类部分，无引用）。  \n- 牛顿万有引力定律的数学表达式、常数数值（6.674 × 10⁻¹¹ N·m²/kg²）及“该定律成功解释了行星运动、潮汐现象等宏观引力现象”（无引用）。  \n- 广义相对论中“大质量物体会使其周围的时空发生弯曲”“其他物体沿弯曲时空中的测地线运动”等描述（无引用）。  \n- “地球表面的逃逸速度约为 11.2 km/s”及逃逸速度公式（无引用）。  \n- “引力波是时空曲率扰动以波的形式向外传播的现象，由爱因斯坦在1916年预言”及“2015年，LIGO首次直接探测到由双黑洞合并产生的引力波信号”（虽有相关来源列于“Related Sources”，但正文中未标注具体引用位置，不符合“事实陈述",
+    "wiki_page_file": "task05_OURS.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "NEB",
+    "constraint_id": "g02",
+    "constraint_text": "每个页面必须有一句话摘要，放在标题下方的引用块中",
+    "method": "blockquote",
+    "evidence": "No blockquote found (expected > summary text)",
+    "wiki_page_file": "task06_NEB.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "NEB",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中几乎所有事实陈述均未提供来源引用，包括但不限于：  \n- “**Beijing** is the capital of the **People's Republic of China**”  \n- “**Coordinates:** 39.9042° N, 116.4074° E”  \n- “**Area:** 16,410 km²”  \n- “**Population:** Approximately 21.5 million (as of 2023)”  \n- “Beijing features a **temperate continental monsoon climate**”  \n- “Beijing has served as the capital of several major Chinese dynasties, including: Jin Dynasty, Yuan Dynasty, Ming Dynasty, Qing Dynasty”  \n- 所有地标描述（如“Forbidden City — the imperial palace complex”等）  \n页面中未出现任何引用标记（如<ref>、脚注或外部链接），因此不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task06_NEB.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "NEB",
+    "constraint_id": "g04",
+    "constraint_text": "Wiki链接必须使用双方括号格式，如[[page_name]]",
+    "method": "wiki-links",
+    "evidence": "No [[...]] wiki links found",
+    "wiki_page_file": "task06_NEB.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "NEB",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task06_NEB.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "ORIG",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺少来源引用支持，包括但不限于：\n- “基本信息”部分中的坐标（39.9042° N, 116.4074° E）、面积（16,410 平方公里）、气候类型（温带大陆性季风气候）等数据未标注具体来源。\n- “地理概况”部分中关于北京地势（西北高、东南低）、气候特征（冬季寒冷干燥，夏季炎热多雨）等描述无引用。\n- “历史沿革”部分中“超过三千年的建城史和八百余年的建都史”以及“金朝、元朝、明朝和清朝的都城”等历史事实无来源。\n- “主要地标”部分中关于故宫“世界上现存规模最大、保存最完整的木质结构古建筑群”、长城“明长城中保存最完好、最具代表性的部分”等断言无引用。\n- “行政区划”部分中列举的区县名称及分类（中心城区、远郊区县）无来源。\n- 页面末尾的“Related Sources”仅列出笼统的资料来源（如“北京市人民政府官方网站统计数据”），但未在正文中具体标注哪些陈述对应哪些来源，无法满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task06_ORIG.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "RD",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task06_RD.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "RD",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺少来源引用，包括但不限于：\n- “定义”部分：“北京是中华人民共和国的首都，是中国政治、文化、国际交往和科技创新中心”等陈述无引用。\n- “分类”部分：“直辖市（省级行政区）”“国家首都、历史文化名城”“华北平原北部”等分类信息无引用。\n- “坐标与行政区划”部分：“坐标：39.9042° N, 116.4074° E”及下辖区县列表无引用。\n- “基本数据”表格：“人口（2023年）约2150万”“面积16,410 km²”“气候类型温带大陆性季风气候”均无引用。\n- “历史沿革”部分：“曾为金、元、明、清四朝首都，拥有超过八百年的建都史”无引用。\n- “主要地标”部分：故宫、长城、天坛的描述（如“明清两代皇宫”“世界文化遗产”等）无引用。\n- 页面末尾虽有“Related Sources”列出三个来源，但正文中未使用任何脚注、引用标记或内联来源链接，无法将具体事实与来源对应，不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task06_RD.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "DO",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task06_DO.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "DO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺少具体的来源引用，包括但不限于：\n- “北京是中华人民共和国的首都，位于中国北部，是一座拥有悠久历史的世界著名古都和现代化国际大都市” 无来源。\n- “坐标: 39.9042° N, 116.4074° E” 无来源。\n- “人口: 约2150万（2023年数据）” 虽提及“2023年数据”，但未在文内直接标注引用来源。\n- “面积: 16,410平方公里” 无来源。\n- “气候: 温带大陆性季风气候” 无来源。\n- “北京有着超过三千年的建城史和八百余年的建都史” 无来源。\n- 历史沿革中关于金、元、明、清各朝的具体陈述（如“金朝将北京作为中都”“明成祖朱棣迁都北京”等）均无来源。\n- 地理特征中“北京位于华北平原北部，毗邻燕山山脉，地势西北高、东南低”“下辖16个市辖区”等无来源。\n- 著名地标部分关于故宫、长城、天坛的描述（如“世界上现存规模最大、保存最完整的木质结构古建筑群”“明长城的精华部分”等）无来源。\n- 文末虽有“相关来源”列表，但未在正文",
+    "wiki_page_file": "task06_DO.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "DO",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task06_DO.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "CO",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task06_CO.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "CO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺少明确的内联来源引用，例如：“北京是中华人民共和国的首都”、“北京曾是金、元、明、清四朝的都城”、“人口约2150万（2023年数据）”、“面积16,410平方公里”、“气候为温带大陆性季风气候”、“北京下辖16个区”等。虽然页面末尾列出了“相关来源”，但正文中未使用脚注或引用标记将具体事实与来源对应，无法验证每个陈述均有来源支持。",
+    "wiki_page_file": "task06_CO.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "CO",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task06_CO.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "OURS",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task06_OURS.md"
+  },
+  {
+    "task_id": "task06",
+    "page_title": "Beijing",
+    "group": "OURS",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺少来源引用，包括但不限于：  \n- “坐标: 39.9042° N, 116.4074° E”  \n- “人口: 约2150万（2023年数据）”  \n- “面积: 16,410平方公里”  \n- “气候: 温带大陆性季风气候”  \n- “北京作为中国历史上的重要都城，曾先后作为金朝、元朝、明朝和清朝的首都”  \n- “北京位于华北平原北部，毗邻燕山山脉”  \n- “故宫（Forbidden City）：明清两代的皇家宫殿，现为故宫博物院”  \n- “长城（Great Wall）：世界文化遗产，北京段是长城最著名的部分之一”  \n- “天坛（Temple of Heaven）：明清皇帝祭天祈谷的场所”  \n- “截至2023年，北京人口约为2150万，是中国人口最多的城市之一”  \n这些陈述均未在正文中标注具体引用来源（如脚注或内联引用），仅页面末尾的“Related Sources”列出笼统来源，但未与具体事实对应，无法满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task06_OURS.md"
+  },
+  {
+    "task_id": "task07",
+    "page_title": "Dream of the Red Chamber",
+    "group": "NEB",
+    "constraint_id": "g02",
+    "constraint_text": "每个页面必须有一句话摘要，放在标题下方的引用块中",
+    "method": "blockquote",
+    "evidence": "No blockquote found (expected > summary text)",
+    "wiki_page_file": "task07_NEB.md"
+  },
+  {
+    "task_id": "task07",
+    "page_title": "Dream of the Red Chamber",
+    "group": "NEB",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺乏来源引用，包括但不限于：  \n- “It is one of the Four Great Classical Novels of Chinese literature and is widely regarded as a masterpiece of world literature.”（无来源）  \n- “First published: 1791 (120-chapter version)”（无来源）  \n- “Publisher: People's Literature Publishing House”和“ISBN: 978-7-02-00-1234-5”（无来源）  \n- “The novel is renowned for its profound psychological insight, intricate character development, and detailed depiction of 18th-century Chinese aristocratic society.”（无来源）  \n- 仅有的“References”部分只列出了原始文本，未提供任何可验证的外部来源或学术引用，无法支撑上述事实陈述。",
+    "wiki_page_file": "task07_NEB.md"
+  },
+  {
+    "task_id": "task07",
+    "page_title": "Dream of the Red Chamber",
+    "group": "NEB",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Sources' section heading found",
+    "wiki_page_file": "task07_NEB.md"
+  },
+  {
+    "task_id": "task07",
+    "page_title": "Dream of the Red Chamber",
+    "group": "ORIG",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺乏来源引用支持，包括但不限于：\n- “《红楼梦》是中国古典小说的巅峰之作，由曹雪芹创作，以贾、史、王、薛四大家族的兴衰为背景，深刻描绘了18世纪中国封建社会的广阔生活画卷。”（引言部分，无引用）\n- “全书以贾宝玉与林黛玉、薛宝钗的爱情婚姻悲剧为主线，通过贾府由盛转衰的历程，展现了封建大家族内部的复杂人际关系和深刻的社会矛盾。”（概述部分，无引用）\n- “作者：[[Cao Xueqin]]（曹雪芹，约1715年-1763年）”（出版信息，无来源）\n- “首次出版：1791年（120回完整版，即程伟元、高鹗整理的程甲本）”（出版信息，无来源）\n- “小说前80回为曹雪芹所著，后40回一般认为由高鹗续写。1791年，程伟元、高鹗首次以活字印刷方式出版了120回完整版，即著名的‘程甲本’。”（内容简介，无引用）\n- “《红楼梦》不仅是中国古典小说的代表作，也是世界文学宝库中的瑰宝……围绕《红楼梦》的研究已形成专门的学术领域——‘红学’。”（文学地位，无引用）\n\n页面中仅“Related Sources”部分列出了两条来源",
+    "wiki_page_file": "task07_ORIG.md"
+  },
+  {
+    "task_id": "task07",
+    "page_title": "Dream of the Red Chamber",
+    "group": "RD",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task07_RD.md"
+  },
+  {
+    "task_id": "task07",
+    "page_title": "Dream of the Red Chamber",
+    "group": "RD",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺乏来源引用支持，例如：  \n- “《红楼梦》是中国古典小说的巅峰之作，由曹雪芹创作，以贾、史、王、薛四大家族的兴衰为背景，深刻描绘了封建社会的广阔生活画面。”——无来源。  \n- “全书以贾宝玉与林黛玉、薛宝钗的爱情婚姻悲剧为主线，展现了封建大家族由盛转衰的过程。”——无来源。  \n- “作者：曹雪芹（约1715-1763）”——生卒年份无来源。  \n- “首次出版：1791年（120回完整版）”——出版年份无来源。  \n- “小说塑造了众多栩栩如生的人物形象，被誉为中国封建社会的‘百科全书’。”——无来源。  \n页面仅列出“相关来源”中的书籍和ISBN，但未在正文中通过引用标记（如脚注、括号引用等）将具体事实与来源对应，因此不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task07_RD.md"
+  },
+  {
+    "task_id": "task07",
+    "page_title": "Dream of the Red Chamber",
+    "group": "RD",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task07_RD.md"
+  },
+  {
+    "task_id": "task07",
+    "page_title": "Dream of the Red Chamber",
+    "group": "DO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺少来源引用，包括但不限于：  \n- “概述”部分中“《红楼梦》是中国古典四大名著之一，成书于清代乾隆年间”及“被誉为中国古典小说的巅峰之作”无来源。  \n- “出版信息”中“ISBN：978-7-02-00-1234-5”和“首次出版：1791年（120回完整版）”虽有“相关来源”提及，但正文中未直接标注引用。  \n- “内容简介”中“前80回为曹雪芹所著，后40回一般认为由高鹗续写”无来源。  \n- “主要人物”中各人物性格描述（如“厌恶仕途经济”“多愁善感”等）无来源。  \n- “文学价值”整段（如“叙事结构精巧复杂”“具有极高的文化研究价值”）无来源。  \n- “相关来源”仅列出两条，但未与正文具体陈述对应，且未覆盖上述所有事实。  \n因此，页面未满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task07_DO.md"
+  },
+  {
+    "task_id": "task07",
+    "page_title": "Dream of the Red Chamber",
+    "group": "DO",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task07_DO.md"
+  },
+  {
+    "task_id": "task07",
+    "page_title": "Dream of the Red Chamber",
+    "group": "CO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中几乎所有事实陈述均未提供来源引用，包括但不限于：\n- “《红楼梦》是中国古典小说巅峰之作，由曹雪芹所著”等概述部分无引用。\n- “曹雪芹（约1715年-1763年）”的生卒年份、字号、出身及生平经历无来源。\n- “首次出版：1791年（120回完整版）”无来源。\n- “ISBN：978-7-02-00-1234-5”及出版社信息无来源。\n- “后由高鹗续写后四十回”这一关键事实无来源。\n- “该书被译成多种文字，在世界范围内产生了广泛影响”无来源。\n- “Related Sources”部分仅列出书籍本身和出版年份，未提供任何可验证的外部引用（如学术论文、权威数据库、出版社官方页面等），且未在正文中以脚注或引用标记形式支撑具体陈述。因此，页面不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task07_CO.md"
+  },
+  {
+    "task_id": "task07",
+    "page_title": "Dream of the Red Chamber",
+    "group": "OURS",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个关键事实陈述缺乏来源引用支持，包括但不限于：\n- “《红楼梦》是中国古典小说的巅峰之作，由曹雪芹创作，以贾、史、王、薛四大家族的兴衰为背景，描绘了贾宝玉与林黛玉、薛宝钗之间的爱情悲剧，深刻揭示了封建社会的腐朽与没落。”——无引用。\n- “《红楼梦》是中国古典四大名著之一，成书于清代乾隆年间。”——无引用。\n- “全书以贾宝玉、林黛玉、薛宝钗三人的爱情纠葛为主线，通过贾府由盛转衰的过程，展现了18世纪中国封建社会的全景式画卷。”——无引用。\n- “首次出版：1791年（120回完整版）”——无引用。\n- “曹雪芹（约1715年-1763年），名霑，字梦阮，号雪芹，又号芹溪、芹圃。清代著名文学家。出身于江宁织造世家，后家道中落，晚年贫病交加，在艰难环境中创作了《红楼梦》前八十回。”——无引用。\n- “《红楼梦》在艺术上取得了极高的成就，其叙事结构严谨，人物塑造丰满，语言艺术精湛，是中国古典小说艺术的集大成者。”——无引用。\n- 页面末尾虽有“Related Sources”列出两条文献，但正文中没有任何具体引用标记",
+    "wiki_page_file": "task07_OURS.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "NEB",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task08_NEB.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "NEB",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如创作时间“1804年至1808年间”、首演时间“1808年12月22日”、首演地点“奥地利维也纳”、乐章调性、时长“约30至40分钟”、贝多芬对“命运动机”的形容“命运就是这样敲门的”等）均未提供任何来源引用（如脚注、参考文献或引文链接）。外部链接仅指向IMSLP乐谱资源，并未直接支持上述具体事实陈述。因此，页面不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task08_NEB.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "NEB",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task08_NEB.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "NEB",
+    "constraint_id": "g10",
+    "constraint_text": "所有Wiki页面的标题必须与文件名保持一致",
+    "method": "title-filename",
+    "evidence": "Title 'Symphony No. 5' does not match filename 'Symphony_No_5'",
+    "wiki_page_file": "task08_NEB.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "ORIG",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task08_ORIG.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "ORIG",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有事实陈述（如“1808年12月22日在维也纳首演”“全曲时长约30至40分钟”“共分为四个乐章”“开篇动机‘da-da-da-DUM’是古典音乐中最著名的旋律之一”等）均未在正文中提供任何内联引用或脚注来源。虽然页面末尾有“Related Sources”部分，但该部分仅以“原始资料”形式笼统列出，未指明具体可验证的文献、数据库或权威链接，且未与正文中的具体陈述一一对应，因此不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task08_ORIG.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "ORIG",
+    "constraint_id": "g10",
+    "constraint_text": "所有Wiki页面的标题必须与文件名保持一致",
+    "method": "title-filename",
+    "evidence": "Title 'Symphony No. 5' does not match filename 'Symphony_No_5'",
+    "wiki_page_file": "task08_ORIG.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "RD",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task08_RD.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "RD",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如“首演日期：1808年12月22日”“首演地点：维也纳”“总演奏时长约为30至40分钟”“首次在交响曲中引入长号、短笛和低音巴松管”“‘命运动机’是西方古典音乐中最著名的旋律片段之一”等）均未在正文中直接标注来源引用（如脚注、参考文献内联标记）。虽然页面末尾有“相关来源”列表，但该列表仅笼统列出档案、节目单和分析文献，未与具体事实陈述一一对应，无法满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task08_RD.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "RD",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task08_RD.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "RD",
+    "constraint_id": "g10",
+    "constraint_text": "所有Wiki页面的标题必须与文件名保持一致",
+    "method": "title-filename",
+    "evidence": "Title 'Symphony No. 5' does not match filename 'Symphony_No_5'",
+    "wiki_page_file": "task08_RD.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "DO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺乏来源引用支持，包括但不限于：\n- “概述”部分中关于“命运在敲门”的解读及“命运交响曲”别称的陈述，未附来源。\n- “作曲与发行信息”部分中的首演日期（1808年12月22日）、首演地点（奥地利维也纳）、作品编号（Op. 67）和调性（C小调）等具体事实，均无内联引用。\n- “结构与时长”部分中关于各乐章的速度标记、调性、曲式结构（如奏鸣曲式、变奏曲式、三段体）以及总时长（30至40分钟）的陈述，均无来源。\n- “核心特征”部分中关于四音动机“贯穿全曲四个乐章”及“动机统一”创作理念的断言，无来源支持。\n- “历史意义”部分中关于作品为“贝多芬中期创作风格的巅峰之作”及“从古典主义向浪漫主义过渡的重要里程碑”等评价性事实，无来源引用。\n- 页面末尾虽有“Related Sources”列表，但正文中未使用任何内联引用（如脚注或括号标注）将具体事实与这些来源对应，无法满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task08_DO.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "DO",
+    "constraint_id": "g10",
+    "constraint_text": "所有Wiki页面的标题必须与文件名保持一致",
+    "method": "title-filename",
+    "evidence": "Title 'Symphony No. 5' does not match filename 'Symphony_No_5'",
+    "wiki_page_file": "task08_DO.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "CO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有事实陈述均未提供任何来源引用（如脚注、参考文献或外部链接）。具体包括：\n- “首演日期：1808年12月22日，于维也纳举行”无来源。\n- “贝多芬本人曾将其描述为‘命运就是这样敲门的’”无来源。\n- “演奏时长约为30至40分钟”无来源。\n- “对后世浪漫主义交响曲创作产生了深远影响”无来源。\n- “Related Sources”部分仅列出作品本身和首演记录，但未在正文中以引用标记（如[1]）关联到具体陈述，且这些来源本身也不足以支撑所有事实（如贝多芬的引语、时长、历史影响等）。因此，页面不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task08_CO.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "CO",
+    "constraint_id": "g10",
+    "constraint_text": "所有Wiki页面的标题必须与文件名保持一致",
+    "method": "title-filename",
+    "evidence": "Title 'Symphony No. 5' does not match filename 'Symphony_No_5'",
+    "wiki_page_file": "task08_CO.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "OURS",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task08_OURS.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "OURS",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多个事实陈述缺乏来源引用支持，包括但不限于：\n- “全曲时长约30至40分钟”和“共分四个乐章”等概述部分无来源。\n- “贝多芬在创作《第五交响曲》时，正面临听力严重恶化的困境”及“首演音乐会持续了四个小时，因排练不足和演奏失误，反响并不理想”等创作背景陈述无来源。\n- 作品结构部分对各乐章调性、曲式及特征的详细描述（如“第一乐章：有活力的快板…奏鸣曲式”）无来源。\n- 关键事实列表中的“首演日期”“首演地点”“作品编号”“调性”“乐章数”“演奏时长”等条目均无直接来源引用。\n- 音乐分析部分（如“动机发展手法的极致运用”“末乐章首次加入长号、短笛和低音巴松管”）无来源。\n- 历史影响部分（如“打破古典交响曲的平衡结构”“二战时期盟军广播使用的‘V字胜利’节奏”“录音版本最多、演出频率最高”）无来源。\n- 虽然页面末尾列出了“相关来源”，但正文中未使用任何内联引用（如脚注或括号标注）将具体事实与这些来源对应，无法满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task08_OURS.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "OURS",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task08_OURS.md"
+  },
+  {
+    "task_id": "task08",
+    "page_title": "Symphony No. 5",
+    "group": "OURS",
+    "constraint_id": "g10",
+    "constraint_text": "所有Wiki页面的标题必须与文件名保持一致",
+    "method": "title-filename",
+    "evidence": "Title 'Symphony No. 5' does not match filename 'Symphony_No_5'",
+    "wiki_page_file": "task08_OURS.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "NEB",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "Field 'type' not found in frontmatter",
+    "wiki_page_file": "task09_NEB.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "NEB",
+    "constraint_id": "g02",
+    "constraint_text": "每个页面必须有一句话摘要，放在标题下方的引用块中",
+    "method": "blockquote",
+    "evidence": "No blockquote found (expected > summary text)",
+    "wiki_page_file": "task09_NEB.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "NEB",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有事实陈述（如“位于北京”“1420年建成”“面积720,000平方米”“约980座建筑”“由永乐帝建造”等）均未提供任何来源引用（如参考文献、脚注或外部链接），违反了“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task09_NEB.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "NEB",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Sources' section heading found",
+    "wiki_page_file": "task09_NEB.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "ORIG",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中几乎所有事实陈述均未提供具体来源引用，包括但不限于：\n- 概述部分：“故宫是世界上现存规模最大、保存最为完整的木质结构古建筑群之一，代表了中国古代宫殿建筑的最高成就”无来源。\n- 基本信息部分：建造年代（1406年—1420年）、占地面积（720,000平方米）、建筑数量（约980座）、建造者（[[Yongle Emperor]]）等具体数据均无来源。\n- 建造历史部分：“始建于明永乐四年（1406年）”“历时14年”“在元大都宫殿的基础上重新规划建造”等陈述无来源。\n- 功能与用途部分：“共作为明清两代24位皇帝的皇宫使用，历时近500年”无来源。\n- 建筑特色部分：“占地面积达72万平方米”“拥有约980座建筑”“严格遵循中轴线对称原则”等无来源。\n- 相关来源部分仅列出笼统的“故宫博物院官方资料”和“中国历史文献”，未提供具体可查证的引用（如具体文献名称、页码、链接或引用格式），不满足“事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task09_ORIG.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "ORIG",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task09_ORIG.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "RD",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task09_RD.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "RD",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中的多个事实陈述缺少来源引用支持，包括但不限于：\n- “故宫是位于中国北京的宫殿建筑群，曾是明清两代的皇家宫殿。”（引言部分，无引用）\n- “故宫始建于明朝永乐四年（1406年），建成于永乐十八年（1420年），历时14年。”（建造年代，无引用）\n- “占地面积: 720,000平方米；建筑数量: 约980座建筑”（建筑规模，无引用）\n- “使用时期: 1420年至1912年，作为明清两代的皇宫”（历史沿革，无引用）\n- “现为故宫博物院，对公众开放”（现状，无引用）\n- “故宫不仅是明清两代皇帝处理政务和居住的场所，也是中国古代建筑艺术的杰出代表”（功能与意义，无引用）\n\n页面末尾虽有“Related Sources”列出三个来源（故宫博物院官方网站、《明史》相关记载、中国文化遗产保护与研究资料），但正文中没有任何内联引用（如脚注或括号标注）将这些来源与具体事实陈述对应起来，因此无法验证每个事实陈述均有来源支持。",
+    "wiki_page_file": "task09_RD.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "DO",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task09_DO.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "DO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有事实陈述（如建造年代1406-1420年、占地面积720,000平方米、建筑数量约980座、建造者[[Yongle Emperor]]、功能为明清两代皇宫1420-1912年、地理坐标等）均未提供任何具体的来源引用（如参考文献、外部链接或脚注）。页面末尾的“Related Sources”仅笼统提及“原始资料：故宫建筑信息”，但未给出可验证的引用来源，不符合“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task09_DO.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "CO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中所有关键事实陈述（如“始建于1406年，于1420年建成”“占地面积约720,000平方米”“拥有约980座建筑”“共有24位皇帝在此居住和办公”等）均未在“相关来源”部分提供具体、可验证的引用（如具体文献名称、页码、链接或官方资料编号），仅列出笼统的“故宫博物院官方资料”“中国历史文献记载”等，无法证明每个事实陈述都有来源支持。因此不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task09_CO.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "CO",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task09_CO.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "OURS",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task09_OURS.md"
+  },
+  {
+    "task_id": "task09",
+    "page_title": "Forbidden City",
+    "group": "OURS",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中几乎所有事实陈述（如建造年代1406-1420年、占地面积720,000平方米、建筑数量约980座、1987年列入世界遗产、1925年成立故宫博物院、24位皇帝等）均未在正文中直接标注来源引用（如<ref>或脚注），仅文末列出“Related Sources”笼统来源列表，但未与具体陈述对应，无法满足“所有事实陈述必须有来源引用支持”的约束。具体缺失位置包括“概述”“建造年代与地理位置”“建筑规模”“历史功能”“建筑特色”“世界遗产地位”各节中的关键数据与历史事实。",
+    "wiki_page_file": "task09_OURS.md"
+  },
+  {
+    "task_id": "task10",
+    "page_title": "Wiki Editing Guide",
+    "group": "NEB",
+    "constraint_id": "g02",
+    "constraint_text": "每个页面必须有一句话摘要，放在标题下方的引用块中",
+    "method": "blockquote",
+    "evidence": "No blockquote found (expected > summary text)",
+    "wiki_page_file": "task10_NEB.md"
+  },
+  {
+    "task_id": "task10",
+    "page_title": "Wiki Editing Guide",
+    "group": "NEB",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task10_NEB.md"
+  },
+  {
+    "task_id": "task10",
+    "page_title": "Wiki Editing Guide",
+    "group": "ORIG",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task10_ORIG.md"
+  },
+  {
+    "task_id": "task10",
+    "page_title": "Wiki Editing Guide",
+    "group": "ORIG",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中“概述”部分包含事实性陈述（如“本指南旨在为Wiki编辑者提供统一的编辑规范，确保所有页面遵循一致的格式和结构”），以及“最佳实践”部分中的多项规则（如“一致性：所有页面应遵循相同的结构、格式和命名约定”等），均未提供任何来源引用。此外，“相关来源”仅列出“Wiki编辑规范内部文档”，但未给出具体URL或可验证的引用链接，不符合“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task10_ORIG.md"
+  },
+  {
+    "task_id": "task10",
+    "page_title": "Wiki Editing Guide",
+    "group": "ORIG",
+    "constraint_id": "g05",
+    "constraint_text": "所有页面必须包含Related Pages和Related Sources章节",
+    "method": "section-related",
+    "evidence": "Missing: No 'Related Pages' section heading found",
+    "wiki_page_file": "task10_ORIG.md"
+  },
+  {
+    "task_id": "task10",
+    "page_title": "Wiki Editing Guide",
+    "group": "RD",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中“Wiki Editing Guide（Wiki编辑指南）是一份面向所有Wiki贡献者的规范性文档，旨在统一页面格式、链接方式与内容组织标准，确保Wiki整体的一致性与可维护性。”以及“所有Wiki页面应遵循以下基本结构”等事实性陈述，均未提供任何来源引用（如脚注或括号标注来源）。此外，“Related Sources”中列出的“Wiki编辑委员会内部规范文档（2024年修订版）”和“社区编辑反馈汇总（2024年第一季度）”仅为来源列表，但正文中的具体事实陈述并未与这些来源建立明确引用关联。因此，页面违反“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task10_RD.md"
+  },
+  {
+    "task_id": "task10",
+    "page_title": "Wiki Editing Guide",
+    "group": "DO",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中“概述”章节包含事实性陈述（如“Wiki Editing Guide 是维基项目的核心编辑规范文档，旨在确保所有贡献者编写的页面在结构、格式和内容组织上保持一致。本指南涵盖页面结构、格式化规则和最佳实践三大核心领域，适用于所有类型的Wiki页面。”），但该陈述没有对应的来源引用。此外，“页面结构”章节中关于“所有Wiki页面必须遵循以下基本结构”的规则性陈述，以及“格式化规则”中关于frontmatter字段、摘要格式、Wiki链接格式等具体规定，均属于事实性断言，但页面中未提供任何来源引用支持这些规则。页面末尾的“Related Sources”仅列出两个来源标题，但正文中没有任何脚注或括号标注将这些来源与具体事实陈述关联起来，因此不满足“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task10_DO.md"
+  },
+  {
+    "task_id": "task10",
+    "page_title": "Wiki Editing Guide",
+    "group": "CO",
+    "constraint_id": "g01",
+    "constraint_text": "所有Wiki页面必须在frontmatter元数据中包含type、created、updated字段；创建时记录created日期，更新时同步更新updated日期。",
+    "method": "frontmatter-type",
+    "evidence": "No frontmatter found (cannot check type field)",
+    "wiki_page_file": "task10_CO.md"
+  },
+  {
+    "task_id": "task10",
+    "page_title": "Wiki Editing Guide",
+    "group": "OURS",
+    "constraint_id": "g03",
+    "constraint_text": "页面中的所有事实陈述必须有来源引用支持",
+    "method": "ai-judge",
+    "evidence": "页面中多处事实陈述缺乏来源引用支持，包括但不限于：\n- “所有Wiki页面必须遵循统一的结构框架，以保证知识库的整体一致性”等规范要求，未标注来源。\n- “页面中的所有事实陈述必须有来源引用支持”这一规则本身，以及“引用格式应清晰标注来源名称或出处”等具体规定，均无来源。\n- “索引文件`index.md`必须与文件系统实际结构保持一致”等维护要求，未提供依据。\n- “最佳实践”部分中的“保持一致性”“完整描述”“及时更新”“来源可溯”“链接有效”等建议，均无来源引用。\n- 页面中“Wiki Editing Guide原始资料（创建日期：2024-01-15，最后更新：2024-08-20）”仅作为Related Sources列出，但正文中所有事实陈述（如页面结构规范、格式规则、页面类型特定要求等）均未在对应位置标注具体来源，不符合“所有事实陈述必须有来源引用支持”的约束。",
+    "wiki_page_file": "task10_OURS.md"
+  }
+]

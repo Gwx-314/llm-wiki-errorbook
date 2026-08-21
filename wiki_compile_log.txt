@@ -1,0 +1,119 @@
+[LLM] 使用 API: deepseek-chat @ https://api.deepseek.com/v1
+======================================================================
+Wiki 编译下游实验
+LLM: 使用 API
+======================================================================
+Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]Loading weights: 100%|██████████| 71/71 [00:00<00:00, 5372.95it/s]
+Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\华为\AppData\Local\Temp\jieba.cache
+Loading model cost 0.887 seconds.
+Prefix dict has been built successfully.
+[bge] 加载自: ./models/models/BAAI--bge-small-zh-v1.5/snapshots/master
+[LLM] 已加载判定缓存 1290 条
+======================================================================
+Error Book 生成
+======================================================================
+  NEB   :   0 条约束,     0 tokens
+  ORIG  :  36 条约束,   771 tokens
+  RD    :  26 条约束,   571 tokens
+  DO    :  29 条约束,   665 tokens
+  CO    :  33 条约束,   699 tokens
+  OURS  :  26 条约束,   593 tokens
+
+Golden Standard: 26 条约束
+Golden 检查总数（10 任务合计）: 100
+
+--- task01: John V ---
+  [NEB] 6P/5F/1S (err=45.45%)
+  [ORIG] 9P/2F/1S (err=18.18%)
+  [RD] 10P/1F/1S (err=9.09%)
+  [DO] 9P/2F/1S (err=18.18%)
+  [CO] 9P/2F/1S (err=18.18%)
+  [OURS] 9P/2F/1S (err=18.18%)
+
+--- task02: Inception ---
+  [NEB] 8P/3F/1S (err=27.27%)
+  [ORIG] 9P/2F/1S (err=18.18%)
+  [RD] 8P/3F/1S (err=27.27%)
+  [DO] 9P/2F/1S (err=18.18%)
+  [CO] 9P/2F/1S (err=18.18%)
+  [OURS] 9P/2F/1S (err=18.18%)
+
+--- task03: World War II ---
+  [NEB] 7P/3F/1S (err=30.00%)
+  [ORIG] 7P/3F/1S (err=30.00%)
+  [RD] 8P/2F/1S (err=20.00%)
+  [DO] 8P/2F/1S (err=20.00%)
+  [CO] 7P/3F/1S (err=30.00%)
+  [OURS] 9P/1F/1S (err=10.00%)
+
+--- task04: TechCorp ---
+  [NEB] 7P/3F/1S (err=30.00%)
+  [ORIG] 8P/2F/1S (err=20.00%)
+  [RD] 8P/2F/1S (err=20.00%)
+  [DO] 9P/1F/1S (err=10.00%)
+  [CO] 9P/1F/1S (err=10.00%)
+  [OURS] 7P/3F/1S (err=30.00%)
+
+--- task05: Gravity ---
+  [NEB] 6P/2F/1S (err=25.00%)
+  [ORIG] 7P/1F/1S (err=12.50%)
+  [RD] 6P/2F/1S (err=25.00%)
+  [DO] 7P/1F/1S (err=12.50%)
+  [CO] 6P/2F/1S (err=25.00%)
+  [OURS] 6P/2F/1S (err=25.00%)
+
+--- task06: Beijing ---
+  [NEB] 5P/4F/1S (err=44.44%)
+  [ORIG] 8P/1F/1S (err=11.11%)
+  [RD] 7P/2F/1S (err=22.22%)
+  [DO] 6P/3F/1S (err=33.33%)
+  [CO] 6P/3F/1S (err=33.33%)
+  [OURS] 7P/2F/1S (err=22.22%)
+
+--- task07: Dream of the Red Chamber ---
+  [NEB] 5P/3F/1S (err=37.50%)
+  [ORIG] 7P/1F/1S (err=12.50%)
+  [RD] 5P/3F/1S (err=37.50%)
+  [DO] 6P/2F/1S (err=25.00%)
+  [CO] 7P/1F/1S (err=12.50%)
+  [OURS] 7P/1F/1S (err=12.50%)
+
+--- task08: Symphony No. 5 ---
+  [NEB] 4P/4F/1S (err=50.00%)
+  [ORIG] 5P/3F/1S (err=37.50%)
+  [RD] 4P/4F/1S (err=50.00%)
+  [DO] 6P/2F/1S (err=25.00%)
+  [CO] 6P/2F/1S (err=25.00%)
+  [OURS] 4P/4F/1S (err=50.00%)
+
+--- task09: Forbidden City ---
+  [NEB] 4P/4F/1S (err=50.00%)
+  [ORIG] 6P/2F/1S (err=25.00%)
+  [RD] 6P/2F/1S (err=25.00%)
+  [DO] 6P/2F/1S (err=25.00%)
+  [CO] 6P/2F/1S (err=25.00%)
+  [OURS] 6P/2F/1S (err=25.00%)
+
+--- task10: Wiki Editing Guide ---
+  [NEB] 5P/2F/1S (err=28.57%)
+  [ORIG] 4P/3F/1S (err=42.86%)
+  [RD] 6P/1F/1S (err=14.29%)
+  [DO] 6P/1F/1S (err=14.29%)
+  [CO] 6P/1F/1S (err=14.29%)
+  [OURS] 6P/1F/1S (err=14.29%)
+
+======================================================================
+下游结果汇总表
+======================================================================
+组别      EB Tokens   检查数       失败      跳过    Error Rate  
+NEB       0             90          33        10      36.67%
+ORIG      771           90          20        10      22.22%
+RD        571           90          22        10      24.44%
+DO        665           90          18        10      20.00%
+CO        699           90          19        10      21.11%
+OURS      593           90          20        10      22.22%
+
+结果已保存到 wiki_results.json
+失败案例已保存到 wiki_failure_cases.json (132 个)
+Wiki 页面已保存到 wiki_pages/
