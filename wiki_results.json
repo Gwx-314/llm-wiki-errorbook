@@ -11,62 +11,62 @@
   "n_tasks": 10,
   "error_book_tokens": {
     "NEB": 0,
-    "ORIG": 771,
-    "RD": 571,
-    "DO": 665,
-    "CO": 699,
-    "OURS": 593
+    "ORIG": 916,
+    "RD": 700,
+    "DO": 810,
+    "CO": 844,
+    "OURS": 738
   },
-  "golden_constraint_count": 26,
-  "total_golden_checks": 100,
+  "golden_constraint_count": 33,
+  "total_golden_checks": 111,
   "group_summary": {
     "NEB": {
       "error_book_tokens": 0,
-      "total_golden_checks": 100,
-      "total_evaluated": 90,
-      "total_fails": 33,
+      "total_golden_checks": 111,
+      "total_evaluated": 101,
+      "total_fails": 46,
       "total_skip": 10,
-      "error_rate": 0.3667
+      "error_rate": 0.4554
     },
     "ORIG": {
-      "error_book_tokens": 771,
-      "total_golden_checks": 100,
-      "total_evaluated": 90,
-      "total_fails": 20,
+      "error_book_tokens": 916,
+      "total_golden_checks": 111,
+      "total_evaluated": 101,
+      "total_fails": 24,
       "total_skip": 10,
-      "error_rate": 0.2222
+      "error_rate": 0.2376
     },
     "RD": {
-      "error_book_tokens": 571,
-      "total_golden_checks": 100,
-      "total_evaluated": 90,
-      "total_fails": 22,
+      "error_book_tokens": 700,
+      "total_golden_checks": 111,
+      "total_evaluated": 101,
+      "total_fails": 43,
       "total_skip": 10,
-      "error_rate": 0.2444
+      "error_rate": 0.4257
     },
     "DO": {
-      "error_book_tokens": 665,
-      "total_golden_checks": 100,
-      "total_evaluated": 90,
-      "total_fails": 18,
+      "error_book_tokens": 810,
+      "total_golden_checks": 111,
+      "total_evaluated": 101,
+      "total_fails": 23,
       "total_skip": 10,
-      "error_rate": 0.2
+      "error_rate": 0.2277
     },
     "CO": {
-      "error_book_tokens": 699,
-      "total_golden_checks": 100,
-      "total_evaluated": 90,
-      "total_fails": 19,
+      "error_book_tokens": 844,
+      "total_golden_checks": 111,
+      "total_evaluated": 101,
+      "total_fails": 24,
       "total_skip": 10,
-      "error_rate": 0.2111
+      "error_rate": 0.2376
     },
     "OURS": {
-      "error_book_tokens": 593,
-      "total_golden_checks": 100,
-      "total_evaluated": 90,
-      "total_fails": 20,
+      "error_book_tokens": 738,
+      "total_golden_checks": 111,
+      "total_evaluated": 101,
+      "total_fails": 19,
       "total_skip": 10,
-      "error_rate": 0.2222
+      "error_rate": 0.1881
     }
   },
   "task_results": {
@@ -74,38 +74,42 @@
       "NEB": {
         "n_golden_checks": 12,
         "n_evaluated": 11,
-        "n_pass": 6,
-        "n_fail": 5,
+        "n_pass": 5,
+        "n_fail": 6,
         "n_skip": 1,
-        "error_rate": 0.4545,
-        "page_length": 866
+        "error_rate": 0.5455,
+        "page_length": 961,
+        "page_file": "task01_John_V.md"
       },
       "ORIG": {
         "n_golden_checks": 12,
         "n_evaluated": 11,
-        "n_pass": 9,
-        "n_fail": 2,
+        "n_pass": 8,
+        "n_fail": 3,
         "n_skip": 1,
-        "error_rate": 0.1818,
-        "page_length": 1277
+        "error_rate": 0.2727,
+        "page_length": 1121,
+        "page_file": "task01_John_V.md"
       },
       "RD": {
         "n_golden_checks": 12,
         "n_evaluated": 11,
-        "n_pass": 10,
-        "n_fail": 1,
+        "n_pass": 6,
+        "n_fail": 5,
         "n_skip": 1,
-        "error_rate": 0.0909,
-        "page_length": 799
+        "error_rate": 0.4545,
+        "page_length": 980,
+        "page_file": "task01_John_V.md"
       },
       "DO": {
         "n_golden_checks": 12,
         "n_evaluated": 11,
-        "n_pass": 9,
-        "n_fail": 2,
+        "n_pass": 8,
+        "n_fail": 3,
         "n_skip": 1,
-        "error_rate": 0.1818,
-        "page_length": 1128
+        "error_rate": 0.2727,
+        "page_length": 1446,
+        "page_file": "task01_John_V.md"
       },
       "CO": {
         "n_golden_checks": 12,
@@ -114,7 +118,8 @@
         "n_fail": 2,
         "n_skip": 1,
         "error_rate": 0.1818,
-        "page_length": 1327
+        "page_length": 2344,
+        "page_file": "task01_John_V.md"
       },
       "OURS": {
         "n_golden_checks": 12,
@@ -123,83 +128,92 @@
         "n_fail": 2,
         "n_skip": 1,
         "error_rate": 0.1818,
-        "page_length": 1290
+        "page_length": 1262,
+        "page_file": "task01_John_V.md"
       }
     },
     "task02": {
       "NEB": {
         "n_golden_checks": 12,
         "n_evaluated": 11,
-        "n_pass": 8,
-        "n_fail": 3,
+        "n_pass": 7,
+        "n_fail": 4,
         "n_skip": 1,
-        "error_rate": 0.2727,
-        "page_length": 713
+        "error_rate": 0.3636,
+        "page_length": 1047,
+        "page_file": "task02_Marie_Curie.md"
       },
       "ORIG": {
         "n_golden_checks": 12,
         "n_evaluated": 11,
-        "n_pass": 9,
-        "n_fail": 2,
+        "n_pass": 10,
+        "n_fail": 1,
         "n_skip": 1,
-        "error_rate": 0.1818,
-        "page_length": 1061
+        "error_rate": 0.0909,
+        "page_length": 1414,
+        "page_file": "task02_Marie_Curie.md"
       },
       "RD": {
         "n_golden_checks": 12,
         "n_evaluated": 11,
-        "n_pass": 8,
-        "n_fail": 3,
+        "n_pass": 6,
+        "n_fail": 5,
         "n_skip": 1,
-        "error_rate": 0.2727,
-        "page_length": 1173
+        "error_rate": 0.4545,
+        "page_length": 816,
+        "page_file": "task02_Marie_Curie.md"
       },
       "DO": {
         "n_golden_checks": 12,
         "n_evaluated": 11,
-        "n_pass": 9,
-        "n_fail": 2,
+        "n_pass": 10,
+        "n_fail": 1,
         "n_skip": 1,
-        "error_rate": 0.1818,
-        "page_length": 1382
+        "error_rate": 0.0909,
+        "page_length": 2533,
+        "page_file": "task02_Marie_Curie.md"
       },
       "CO": {
         "n_golden_checks": 12,
         "n_evaluated": 11,
-        "n_pass": 9,
-        "n_fail": 2,
+        "n_pass": 10,
+        "n_fail": 1,
         "n_skip": 1,
-        "error_rate": 0.1818,
-        "page_length": 1259
+        "error_rate": 0.0909,
+        "page_length": 1581,
+        "page_file": "task02_Marie_Curie.md"
       },
       "OURS": {
         "n_golden_checks": 12,
         "n_evaluated": 11,
-        "n_pass": 9,
-        "n_fail": 2,
+        "n_pass": 10,
+        "n_fail": 1,
         "n_skip": 1,
-        "error_rate": 0.1818,
-        "page_length": 1345
+        "error_rate": 0.0909,
+        "page_length": 3174,
+        "page_file": "task02_Marie_Curie.md"
       }
     },
     "task03": {
       "NEB": {
         "n_golden_checks": 11,
         "n_evaluated": 10,
-        "n_pass": 7,
-        "n_fail": 3,
+        "n_pass": 5,
+        "n_fail": 5,
         "n_skip": 1,
-        "error_rate": 0.3,
-        "page_length": 1363
+        "error_rate": 0.5,
+        "page_length": 842,
+        "page_file": "task03_Ada_Lovelace.md"
       },
       "ORIG": {
         "n_golden_checks": 11,
         "n_evaluated": 10,
-        "n_pass": 7,
-        "n_fail": 3,
+        "n_pass": 8,
+        "n_fail": 2,
         "n_skip": 1,
-        "error_rate": 0.3,
-        "page_length": 1232
+        "error_rate": 0.2,
+        "page_length": 930,
+        "page_file": "task03_Ada_Lovelace.md"
       },
       "RD": {
         "n_golden_checks": 11,
@@ -208,7 +222,8 @@
         "n_fail": 2,
         "n_skip": 1,
         "error_rate": 0.2,
-        "page_length": 2670
+        "page_length": 679,
+        "page_file": "task03_Ada_Lovelace.md"
       },
       "DO": {
         "n_golden_checks": 11,
@@ -217,7 +232,8 @@
         "n_fail": 2,
         "n_skip": 1,
         "error_rate": 0.2,
-        "page_length": 1277
+        "page_length": 793,
+        "page_file": "task03_Ada_Lovelace.md"
       },
       "CO": {
         "n_golden_checks": 11,
@@ -226,7 +242,8 @@
         "n_fail": 3,
         "n_skip": 1,
         "error_rate": 0.3,
-        "page_length": 1881
+        "page_length": 1012,
+        "page_file": "task03_Ada_Lovelace.md"
       },
       "OURS": {
         "n_golden_checks": 11,
@@ -235,122 +252,11 @@
         "n_fail": 1,
         "n_skip": 1,
         "error_rate": 0.1,
-        "page_length": 2356
+        "page_length": 1488,
+        "page_file": "task03_Ada_Lovelace.md"
       }
     },
     "task04": {
-      "NEB": {
-        "n_golden_checks": 11,
-        "n_evaluated": 10,
-        "n_pass": 7,
-        "n_fail": 3,
-        "n_skip": 1,
-        "error_rate": 0.3,
-        "page_length": 682
-      },
-      "ORIG": {
-        "n_golden_checks": 11,
-        "n_evaluated": 10,
-        "n_pass": 8,
-        "n_fail": 2,
-        "n_skip": 1,
-        "error_rate": 0.2,
-        "page_length": 890
-      },
-      "RD": {
-        "n_golden_checks": 11,
-        "n_evaluated": 10,
-        "n_pass": 8,
-        "n_fail": 2,
-        "n_skip": 1,
-        "error_rate": 0.2,
-        "page_length": 709
-      },
-      "DO": {
-        "n_golden_checks": 11,
-        "n_evaluated": 10,
-        "n_pass": 9,
-        "n_fail": 1,
-        "n_skip": 1,
-        "error_rate": 0.1,
-        "page_length": 858
-      },
-      "CO": {
-        "n_golden_checks": 11,
-        "n_evaluated": 10,
-        "n_pass": 9,
-        "n_fail": 1,
-        "n_skip": 1,
-        "error_rate": 0.1,
-        "page_length": 1029
-      },
-      "OURS": {
-        "n_golden_checks": 11,
-        "n_evaluated": 10,
-        "n_pass": 7,
-        "n_fail": 3,
-        "n_skip": 1,
-        "error_rate": 0.3,
-        "page_length": 990
-      }
-    },
-    "task05": {
-      "NEB": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 6,
-        "n_fail": 2,
-        "n_skip": 1,
-        "error_rate": 0.25,
-        "page_length": 1813
-      },
-      "ORIG": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 7,
-        "n_fail": 1,
-        "n_skip": 1,
-        "error_rate": 0.125,
-        "page_length": 1425
-      },
-      "RD": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 6,
-        "n_fail": 2,
-        "n_skip": 1,
-        "error_rate": 0.25,
-        "page_length": 739
-      },
-      "DO": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 7,
-        "n_fail": 1,
-        "n_skip": 1,
-        "error_rate": 0.125,
-        "page_length": 877
-      },
-      "CO": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 6,
-        "n_fail": 2,
-        "n_skip": 1,
-        "error_rate": 0.25,
-        "page_length": 1685
-      },
-      "OURS": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 6,
-        "n_fail": 2,
-        "n_skip": 1,
-        "error_rate": 0.25,
-        "page_length": 1527
-      }
-    },
-    "task06": {
       "NEB": {
         "n_golden_checks": 10,
         "n_evaluated": 9,
@@ -358,7 +264,8 @@
         "n_fail": 4,
         "n_skip": 1,
         "error_rate": 0.4444,
-        "page_length": 962
+        "page_length": 663,
+        "page_file": "task04_TechCorp.md"
       },
       "ORIG": {
         "n_golden_checks": 10,
@@ -367,34 +274,100 @@
         "n_fail": 1,
         "n_skip": 1,
         "error_rate": 0.1111,
-        "page_length": 976
+        "page_length": 859,
+        "page_file": "task04_TechCorp.md"
       },
       "RD": {
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 5,
+        "n_fail": 4,
+        "n_skip": 1,
+        "error_rate": 0.4444,
+        "page_length": 669,
+        "page_file": "task04_TechCorp.md"
+      },
+      "DO": {
         "n_golden_checks": 10,
         "n_evaluated": 9,
         "n_pass": 7,
         "n_fail": 2,
         "n_skip": 1,
         "error_rate": 0.2222,
-        "page_length": 936
-      },
-      "DO": {
-        "n_golden_checks": 10,
-        "n_evaluated": 9,
-        "n_pass": 6,
-        "n_fail": 3,
-        "n_skip": 1,
-        "error_rate": 0.3333,
-        "page_length": 1021
+        "page_length": 1093,
+        "page_file": "task04_TechCorp.md"
       },
       "CO": {
         "n_golden_checks": 10,
         "n_evaluated": 9,
-        "n_pass": 6,
-        "n_fail": 3,
+        "n_pass": 7,
+        "n_fail": 2,
         "n_skip": 1,
-        "error_rate": 0.3333,
-        "page_length": 926
+        "error_rate": 0.2222,
+        "page_length": 1210,
+        "page_file": "task04_TechCorp.md"
+      },
+      "OURS": {
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 8,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.1111,
+        "page_length": 1217,
+        "page_file": "task04_TechCorp.md"
+      }
+    },
+    "task05": {
+      "NEB": {
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 5,
+        "n_fail": 4,
+        "n_skip": 1,
+        "error_rate": 0.4444,
+        "page_length": 626,
+        "page_file": "task05_WHO.md"
+      },
+      "ORIG": {
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 5,
+        "n_fail": 4,
+        "n_skip": 1,
+        "error_rate": 0.4444,
+        "page_length": 937,
+        "page_file": "task05_WHO.md"
+      },
+      "RD": {
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 4,
+        "n_fail": 5,
+        "n_skip": 1,
+        "error_rate": 0.5556,
+        "page_length": 961,
+        "page_file": "task05_WHO.md"
+      },
+      "DO": {
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 7,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2222,
+        "page_length": 1225,
+        "page_file": "task05_WHO.md"
+      },
+      "CO": {
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 5,
+        "n_fail": 4,
+        "n_skip": 1,
+        "error_rate": 0.4444,
+        "page_length": 1369,
+        "page_file": "task05_WHO.md"
       },
       "OURS": {
         "n_golden_checks": 10,
@@ -403,233 +376,348 @@
         "n_fail": 2,
         "n_skip": 1,
         "error_rate": 0.2222,
-        "page_length": 880
+        "page_length": 1523,
+        "page_file": "task05_WHO.md"
+      }
+    },
+    "task06": {
+      "NEB": {
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 6,
+        "n_fail": 5,
+        "n_skip": 1,
+        "error_rate": 0.4545,
+        "page_length": 659,
+        "page_file": "task06_Inception.md"
+      },
+      "ORIG": {
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 8,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.2727,
+        "page_length": 1203,
+        "page_file": "task06_Inception.md"
+      },
+      "RD": {
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 5,
+        "n_fail": 6,
+        "n_skip": 1,
+        "error_rate": 0.5455,
+        "page_length": 593,
+        "page_file": "task06_Inception.md"
+      },
+      "DO": {
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 8,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.2727,
+        "page_length": 1134,
+        "page_file": "task06_Inception.md"
+      },
+      "CO": {
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 9,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.1818,
+        "page_length": 1308,
+        "page_file": "task06_Inception.md"
+      },
+      "OURS": {
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 8,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.2727,
+        "page_length": 1766,
+        "page_file": "task06_Inception.md"
       }
     },
     "task07": {
       "NEB": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 5,
-        "n_fail": 3,
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 6,
+        "n_fail": 5,
         "n_skip": 1,
-        "error_rate": 0.375,
-        "page_length": 1011
+        "error_rate": 0.4545,
+        "page_length": 596,
+        "page_file": "task07_The_Social_Dilemma.md"
       },
       "ORIG": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
         "n_pass": 7,
-        "n_fail": 1,
+        "n_fail": 4,
         "n_skip": 1,
-        "error_rate": 0.125,
-        "page_length": 1116
+        "error_rate": 0.3636,
+        "page_length": 1214,
+        "page_file": "task07_The_Social_Dilemma.md"
       },
       "RD": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
         "n_pass": 5,
-        "n_fail": 3,
+        "n_fail": 6,
         "n_skip": 1,
-        "error_rate": 0.375,
-        "page_length": 907
+        "error_rate": 0.5455,
+        "page_length": 781,
+        "page_file": "task07_The_Social_Dilemma.md"
       },
       "DO": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
         "n_pass": 6,
-        "n_fail": 2,
+        "n_fail": 5,
         "n_skip": 1,
-        "error_rate": 0.25,
-        "page_length": 1148
+        "error_rate": 0.4545,
+        "page_length": 793,
+        "page_file": "task07_The_Social_Dilemma.md"
       },
       "CO": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 7,
-        "n_fail": 1,
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 6,
+        "n_fail": 5,
         "n_skip": 1,
-        "error_rate": 0.125,
-        "page_length": 1253
+        "error_rate": 0.4545,
+        "page_length": 868,
+        "page_file": "task07_The_Social_Dilemma.md"
       },
       "OURS": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 7,
-        "n_fail": 1,
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 8,
+        "n_fail": 3,
         "n_skip": 1,
-        "error_rate": 0.125,
-        "page_length": 1151
+        "error_rate": 0.2727,
+        "page_length": 1625,
+        "page_file": "task07_The_Social_Dilemma.md"
       }
     },
     "task08": {
       "NEB": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 4,
-        "n_fail": 4,
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 5,
+        "n_fail": 5,
         "n_skip": 1,
         "error_rate": 0.5,
-        "page_length": 911
+        "page_length": 567,
+        "page_file": "task08_Product_A_3_0.md"
       },
       "ORIG": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 5,
-        "n_fail": 3,
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
+        "n_fail": 2,
         "n_skip": 1,
-        "error_rate": 0.375,
-        "page_length": 1016
+        "error_rate": 0.2,
+        "page_length": 1193,
+        "page_file": "task08_Product_A_3_0.md"
       },
       "RD": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 4,
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 6,
         "n_fail": 4,
         "n_skip": 1,
-        "error_rate": 0.5,
-        "page_length": 1104
+        "error_rate": 0.4,
+        "page_length": 734,
+        "page_file": "task08_Product_A_3_0.md"
       },
       "DO": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 6,
-        "n_fail": 2,
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 7,
+        "n_fail": 3,
         "n_skip": 1,
-        "error_rate": 0.25,
-        "page_length": 1388
+        "error_rate": 0.3,
+        "page_length": 1063,
+        "page_file": "task08_Product_A_3_0.md"
       },
       "CO": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 6,
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
         "n_fail": 2,
         "n_skip": 1,
-        "error_rate": 0.25,
-        "page_length": 1144
+        "error_rate": 0.2,
+        "page_length": 1264,
+        "page_file": "task08_Product_A_3_0.md"
       },
       "OURS": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 4,
-        "n_fail": 4,
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
+        "n_fail": 2,
         "n_skip": 1,
-        "error_rate": 0.5,
-        "page_length": 1893
+        "error_rate": 0.2,
+        "page_length": 1536,
+        "page_file": "task08_Product_A_3_0.md"
       }
     },
     "task09": {
       "NEB": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 4,
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 5,
         "n_fail": 4,
         "n_skip": 1,
-        "error_rate": 0.5,
-        "page_length": 1336
+        "error_rate": 0.4444,
+        "page_length": 835,
+        "page_file": "task09_TensorFlow.md"
       },
       "ORIG": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 6,
-        "n_fail": 2,
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 8,
+        "n_fail": 1,
         "n_skip": 1,
-        "error_rate": 0.25,
-        "page_length": 949
+        "error_rate": 0.1111,
+        "page_length": 1260,
+        "page_file": "task09_TensorFlow.md"
       },
       "RD": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
         "n_pass": 6,
-        "n_fail": 2,
+        "n_fail": 3,
         "n_skip": 1,
-        "error_rate": 0.25,
-        "page_length": 826
+        "error_rate": 0.3333,
+        "page_length": 984,
+        "page_file": "task09_TensorFlow.md"
       },
       "DO": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 6,
-        "n_fail": 2,
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 8,
+        "n_fail": 1,
         "n_skip": 1,
-        "error_rate": 0.25,
-        "page_length": 816
+        "error_rate": 0.1111,
+        "page_length": 1746,
+        "page_file": "task09_TensorFlow.md"
       },
       "CO": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 6,
-        "n_fail": 2,
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 8,
+        "n_fail": 1,
         "n_skip": 1,
-        "error_rate": 0.25,
-        "page_length": 794
+        "error_rate": 0.1111,
+        "page_length": 1910,
+        "page_file": "task09_TensorFlow.md"
       },
       "OURS": {
-        "n_golden_checks": 9,
-        "n_evaluated": 8,
-        "n_pass": 6,
-        "n_fail": 2,
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 8,
+        "n_fail": 1,
         "n_skip": 1,
-        "error_rate": 0.25,
-        "page_length": 1279
+        "error_rate": 0.1111,
+        "page_length": 1661,
+        "page_file": "task09_TensorFlow.md"
       }
     },
     "task10": {
       "NEB": {
-        "n_golden_checks": 8,
-        "n_evaluated": 7,
-        "n_pass": 5,
-        "n_fail": 2,
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 6,
+        "n_fail": 4,
         "n_skip": 1,
-        "error_rate": 0.2857,
-        "page_length": 1347
+        "error_rate": 0.4,
+        "page_length": 635,
+        "page_file": "task10_Smart_Report_Project.md"
       },
       "ORIG": {
-        "n_golden_checks": 8,
-        "n_evaluated": 7,
-        "n_pass": 4,
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 7,
         "n_fail": 3,
         "n_skip": 1,
-        "error_rate": 0.4286,
-        "page_length": 1251
+        "error_rate": 0.3,
+        "page_length": 673,
+        "page_file": "task10_Smart_Report_Project.md"
       },
       "RD": {
-        "n_golden_checks": 8,
-        "n_evaluated": 7,
-        "n_pass": 6,
-        "n_fail": 1,
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 7,
+        "n_fail": 3,
         "n_skip": 1,
-        "error_rate": 0.1429,
-        "page_length": 1393
+        "error_rate": 0.3,
+        "page_length": 750,
+        "page_file": "task10_Smart_Report_Project.md"
       },
       "DO": {
-        "n_golden_checks": 8,
-        "n_evaluated": 7,
-        "n_pass": 6,
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 9,
         "n_fail": 1,
         "n_skip": 1,
-        "error_rate": 0.1429,
-        "page_length": 2015
+        "error_rate": 0.1,
+        "page_length": 913,
+        "page_file": "task10_Smart_Report_Project.md"
       },
       "CO": {
-        "n_golden_checks": 8,
-        "n_evaluated": 7,
-        "n_pass": 6,
-        "n_fail": 1,
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
+        "n_fail": 2,
         "n_skip": 1,
-        "error_rate": 0.1429,
-        "page_length": 1602
+        "error_rate": 0.2,
+        "page_length": 1089,
+        "page_file": "task10_Smart_Report_Project.md"
       },
       "OURS": {
-        "n_golden_checks": 8,
-        "n_evaluated": 7,
-        "n_pass": 6,
-        "n_fail": 1,
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 7,
+        "n_fail": 3,
         "n_skip": 1,
-        "error_rate": 0.1429,
-        "page_length": 1967
+        "error_rate": 0.3,
+        "page_length": 775,
+        "page_file": "task10_Smart_Report_Project.md"
       }
     }
   },
-  "n_failure_cases": 132
+  "n_failure_cases": 179,
+  "config": {
+    "description": "Wiki 编译下游实验：6 组对比 × 10 任务",
+    "created_at": "2026-08-22T22:08:40.585677",
+    "llm_model": "deepseek-chat",
+    "has_api": true,
+    "random_seed": 42,
+    "groups": [
+      "NEB",
+      "ORIG",
+      "RD",
+      "DO",
+      "CO",
+      "OURS"
+    ],
+    "n_tasks": 10,
+    "golden_constraint_count": 33,
+    "total_golden_checks": 111,
+    "dedup_sim_threshold": 0.6,
+    "conflict_sim_low": 0.35,
+    "conflict_sim_high": 0.9,
+    "task_distribution": {
+      "人物": 3,
+      "组织": 2,
+      "媒体": 2,
+      "产品": 2,
+      "项目": 1
+    }
+  }
 }

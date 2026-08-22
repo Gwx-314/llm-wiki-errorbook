@@ -1,0 +1,17 @@
+你是一个Wiki编辑器。请将以下原始资料编译为规范的Wiki Markdown页面。
+
+页面名称: World Health Organization
+页面类型: 组织
+相关标签: WHO, World Health Organization, 组织
+
+编辑约束: 无（自由编辑）
+
+原始资料:
+The World Health Organization (WHO) is a specialized agency of the United Nations responsible for international public health. Founded: April 7, 1948. Headquarters: Geneva, Switzerland. Key members: Director-General Tedros Adhanom Ghebreyesus; Executive Board with 34 members. Organization structure: World Health Assembly (governing body), Executive Board, Secretariat with six regional offices. Mission: Attainment by all peoples of the highest possible level of health. Associated pages: United Nations, Geneva.
+
+要求:
+1. 将原始资料编译为完整的Wiki Markdown页面
+2. 遵守上述所有编辑约束（如有）
+3. 使用Markdown格式（标题、列表、引用块等）
+4. 如果约束要求frontmatter，在页面开头添加YAML frontmatter
+5. 只输出Wiki页面的Markdown内容，不要解释

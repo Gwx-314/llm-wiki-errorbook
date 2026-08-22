@@ -32,8 +32,8 @@
 
 ```
 .
-├── generate_dataset.py     # 数据集生成器：36 条三级约束 + 完整 Ground Truth 标注
-├── test_constraints.json   # 36 条约束（global=11, domain=13, page=12）——训练集
+├── generate_dataset.py     # 数据集生成器：43 条三级约束 + 完整 Ground Truth 标注
+├── test_constraints.json   # 43 条约束（global=11, domain=17, page=15）——训练集
 ├── ground_truth.json       # 标准答案：8 对冗余 + 6 对冲突 + 20 对人工兼容，每对附带理由
 ├── level_definitions.md    # 三级分层（Global/Domain/Page）语义定义与优先级规则
 ├── dev_set_constraints.json     # 开发集：20 条规则（可用于调参/发现问题）
@@ -42,24 +42,23 @@
 ├── test_set_constraints.json    # 测试集：一次性 20 条新规则（不可用于调参）
 ├── test_set_ground_truth.json   # 测试集 GT：5 对冗余 + 3 对冲突
 ├── test_set_eval.py        # 测试集评估（参数冻结，只运行一次）
-├── llm_utils.py            # LLM 调用封装 + bge 嵌入 + 启发式回退
+├── llm_utils.py            # LLM 调用封装 + bge 嵌入 + 启发式回退 + 判定缓存
 ├── experiment.py           # 主实验：B/D/C/F 四组 + Random Drop baseline
 ├── classify_rule.py        # 新规则自动分层工具（含 demo）
 ├── experiment_result.json  # 训练集实验指标结果
 ├── dev_set_result.json     # 开发集指标结果
 ├── test_set_result.json    # 测试集指标结果（held-out 一次性）
 ├── final_constraints.txt   # F 组最终精简后的约束
-├── wiki_tasks.py           # 下游实验：10 个 Wiki 编译任务（raw doc + 页面类型 + 约束过滤）
+├── wiki_tasks.py           # 下游实验：10 个 Wiki 编译任务（3人物+2组织+2媒体+2产品+1项目）
 ├── wiki_compile.py         # 下游实验主流程：6 组 Error Book → LLM 编译 60 个页面
-├── wiki_checker.py         # 统一 Checker：程序化格式检查 + AI Judge 语义检查
+├── wiki_checker.py         # 统一 Checker：程序化检查 + AI Judge（结构化 JSON 输出）
 ├── wiki_significance.py    # 下游结果显著性分析（task 级配对 bootstrap）
 ├── judge_validation.py     # AI Judge 有效性校验（构造基准 + 真实判定抽样 + 人工复核）
-├── judge_validation.json   # 校验结果（Part A 100% 配对全对 / Part C 95% 人工一致率）
+├── judge_validation.json   # 校验结果
 ├── judge_audit_sample.json # 抽样的 20 条真实判定（供人工复核）
-├── wiki_results.json       # 下游结果表（Error Book Token / Error Rate）
-├── wiki_failure_cases.json # 下游全部 132 例失败案例（含 evidence）
-├── wiki_typical_failures.json  # 典型失败案例（每类检查方式一例）
-└── wiki_pages/             # 产出的 60 个 Wiki Markdown 页面（10 任务 × 6 组）
+├── wiki_results.json       # 下游结果表（Error Book Token / Error Rate / 失败案例）
+├── wiki_failure_cases.json # 下游全部失败案例（结构化，含 evidence/severity）
+└── outputs/                # 可复现产物：6 组 × 10 任务页面 + prompts/ + experiment_config.json
 ```
 
 ## 快速开始
@@ -142,24 +141,27 @@ python experiment.py
 - **Conflict P/R/F1**：冲突检测的准确率/召回率/F1（对照 ground truth 6 对冲突）
 - **关键约束覆盖率**：GT 冗余/冲突涉及的约束信息是否保留（对比 Random Drop）
 
-### 当前结果（bge 语义模型 + DeepSeek LLM 联合判定，融合架构）
+### 当前结果（43 条约束，bge 语义模型 + DeepSeek LLM 联合判定，融合架构）
 
 | 组别     | 约束数 | Token |    Token缩减   |    冗余F1   |    冲突F1   |
 | ------ | :-: | :---: | :----------: | :-------: | :-------: |
-| B(原始)  |  36 |  771  |      0%      |     -     |     -     |
-| D(去冗余) |  29 |  665  |    13.75%    | **0.933** |     -     |
-| C(消冲突) |  33 |  699  |     9.34%    |     -     | **0.923** |
-| F(完整)  |  26 |  593  |  **23.09%**  | **0.933** | **0.923** |
-| R(随机)  |  26 |   -   | 27.60%±1.41% |     -     |     -     |
+| B(原始)  |  43 |  916  |      0%      |     -     |     -     |
+| D(去冗余) |  36 |  810  |    11.57%    | **0.933** |     -     |
+| C(消冲突) |  40 |  844  |     7.86%    |     -     | **0.800** |
+| F(完整)  |  33 |  738  |  **19.43%**  | **0.933** | **0.800** |
+| R(随机)  |  33 |   -   | 23.38%±1.22% |     -     |     -     |
 
 - 冗余检测 **P=1.0, R=0.875, F1=0.933**：零误报
-- 冲突检测 **P=0.857, R=1.0, F1=0.923**：**召回 100%**——含需上下位词知识的对  
-  （"媒体⊇电影、制作人员⊇导演"），这是纯启发式无法覆盖的
-- F 组关键约束覆盖率 **85%** vs Random Drop **71.95%**：证明 F 的删减是"语义精准"  
-  而非"随机丢弃"（token 缩减幅度相近：23.09% vs 27.60%）
+- 冲突检测 **P=0.667, R=1.0, F1=0.800**：**召回 100%**——含需上下位词知识的对
+  （"媒体⊇电影、制作人员⊇导演"），这是纯启发式无法覆盖的；新增的产品/项目类约束
+  带来 3 个误报（P 由 0.857 降至 0.667），集中在泛化边界上
+- F 组关键约束覆盖率 **85%** vs Random Drop **76.65%**：证明 F 的删减是"语义精准"
+  而非"随机丢弃"（token 缩减幅度相近：19.43% vs 23.38%）
 
-> 对比：无 LLM 的纯启发式回退为 冗余 F1=0.933 / 冲突 F1=0.800（R=0.667）。  
-> 接入大模型后冲突 F1 提升至 **0.923**，且召回率从 66.7% 提升到 100%。
+> 对比：无 LLM 的纯启发式回退为 冗余 F1=0.933 / 冲突 F1=0.800。
+> 数据集从 36 条扩至 43 条（新增 d14-d17/p13-p15 支持产品/项目页型）后重跑，
+> 冗余指标不变，冲突召回保持 100%、精度因新题材泛化略降。
+> 早期 36 条版本的历史数值（F=26条/593 tokens/23.09%，冲突 F1=0.923）见 git 历史。
 
 ### 开发集 / 测试集分离验证（保护泛化性评估）
 
@@ -204,59 +206,132 @@ python experiment.py
 ## 下游 Wiki 编译实验（6 组 × 10 任务）
 
 **目标**：上游（约束精简）指标再好，也要回答"精简后的 Error Book 喂给编译 LLM，
-产出页面是否更合规"。为此构建端到端下游评测。
+产出页面是否更合规"。为此构建端到端下游评测，全流程与实验规范一一对应。
 
-**设计**（`wiki_tasks.py` + `wiki_compile.py`）：
+### 小型任务集（`wiki_tasks.py`）
 
-- **10 个编译任务**：每个含 raw document、页面类型（domain_type）、页面标签、页面名，
-  覆盖训练集全部页面题材（人物/电影/软件/游戏/城市等）
-- **6 组 Error Book**：NEB（无约束）/ ORIG（36 条原始）/ RD（随机保留 26 条）/
-  DO（仅去冗余 29 条）/ CO（仅消冲突 33 条）/ OURS（完整管线 26 条）
-- **统一 Checker**（`wiki_checker.py`）：程序化检查（frontmatter、双方括号链接、
-  Related Pages 章节、引用块摘要、表格表头、标题-文件名一致等）+ AI Judge
-  （语义规则，如"事实需来源引用"，输出 evidence）
-- **Golden Standard**：所有组的产出统一用 **OURS 的适用约束集**检查
-  （按 global 恒适用 / domain 匹配页面类型 / page 匹配页面标签过滤），
-  避免各组自评导致 NEB 无从检查的不公平
+10 个编译任务，按页面类型分布设计，覆盖约束集全部 5 种页面类型：
 
-**第一张下游结果表**（`wiki_results.json`）：
+| 页面类型 | 数量 | 任务 |
+| :-: | :-: | :-- |
+| 人物页 | 3 | John V（已故历史人物）、Marie Curie、Ada Lovelace |
+| 组织页 | 2 | TechCorp（虚构公司）、WHO（真实组织） |
+| 媒体页 | 2 | Inception（电影）、The Social Dilemma（纪录片） |
+| 产品页 | 2 | Product A 3.0（虚构产品）、TensorFlow（真实产品） |
+| 项目页 | 1 | Smart Report Project（虚构项目） |
 
-| 组别 | Error Book Token | 违规数/评估数 | Error Rate |
-| :-: | :-: | :-: | :-: |
-| NEB（无约束）  |   0 | 33/90 | **36.67%** |
-| ORIG（原始36） | 771 | 20/90 | 22.22% |
-| RD（随机26）   | 571 | 22/90 | 24.44% |
-| DO（去冗余29） | 665 | 18/90 | **20.00%** |
-| CO（消冲突33） | 699 | 19/90 | 21.11% |
-| OURS（完整26） | 593 | 20/90 | 22.22% |
+每个任务含 raw document（含足以满足约束的事实）、页面类型（domain_type）、
+页面标签（用于 page 级约束匹配）、页面名。
+
+### 六组对比（`wiki_compile.py::generate_error_books`）
+
+| 组别 | 处理 | 回答的问题 |
+| :-: | :-- | :-- |
+| NEB（无约束） | 空 Error Book | 没有 Error Book 会怎样（Error Book 整体价值） |
+| ORIG（原始） | 43 条全量约束 | 原版"只增不减"的基线 |
+| RD（随机删减） | 随机保留 33 条（与 OURS 同数量，seed=42） | 删约束本身 vs 智能删约束 |
+| DO（仅去冗余） | 36 条 | 去冗余组件的独立贡献 |
+| CO（仅消冲突） | 40 条 | 冲突消解组件的独立贡献 |
+| OURS（完整管线） | 33 条 | 完整方法 |
+
+### 核心指标：Wiki Compilation Error Rate
+
+**Error Rate = 违反的适用约束数 / 评估的适用约束总数**。
+所有组的产出统一用 **OURS 管线的适用约束集**作为 golden standard 检查
+（global 恒适用 / domain 匹配页面类型 / page 匹配页面标签过滤），
+避免各组自评导致 NEB 无从检查的不公平。
+
+### 统一 Checker（`wiki_checker.py`）
+
+简单格式规则走**程序化检查**（frontmatter 字段、`[[双方括号]]` 链接、
+Related Pages/Sources 章节、引用块摘要、表格表头、标题-文件名一致、外部链接
+URL 格式、Markdown 格式、概述/Key Facts 章节等），需要语义理解的规则走
+**AI Judge**（LLM 判定）。
+
+两种路径输出**统一的结构化结果**，可逐条复核：
+
+```json
+{
+  "page_id": "task02_Marie_Curie",
+  "constraint_id": "d02",
+  "constraint": "人物页面需要包含出生和死亡日期信息，如果适用的话",
+  "status": "ok",                       // ok | violated | skipped
+  "evidence": "Key Facts 列出出生/死亡日期…",  // 判定依据，可人工审查
+  "severity": "minor",                  // major | minor | info（按模态词推断）
+  "method": "ai-judge",                 // programmatic | ai-judge | skip
+  "check_name": "ai-judge"
+}
+```
+
+AI Judge 的 LLM 输出强制为严格 JSON（`{"status", "evidence"}`），
+severity 由约束模态词推断（"必须/不得省略"→major，"应当/需要"→minor，
+"可以/无需"→info）。
+
+### 实验流程（六步）
+
+```
+1. 准备任务集（10 个 raw documents，页面类型分布固定）
+2. 生成 6 组 Error Book（OURS 输出同时作为 golden standard）
+3. 统一 LLM 调用（同一模型 deepseek-chat、温度 0、max_tokens 2000）
+4. 页面保存到 outputs/{group}/{task_id}_{page_name}.md，prompt 保存到 outputs/{group}/prompts/
+5. 统一 Checker 检查（程序化 + AI Judge，结构化输出）
+6. 统计：Error Rate、Token 开销、失败案例（含 evidence/severity）
+```
+
+### 公平性控制
+
+- **同一批 raw documents**：6 组共享完全相同的原始资料
+- **同一个 LLM**：相同模型/温度/输出格式，无 API 时全部回退启发式
+- **相同任务**：不允许任何组跳过困难页面
+- **RD 同数量**：随机删减保留条数与 OURS 完全一致（33 条，seed=42）
+- **同一套 Checker**：所有组用同一 golden standard 评
+- **可复现**：prompts、随机种子、模型参数、阈值全部落盘
+  （`outputs/experiment_config.json`），LLM 判定缓存保证重放一致
+
+**下游结果表**（`wiki_results.json`，43 条约束 Error Book，golden standard 33 条、
+101 次检查/组，其中 10 次为不可程序化判定的 SKIP）：
+
+| 组别 | Error Book Token | 失败/评估数 | Error Rate | Bootstrap 95% CI |
+| :-: | :-: | :-: | :-: | :-: |
+| NEB（无约束）  |   0 | 46/101 | **45.54%** | [42.3%, 48.6%] |
+| ORIG（原始43） | 916 | 24/101 | 23.76% | [17.1%, 30.4%] |
+| RD（随机33）   | 700 | 43/101 | 42.57% | [35.3%, 49.0%] |
+| DO（去冗余36） | 810 | 23/101 | 22.77% | [16.2%, 29.8%] |
+| CO（消冲突40） | 844 | 24/101 | 23.76% | [16.8%, 31.6%] |
+| OURS（完整33） | 738 | 19/101 | **18.81%** | [14.1%, 23.5%] |
 
 **显著性分析**（`wiki_significance.py`，task 级配对 bootstrap 10000 次，seed=42）：
 
-- **NEB vs 其余任一组：p < 0.001，显著**——Error Book 整体价值的直接下游证据
-  （无约束时编译 LLM 大量违反 frontmatter/摘要/引用等格式规范）
-- **约束处理组之间（ORIG/RD/DO/CO/OURS）两两 p = 0.22~1.00，均不显著**：
-  DO(20.00%) 与 OURS(22.22%) 仅差 2 次检查，差异完全在噪声范围内。
-  10 任务 × ~90 检查的样本量只足以分辨"有无约束"，不足以分辨约束处理策略优劣
-- 结论：第一张表的组间排序（DO 最优）**不构成统计结论**；
-  需扩任务数（估计 50+ 任务）才能检验智能删减 vs 随机删减的下游差异
+- **NEB vs 其余智能组（ORIG/DO/CO/OURS）：p < 0.001，显著**——Error Book 整体
+  价值的直接下游证据（无约束时编译 LLM 大量违反 frontmatter/摘要/引用等规范）
+- **OURS vs ORIG：p = 0.010，显著**——完整管线（去冗余 + 消冲突 + 分层重组）显著
+  优于原始全量约束书，同时 token 省 19.43%（916 → 738）
+- **RD vs NEB：p = 0.558，不显著**——随机删减≈无 Error Book：随机丢掉的关键约束
+  （如 frontmatter 规范、Related Pages）直接摧毁约束书的下游价值
+- **RD vs ORIG/DO/CO/OURS：p < 0.001，显著**——智能删减显著优于随机删减的
+  下游证据
+- **OURS vs DO（p=0.269）/ CO（p=0.200）：不显著**——OURS 绝对值最低但相对
+  单一策略组尚未达统计显著；10 任务样本量下这是诚实结论
+- 方向汇总：智能组排序 OURS < DO < ORIG = CO ≪ RD ≈ NEB，与上游
+  "更少更准的约束"目标一致
 
-**失败案例分布**（132 例，`wiki_failure_cases.json`，典型样本 `wiki_typical_failures.json`）：
+**失败案例分布**（179 例，`wiki_failure_cases.json`）：
 
 | 检查方式 | 失败数 | 典型表现 |
 | :-: | :-: | :-: |
-| ai-judge（语义） | 58 | 事实陈述无来源引用（NEB 占多数） |
-| frontmatter-type | 31 | 缺 type/created/updated 元数据 |
-| section-related | 27 | 缺 Related Pages / Related Sources 章节 |
+| ai-judge（语义） | 86 | 事实陈述无来源引用（g03，60 例，NEB/RD 占多数） |
+| frontmatter-type | 29 | 缺 type/created/updated 元数据 |
+| section-related | 28 | 缺 Related Pages / Related Sources 章节 |
+| wiki-links | 16 | 未用 [[双方括号]] 链接 |
+| title-filename | 12 | 标题与文件名不一致（WHO、Product_A_3_0 等） |
 | blockquote 摘要 | 6 | 标题下无一句话引用块摘要 |
-| title-filename | 6 | 标题与文件名不一致 |
-| wiki-links | 3 | 未用 [[双方括号]] 链接 |
-| key-facts-section | 1 | 人物页缺 Key Facts 章节 |
+| key-facts-section | 2 | 人物页缺 Key Facts 章节 |
 
-产出的 60 个 Wiki 页面见 `wiki_pages/*.md`（10 任务 × 6 组）。
+产出的 60 个 Wiki 页面与全部编译 prompt 见 `outputs/{GROUP}/`（10 任务 × 6 组）。
 
 ### AI Judge 有效性校验（`judge_validation.py`）
 
-下游错误率中 58 次失败来自 AI Judge（LLM 语义判定），因此需要回答
+下游错误率中 86 次失败来自 AI Judge（LLM 语义判定），因此需要回答
 "Judge 本身的判定可信吗"。三部分校验：
 
 **Part A — 构造性基准（真值已知）**：9 条语义约束 × (干净版 + 损坏版)。
@@ -267,6 +342,7 @@ ISBN/出版信息行、Ernest I 链接等），必然违反约束。
 | :-: | :-: |
 | 干净版判 PASS（不冤枉好页面） | **9/9 = 100%** |
 | 损坏版判 FAIL（真违规全检出） | **9/9 = 100%** |
+| 配对全对率 | **100%** |
 
 > 方法论插曲：v1 初跑报 3 个"漏判"，逐条人工审查后确认其中 **2 个是 GT 标注
 > 错误**（损坏正则未删干净，如"自1420年**建成**"不匹配"建于"、
@@ -274,26 +350,45 @@ ISBN/出版信息行、Ernest I 链接等），必然违反约束。
 > 1 个是 Judge 真实宽松倾向（把 frontmatter `created` 拉伸解读为"发布日期"）。
 > 加强损坏模式后重跑全对。构造基准自身的 GT 也要人工验证，不能盲信。
 
-**Part B/C — 真实判定抽样人工复核**：重放下游实验全部 234 次 AI-judge 判定
-（LLM 缓存保证与原实验一致，PASS=176 / FAIL=58），分层抽样 20 条
+**Part B/C — 真实判定抽样人工复核**：重放下游实验全部 288 次 AI-judge 判定
+（LLM 缓存保证与原实验一致，PASS=202 / FAIL=86），分层抽样 20 条
 （10 PASS + 10 FAIL，seed=42）逐条人工比对约束与页面全文：
 
 | 指标 | 结果 |
 | :-: | :-: |
-| 人工复核一致率 | **19/20 = 95%** |
+| 人工复核一致率 | **20/20 = 100%** |
 | PASS 判定复核通过 | 10/10（零冤枉） |
-| FAIL 判定复核通过 | 9/10 |
+| FAIL 判定复核通过 | 10/10 |
 
-唯一不一致：g03（"事实陈述必须有来源引用"）在 task10 编辑指南页上出现
-**组间口径漂移**——CO 组判 PASS（"规范性内容不构成事实断言"）、
-OURS 组判 FAIL（把规范性要求当作需引用的陈述），两个页面性质相同却判定相反。
-g03 也是抽样中占比最高（12/20）且主观性最强的约束。
+复核中发现并记录了两类已知边界（均不影响组间排序）：
+
+1. **g11 口径模糊**（"完整详细、不省略关键细节"）：task04 上 NEB 判 PASS、
+   RD 判 FAIL——两页关键事实均齐全，差异在叙事段落与 wikilink 密度，属语义
+   模糊约束的固有判定噪声；同任务 task01 上 ORIG/RD/DO 同判 FAIL，口径一致
+2. **d13 跨组口径漂移**：task07 媒体页上 OURS（人员名单更全、含简介）判 FAIL、
+   RD（名单更简）判 PASS——方向为**低估 RD 错误率（不利于 OURS）**，
+   不影响"OURS 最低"的结论方向
 
 **结论**：AI Judge 判定有效——干净页面零误伤、注入违规全检出、真实判定
-95% 与人工一致；已知误差集中于"引用支持"类高主观性约束上的口径漂移，
-评估该类约束的错误率时应注意 ±5% 的判定噪声。
+100% 与人工一致；残余风险集中于 g03/g11/d13 等高主观性约束上的口径漂移，
+评估该类约束的错误率时应注意判定噪声。
 
-### 消解策略探索：v1 删除 vs v2 合并
+> **方法论插曲：人工抽样复核直接抓出两个管线级 bug**。
+> Part C 第一轮复核（36 条约束时期任务集）发现 8/10 NEB 页面内容与任务无关
+> （task02 出现 Inception 电影页），追溯发现**编译缓存键只含 task_id + 组名 +
+> 约束文本，不含 raw_document**——新旧任务集复用 task_id 导致命中陈旧缓存；
+> 同时发现 judge 缓存键只用页面前 500 字符，存在跨组共享判定的公平性风险。
+> 两者均修复为"完整 prompt/判定输入的 md5 哈希"（`wiki_compile.py` /
+> `wiki_checker.py`）。第二轮复核又发现 task10（项目页）被误适用
+> d15/p14 两条产品/项目字面撞车的约束（`wiki_tasks.py` 裸子串匹配缺陷），
+> 修复为「{类型}类型页面」短语匹配 + 泛化类型词标签排除。三次修复后重跑全部
+> 下游实验与校验，得到上表最终数字。教训：**缓存键必须唯一决定 prompt 的全部
+> 输入；约束适用性匹配不能靠裸子串；抽样人工复核是 LLM 管线的必要质检环节**。
+
+### 消解策略探索：v1 删除 vs v2 合并（36 条约束时期的历史实验）
+
+> 注：本节实验基于早期 36 条约束数据集（F=26 条），数据集扩至 43 条后未重跑 v2
+> （其假设已被证伪），数值仅作历史记录存档。
 
 下游首跑发现 DO（保留冲突对）错误率最低，引发假设：**v1 按优先级删除低优先级约束，
 同时丢掉了例外上下文，可能是 OURS 未占优的原因**。为此实现 v2 合并策略
@@ -331,7 +426,7 @@ g03 也是抽样中占比最高（12/20）且主观性最强的约束。
 | 维度 | 腾讯原版 Error Book | 本文改进 |
 | --- | --- | --- |
 | 去冗余 | ❌ 无，约束只增不减 | ✅ bge 嵌入 + 层次聚类 + LLM 精判（F1=0.933） |
-| 冲突检测 | ❌ 无系统检测，靠 LLM 周期性修复 | ✅ 四级级联：bge 初筛→模态反向→LLM 确认→例外豁免（F1=0.923, R=1.0） |
+| 冲突检测 | ❌ 无系统检测，靠 LLM 周期性修复 | ✅ 四级级联：bge 初筛→模态反向→LLM 确认→例外豁免（F1=0.800, R=1.0） |
 | 冲突消解 | ❌ 无，靠 LLM 重新生成页面 | ✅ global > domain > page 三级优先级裁决 |
 | 约束分层 | ❌ 扁平结构 | ✅ 三级分层 + 自动归类（10/10 准确） |
 | 语义模型 | ❌ 无 | ✅ bge-small-zh-v1.5（512 维向量） |
@@ -343,18 +438,18 @@ g03 也是抽样中占比最高（12/20）且主观性最强的约束。
 
 | 指标 | B 组（原版） | F 组（改进后） | Random Drop |
 | --- | :-: | :-: | :-: |
-| 约束数 | 36 | 26（-27.8%） | 26（随机删） |
-| Token 缩减 | 0% | **23.09%** | 27.60%±1.41% |
+| 约束数 | 43 | 33（-23.3%） | 33（随机删） |
+| Token 缩减 | 0% | **19.43%** | 23.38%±1.22% |
 | 冗余 F1 | — | **0.933**（P=1.0, R=0.875） | — |
-| 冲突 F1 | — | **0.923**（P=0.857, R=1.0） | — |
-| 关键约束覆盖率 | — | **85%** | 71.95%±7.24% |
+| 冲突 F1 | — | **0.800**（P=0.667, R=1.0） | — |
+| 关键约束覆盖率 | — | **85%** | 76.65%±6.97% |
 
 > 腾讯消融实验显示去掉 Error Book 后 HotpotQA F1 从 0.839 降至 0.801（↓0.038），
 > 证明了 Error Book 的整体价值，但未评估约束本身的质量。本文首次对约束管理质量
-> 进行量化评估：在保持 85% 关键约束覆盖率的前提下缩减 23.09% 的 token 开销，
+> 进行量化评估：在保持 85% 关键约束覆盖率的前提下缩减 19.43% 的 token 开销，
 > 冗余检测零误报（P=1.0）、冲突检测召回 100%（R=1.0）；在一次性测试集上
 > 泛化指标为冗余 F1=0.889 / 冲突 F1=0.667（召回保持 100%，精度下降为泛化代价）；
-> 下游 6 组编译实验中"有无 Error Book"的差异显著（p<0.001，36.67% vs 22.22%）。
+> 下游 6 组编译实验中"有无 Error Book"的差异显著（详见下游实验章节）。
 
 ## 备注
 

@@ -3,360 +3,360 @@
   "n_tasks": 10,
   "group_ci": {
     "NEB": {
-      "fails": 33,
-      "evaluated": 90,
-      "error_rate": 0.3667,
+      "fails": 46,
+      "evaluated": 101,
+      "error_rate": 0.4554,
       "bootstrap_ci95": [
-        0.3131,
-        0.427
+        0.4231,
+        0.4857
       ],
       "wilson_ci95_independent": [
-        0.2745,
-        0.4698
+        0.3617,
+        0.5524
       ]
     },
     "ORIG": {
-      "fails": 20,
-      "evaluated": 90,
-      "error_rate": 0.2222,
+      "fails": 24,
+      "evaluated": 101,
+      "error_rate": 0.2376,
       "bootstrap_ci95": [
-        0.1685,
-        0.2841
+        0.1714,
+        0.3039
       ],
       "wilson_ci95_independent": [
-        0.1487,
-        0.3185
+        0.1652,
+        0.3293
       ]
     },
     "RD": {
-      "fails": 22,
-      "evaluated": 90,
-      "error_rate": 0.2444,
+      "fails": 43,
+      "evaluated": 101,
+      "error_rate": 0.4257,
       "bootstrap_ci95": [
-        0.1828,
-        0.3171
+        0.3529,
+        0.4902
       ],
       "wilson_ci95_independent": [
-        0.1673,
-        0.3425
+        0.3338,
+        0.5232
       ]
     },
     "DO": {
-      "fails": 18,
-      "evaluated": 90,
-      "error_rate": 0.2,
+      "fails": 23,
+      "evaluated": 101,
+      "error_rate": 0.2277,
       "bootstrap_ci95": [
-        0.1613,
-        0.2418
+        0.1616,
+        0.2981
       ],
       "wilson_ci95_independent": [
-        0.1304,
-        0.2941
+        0.1568,
+        0.3186
       ]
     },
     "CO": {
-      "fails": 19,
-      "evaluated": 90,
-      "error_rate": 0.2111,
+      "fails": 24,
+      "evaluated": 101,
+      "error_rate": 0.2376,
       "bootstrap_ci95": [
-        0.1667,
-        0.2581
+        0.1683,
+        0.3163
       ],
       "wilson_ci95_independent": [
-        0.1395,
-        0.3063
+        0.1652,
+        0.3293
       ]
     },
     "OURS": {
-      "fails": 20,
-      "evaluated": 90,
-      "error_rate": 0.2222,
+      "fails": 19,
+      "evaluated": 101,
+      "error_rate": 0.1881,
       "bootstrap_ci95": [
-        0.1649,
-        0.2921
+        0.1414,
+        0.2347
       ],
       "wilson_ci95_independent": [
-        0.1487,
-        0.3185
+        0.1239,
+        0.2752
       ]
     }
   },
   "pairwise": {
     "NEB_vs_ORIG": {
-      "diff_error_rate": 0.1444,
+      "diff_error_rate": 0.2178,
       "diff_ci95": [
-        0.0625,
-        0.2209
+        0.1474,
+        0.2812
       ],
-      "p_value": 0.0012,
+      "p_value": 0.0,
       "significant_at_0.05": true
     },
     "NEB_vs_RD": {
-      "diff_error_rate": 0.1222,
+      "diff_error_rate": 0.0297,
       "diff_ci95": [
-        0.046,
-        0.2065
+        -0.04,
+        0.1122
       ],
-      "p_value": 0.0002,
-      "significant_at_0.05": true
+      "p_value": 0.5578,
+      "significant_at_0.05": false
     },
     "NEB_vs_DO": {
-      "diff_error_rate": 0.1667,
+      "diff_error_rate": 0.2277,
       "diff_ci95": [
-        0.1263,
-        0.2111
+        0.1619,
+        0.2772
       ],
       "p_value": 0.0,
       "significant_at_0.05": true
     },
     "NEB_vs_CO": {
-      "diff_error_rate": 0.1556,
+      "diff_error_rate": 0.2178,
       "diff_ci95": [
-        0.093,
-        0.2174
+        0.1386,
+        0.2871
       ],
       "p_value": 0.0,
       "significant_at_0.05": true
     },
     "NEB_vs_OURS": {
-      "diff_error_rate": 0.1444,
+      "diff_error_rate": 0.2673,
       "diff_ci95": [
-        0.0778,
-        0.2093
-      ],
-      "p_value": 0.0002,
-      "significant_at_0.05": true
-    },
-    "ORIG_vs_NEB": {
-      "diff_error_rate": -0.1444,
-      "diff_ci95": [
-        -0.2211,
-        -0.0659
-      ],
-      "p_value": 0.0012,
-      "significant_at_0.05": true
-    },
-    "ORIG_vs_RD": {
-      "diff_error_rate": -0.0222,
-      "diff_ci95": [
-        -0.1011,
-        0.0575
-      ],
-      "p_value": 0.6724,
-      "significant_at_0.05": false
-    },
-    "ORIG_vs_DO": {
-      "diff_error_rate": 0.0222,
-      "diff_ci95": [
-        -0.0556,
-        0.0964
-      ],
-      "p_value": 0.665,
-      "significant_at_0.05": false
-    },
-    "ORIG_vs_CO": {
-      "diff_error_rate": 0.0111,
-      "diff_ci95": [
-        -0.0632,
-        0.0833
-      ],
-      "p_value": 0.866,
-      "significant_at_0.05": false
-    },
-    "ORIG_vs_OURS": {
-      "diff_error_rate": 0.0,
-      "diff_ci95": [
-        -0.069,
-        0.0816
-      ],
-      "p_value": 1.0,
-      "significant_at_0.05": false
-    },
-    "RD_vs_NEB": {
-      "diff_error_rate": -0.1222,
-      "diff_ci95": [
-        -0.2065,
-        -0.046
+        0.21,
+        0.3232
       ],
       "p_value": 0.0,
       "significant_at_0.05": true
     },
-    "RD_vs_ORIG": {
-      "diff_error_rate": 0.0222,
+    "ORIG_vs_NEB": {
+      "diff_error_rate": -0.2178,
       "diff_ci95": [
-        -0.0595,
-        0.1023
+        -0.28,
+        -0.15
       ],
-      "p_value": 0.6728,
+      "p_value": 0.0,
+      "significant_at_0.05": true
+    },
+    "ORIG_vs_RD": {
+      "diff_error_rate": -0.1881,
+      "diff_ci95": [
+        -0.2593,
+        -0.1146
+      ],
+      "p_value": 0.0,
+      "significant_at_0.05": true
+    },
+    "ORIG_vs_DO": {
+      "diff_error_rate": 0.0099,
+      "diff_ci95": [
+        -0.049,
+        0.08
+      ],
+      "p_value": 0.9188,
       "significant_at_0.05": false
+    },
+    "ORIG_vs_CO": {
+      "diff_error_rate": 0.0,
+      "diff_ci95": [
+        -0.0495,
+        0.0481
+      ],
+      "p_value": 1.0,
+      "significant_at_0.05": false
+    },
+    "ORIG_vs_OURS": {
+      "diff_error_rate": 0.0495,
+      "diff_ci95": [
+        0.01,
+        0.0938
+      ],
+      "p_value": 0.0104,
+      "significant_at_0.05": true
+    },
+    "RD_vs_NEB": {
+      "diff_error_rate": -0.0297,
+      "diff_ci95": [
+        -0.11,
+        0.0412
+      ],
+      "p_value": 0.563,
+      "significant_at_0.05": false
+    },
+    "RD_vs_ORIG": {
+      "diff_error_rate": 0.1881,
+      "diff_ci95": [
+        0.1146,
+        0.2596
+      ],
+      "p_value": 0.0,
+      "significant_at_0.05": true
     },
     "RD_vs_DO": {
-      "diff_error_rate": 0.0444,
+      "diff_error_rate": 0.198,
       "diff_ci95": [
-        -0.0204,
-        0.1084
+        0.13,
+        0.2642
       ],
-      "p_value": 0.2194,
-      "significant_at_0.05": false
+      "p_value": 0.0,
+      "significant_at_0.05": true
     },
     "RD_vs_CO": {
-      "diff_error_rate": 0.0333,
+      "diff_error_rate": 0.1881,
       "diff_ci95": [
-        -0.0412,
-        0.1149
+        0.1,
+        0.27
       ],
-      "p_value": 0.4844,
-      "significant_at_0.05": false
+      "p_value": 0.0002,
+      "significant_at_0.05": true
     },
     "RD_vs_OURS": {
-      "diff_error_rate": 0.0222,
+      "diff_error_rate": 0.2376,
       "diff_ci95": [
-        -0.033,
-        0.087
+        0.1667,
+        0.299
       ],
-      "p_value": 0.6196,
-      "significant_at_0.05": false
+      "p_value": 0.0,
+      "significant_at_0.05": true
     },
     "DO_vs_NEB": {
-      "diff_error_rate": -0.1667,
+      "diff_error_rate": -0.2277,
       "diff_ci95": [
-        -0.2111,
-        -0.1263
+        -0.2772,
+        -0.1649
       ],
       "p_value": 0.0,
       "significant_at_0.05": true
     },
     "DO_vs_ORIG": {
-      "diff_error_rate": -0.0222,
+      "diff_error_rate": -0.0099,
       "diff_ci95": [
-        -0.0976,
-        0.0549
+        -0.08,
+        0.0495
       ],
-      "p_value": 0.6544,
+      "p_value": 0.93,
       "significant_at_0.05": false
     },
     "DO_vs_RD": {
-      "diff_error_rate": -0.0444,
+      "diff_error_rate": -0.198,
       "diff_ci95": [
-        -0.1098,
-        0.0213
+        -0.2626,
+        -0.13
       ],
-      "p_value": 0.2272,
-      "significant_at_0.05": false
+      "p_value": 0.0,
+      "significant_at_0.05": true
     },
     "DO_vs_CO": {
-      "diff_error_rate": -0.0111,
+      "diff_error_rate": -0.0099,
       "diff_ci95": [
-        -0.0476,
-        0.0235
+        -0.0722,
+        0.0463
       ],
-      "p_value": 0.741,
+      "p_value": 0.8866,
       "significant_at_0.05": false
     },
     "DO_vs_OURS": {
-      "diff_error_rate": -0.0222,
+      "diff_error_rate": 0.0396,
       "diff_ci95": [
-        -0.1,
-        0.046
+        -0.0294,
+        0.0971
       ],
-      "p_value": 0.6734,
+      "p_value": 0.2686,
       "significant_at_0.05": false
     },
     "CO_vs_NEB": {
-      "diff_error_rate": -0.1556,
+      "diff_error_rate": -0.2178,
       "diff_ci95": [
-        -0.2165,
-        -0.093
+        -0.2857,
+        -0.14
       ],
       "p_value": 0.0,
       "significant_at_0.05": true
     },
     "CO_vs_ORIG": {
-      "diff_error_rate": -0.0111,
+      "diff_error_rate": 0.0,
       "diff_ci95": [
-        -0.0854,
-        0.0588
+        -0.0481,
+        0.0495
       ],
-      "p_value": 0.8524,
+      "p_value": 1.0,
       "significant_at_0.05": false
     },
     "CO_vs_RD": {
-      "diff_error_rate": -0.0333,
+      "diff_error_rate": -0.1881,
       "diff_ci95": [
-        -0.1125,
-        0.0412
+        -0.27,
+        -0.1
       ],
-      "p_value": 0.476,
-      "significant_at_0.05": false
+      "p_value": 0.0002,
+      "significant_at_0.05": true
     },
     "CO_vs_DO": {
-      "diff_error_rate": 0.0111,
+      "diff_error_rate": 0.0099,
       "diff_ci95": [
-        -0.0235,
-        0.0471
+        -0.0467,
+        0.0722
       ],
-      "p_value": 0.7742,
+      "p_value": 0.8842,
       "significant_at_0.05": false
     },
     "CO_vs_OURS": {
-      "diff_error_rate": -0.0111,
+      "diff_error_rate": 0.0495,
       "diff_ci95": [
-        -0.0909,
-        0.0652
+        -0.0192,
+        0.1212
       ],
-      "p_value": 0.8982,
+      "p_value": 0.1998,
       "significant_at_0.05": false
     },
     "OURS_vs_NEB": {
-      "diff_error_rate": -0.1444,
+      "diff_error_rate": -0.2673,
       "diff_ci95": [
-        -0.2083,
-        -0.0778
+        -0.3229,
+        -0.21
       ],
       "p_value": 0.0,
       "significant_at_0.05": true
     },
     "OURS_vs_ORIG": {
-      "diff_error_rate": 0.0,
+      "diff_error_rate": -0.0495,
       "diff_ci95": [
-        -0.0814,
-        0.069
+        -0.0947,
+        -0.0101
       ],
-      "p_value": 1.0,
-      "significant_at_0.05": false
+      "p_value": 0.01,
+      "significant_at_0.05": true
     },
     "OURS_vs_RD": {
-      "diff_error_rate": -0.0222,
+      "diff_error_rate": -0.2376,
       "diff_ci95": [
-        -0.0854,
-        0.033
+        -0.297,
+        -0.1667
       ],
-      "p_value": 0.6032,
-      "significant_at_0.05": false
+      "p_value": 0.0,
+      "significant_at_0.05": true
     },
     "OURS_vs_DO": {
-      "diff_error_rate": 0.0222,
+      "diff_error_rate": -0.0396,
       "diff_ci95": [
-        -0.0465,
-        0.1023
+        -0.0971,
+        0.0294
       ],
-      "p_value": 0.6872,
+      "p_value": 0.283,
       "significant_at_0.05": false
     },
     "OURS_vs_CO": {
-      "diff_error_rate": 0.0111,
+      "diff_error_rate": -0.0495,
       "diff_ci95": [
-        -0.0659,
-        0.092
+        -0.1212,
+        0.0192
       ],
-      "p_value": 0.9008,
+      "p_value": 0.211,
       "significant_at_0.05": false
     }
   },
   "conclusions": [
     "NEB vs OURS: p=0.000 显著 —— Error Book 整体有效性的下游证据（显著）",
-    "DO vs OURS: p=0.673（20.00% vs 22.22%，不显著）",
-    "RD vs OURS: p=0.620；RD vs DO: p=0.219 —— 智能删减优于随机删减的下游证据在当前样本量下不显著",
-    "NEB vs ORIG: p=0.001 —— 原版 Error Book 36 条规则 vs 无规则的差异显著"
+    "DO vs OURS: p=0.269（22.77% vs 18.81%，不显著）",
+    "RD vs OURS: p=0.000；RD vs DO: p=0.000 —— 智能删减优于随机删减的下游证据部分成立",
+    "NEB vs ORIG: p=0.000 —— 原版 Error Book 36 条规则 vs 无规则的差异显著"
   ]
 }

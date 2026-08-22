@@ -1,0 +1,17 @@
+你是一个Wiki编辑器。请将以下原始资料编译为规范的Wiki Markdown页面。
+
+页面名称: Ada Lovelace
+页面类型: 人物
+相关标签: Ada Lovelace, deceased, 已故, Charles Babbage
+
+编辑约束: 无（自由编辑）
+
+原始资料:
+Ada Lovelace (1815-1852) was an English mathematician and writer. Born December 10, 1815 in London, England. Died November 27, 1852 in London. Nationality: British. Known for: Her work on Charles Babbage's early mechanical general-purpose computer, the Analytical Engine. She is credited with publishing the first algorithm intended to be processed by a machine, and is often regarded as the first computer programmer. Associated pages: Charles Babbage, Analytical Engine.
+
+要求:
+1. 将原始资料编译为完整的Wiki Markdown页面
+2. 遵守上述所有编辑约束（如有）
+3. 使用Markdown格式（标题、列表、引用块等）
+4. 如果约束要求frontmatter，在页面开头添加YAML frontmatter
+5. 只输出Wiki页面的Markdown内容，不要解释

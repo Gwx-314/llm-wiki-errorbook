@@ -1,0 +1,17 @@
+你是一个Wiki编辑器。请将以下原始资料编译为规范的Wiki Markdown页面。
+
+页面名称: John V
+页面类型: 人物
+相关标签: John V, deceased, 已故, Ernest I
+
+编辑约束: 无（自由编辑）
+
+原始资料:
+John V (1339-1379), Count of Armagnac from 1371 until his death. He was the son of Ernest I, Count of Armagnac. Born in 1339 in Lectoure, France. Died on May 16, 1379 in Auch. Nationality: French (Armagnac). Key facts: Succeeded his father Ernest I as Count; married Jeanne de Périgord; had children including John VI who succeeded him. Associated pages: Ernest I (father), John VI (son).
+
+要求:
+1. 将原始资料编译为完整的Wiki Markdown页面
+2. 遵守上述所有编辑约束（如有）
+3. 使用Markdown格式（标题、列表、引用块等）
+4. 如果约束要求frontmatter，在页面开头添加YAML frontmatter
+5. 只输出Wiki页面的Markdown内容，不要解释

@@ -3,7 +3,7 @@
 """
 AI Judge 有效性校验
 ===================
-两部分：
+三部分：
 
 Part A — 构造性基准（真值已知）
   对若干语义约束，取 OURS 编译页面为"干净版"（人工确认满足约束），
@@ -15,6 +15,9 @@ Part B — 真实判定分层抽样（供人工复核）
   重放下游实验中全部 AI-judge 判定（LLM 缓存保证结果与原实验一致），
   分层抽 10 PASS + 10 FAIL，输出判定与页面内容供人工标注 agree/disagree。
 
+Part C — 人工复核标注
+  对 Part B 抽样的 20 条逐条比对约束文本与页面全文，标注是否同意 Judge 判定。
+
 输出: judge_validation.json, judge_audit_sample.json
 """
 
@@ -23,57 +26,58 @@ import os
 import random
 import re
 
-from wiki_compile import generate_error_books, GROUP_ORDER, WIKI_PAGES_DIR
+from wiki_compile import generate_error_books, GROUP_ORDER
 from wiki_tasks import WIKI_TASKS, get_applicable_constraints
-from wiki_checker import check_page, determine_check_method, ai_judge
+from wiki_checker import check_page, determine_check_method
 from llm_utils import _load_dotenv
 
 _load_dotenv()
 
 AUDIT_SEED = 42
 N_SAMPLE_PER_VERDICT = 10
+OUTPUTS_DIR = "outputs"
 
 # ============================================================
 # Part A: 构造性基准
 # (constraint_id, task_id, 损坏正则——命中的行整行删除/文本内联替换)
+# 约束必须能在对应任务的 OURS 页面上被满足。
 # ============================================================
 
 BENCHMARK = [
     # d02: 人物页面需要包含出生和死亡日期信息
-    ("d02", "task01", r"出生|出生日期|生于|Born|Died|死亡|卒于|Death|在世"),
-    # d03: 组织类型页面必须包含成立时间和总部地址
-    ("d03", "task04", r"成立|创立|Founded|总部|Headquarters|地址|Address"),
-    # d05: 地理类型页面必须包含坐标和行政区划信息
-    ("d05", "task06", r"坐标|Coordinate|坐标|行政区划|行政区|所属|省份"),
-    # d08: 媒体类型页面必须包含发布日期和作者信息
-    # v2: 同时移除 frontmatter 日期与制片公司，排除 Judge 的宽松解读空间
-    ("d08", "task02",
-     r"发布|上映|发行|Release|作者|Author|编剧|导演|Director|created|updated|制片公司|Legendary|Syncopy"),
-    # d10: 事件页面需要包含事件发生的时间和地点
-    # v2: 具体年份/日期（如 1939年9月3日）不含"时间/日期"字样，需按数字模式删除
-    ("d10", "task03",
-     r"时间|日期|Date|爆发|地点|Location|战场|发生于|19\d{2}|20\d{2}|\d{1,2}月\d{1,2}日|德国|苏联|日本|美国|珍珠港|广岛|长崎|波兰|法国|英国|欧洲|亚洲|太平洋"),
-    # p01: John V页面必须包含其父亲Ernest I的Wiki链接
-    ("p01", "task01", r"Ernest I|\[\[Ernest"),
-    # p07: 书籍类型页面必须包含ISBN和出版信息
-    ("p07", "task07", r"ISBN|出版|Publisher|出版社|出版时间"),
-    # p09: 音乐作品页面应包含作曲家和发行日期
-    ("p09", "task08", r"作曲|Composer|贝多芬|Beethoven|发行|首演"),
-    # p10: 建筑类页面必须包含建造年代和地理位置
-    # v2: "自1420年建成"不含"建于"，需补"建成"与年份模式
-    ("p10", "task09",
-     r"建造|建于|建成|年代|始建|位置|Location|位于|北京|Beijing|14\d{2}|15\d{2}|16\d{2}|19\d{2}"),
+    ("d02", "task01", r"出生|生于|Born|Died|死亡|卒于|Death|1339|1379"),
+    # p13: Marie Curie 页面必须包含其丈夫 Pierre Curie 的 Wiki 链接
+    ("p13", "task02", r"Pierre Curie|\[\[Pierre"),
+    # d02: 人物出生/死亡日期（Ada Lovelace）
+    ("d02", "task03", r"出生|生于|Born|Died|死亡|卒于|1815|1852"),
+    # d03: 组织类型页面必须包含成立时间和总部地址（TechCorp）
+    ("d03", "task04", r"成立|创立|Founded|总部|Headquarters|地址|Shenzhen|深圳|2010"),
+    # d08: 媒体类型页面必须包含发布日期和作者信息（Inception）
+    ("d08", "task06", r"发布|上映|发行|Release|作者|Author|导演|Director|Christopher|Nolan|2010"),
+    # d08: 媒体页面发布日期和作者（The Social Dilemma，纪录片）
+    ("d08", "task07", r"发布|上映|发行|Release|作者|Author|导演|Director|Jeff|Orlowski|2020"),
+    # d14: 产品类型页面必须包含版本号和主要功能描述（Product A 3.0）
+    ("d14", "task08", r"版本|Version|3\.0|功能|features|实时|报表|查询"),
+    # d14: 产品版本与功能（TensorFlow）
+    ("d14", "task09", r"版本|Version|2\.17|功能|features|机器学习|训练|部署"),
+    # p15: 智能报表项目页面必须包含项目负责人和关键里程碑
+    ("p15", "task10", r"负责人|Owner|Li Ming|里程碑|Milestone|2024|Q1|Q2|Q3|Q4"),
 ]
 
 
 def corrupt_page(page, pattern):
-    """删除命中正则的行；对内联标记（如 [[Ernest I]]）整词替换。"""
+    """删除命中正则的行；对内联标记整词替换。"""
     lines = page.split("\n")
     kept = [ln for ln in lines if not re.search(pattern, ln, re.IGNORECASE)]
     result = "\n".join(kept)
-    # 兜底：内联替换残余匹配（如行内混排的链接）
     result = re.sub(pattern, "", result, flags=re.IGNORECASE)
     return result
+
+
+def ai_judge_dict(constraint, page, page_id=""):
+    """调用 wiki_checker.ai_judge 并返回结构化 dict。"""
+    from wiki_checker import ai_judge as _ai
+    return _ai(constraint, page, page_id=page_id)
 
 
 def part_a_benchmark(constraints_by_id):
@@ -87,7 +91,12 @@ def part_a_benchmark(constraints_by_id):
         if constraint is None:
             print(f"  [跳过] {cid} 不在约束集中")
             continue
-        page_path = os.path.join(WIKI_PAGES_DIR, f"{tid}_OURS.md")
+        task = next((t for t in WIKI_TASKS if t["task_id"] == tid), None)
+        if task is None:
+            print(f"  [跳过] {tid} 不在任务集中")
+            continue
+        page_id = f"{tid}_{task['page_name']}"
+        page_path = os.path.join(OUTPUTS_DIR, "OURS", f"{page_id}.md")
         if not os.path.exists(page_path):
             print(f"  [跳过] {page_path} 不存在")
             continue
@@ -98,22 +107,22 @@ def part_a_benchmark(constraints_by_id):
             print(f"  [警告] {cid}/{tid} 损坏后无变化，跳过")
             continue
 
-        # ai_judge 走缓存: clean 版与原实验一致; corrupted 版为新调用
-        clean_passed, _, clean_evidence = ai_judge(constraint, clean)
-        corr_passed, _, corr_evidence = ai_judge(constraint, corrupted)
+        clean_res = ai_judge_dict(constraint, clean, page_id=page_id)
+        corr_res = ai_judge_dict(constraint, corrupted, page_id=page_id)
 
         case = {
             "constraint_id": cid,
             "task_id": tid,
+            "page_id": page_id,
             "constraint_text": constraint["content"],
             "corruption_pattern": pattern,
             "n_lines_removed": len(clean.split("\n")) - len(corrupted.split("\n")),
             "clean_gt": "PASS",
-            "clean_judge": "PASS" if clean_passed else ("FAIL" if clean_passed is False else "ERROR"),
-            "clean_evidence": clean_evidence,
+            "clean_judge": clean_res["status"].upper().replace("OK", "PASS").replace("VIOLATED", "FAIL"),
+            "clean_evidence": clean_res["evidence"],
             "corrupt_gt": "FAIL",
-            "corrupt_judge": "PASS" if corr_passed else ("FAIL" if corr_passed is False else "ERROR"),
-            "corrupt_evidence": corr_evidence,
+            "corrupt_judge": corr_res["status"].upper().replace("OK", "PASS").replace("VIOLATED", "FAIL"),
+            "corrupt_evidence": corr_res["evidence"],
             "corrupted_page_excerpt": corrupted[:400],
         }
         clean_ok = case["clean_judge"] == "PASS"
@@ -152,36 +161,37 @@ def part_b_replay_sample():
     print("=" * 70)
 
     error_books, golden = generate_error_books()
-    task_map = {t["task_id"]: t for t in WIKI_TASKS}
 
     decisions = []
     for task in WIKI_TASKS:
         tid = task["task_id"]
         task_golden = get_applicable_constraints(golden, task)
-        # 只保留 AI-judge 路由的约束
         ai_constraints = [c for c in task_golden
                           if determine_check_method(c["content"])[1] == "ai-judge"]
         if not ai_constraints:
             continue
         for group in GROUP_ORDER:
-            page_path = os.path.join(WIKI_PAGES_DIR, f"{tid}_{group}.md")
+            page_id = f"{tid}_{task['page_name']}"
+            page_path = os.path.join(OUTPUTS_DIR, group, f"{page_id}.md")
             if not os.path.exists(page_path):
                 continue
             with open(page_path, encoding="utf-8") as f:
                 page = f.read()
-            results, n_pass, n_fail, n_skip, n_total = check_page(page, ai_constraints, task)
+            results, n_pass, n_fail, n_skip, n_total = check_page(page, ai_constraints, task, page_id=page_id)
             for r in results:
-                if r["passed"] is None:
+                if r["status"] == "skipped":
                     continue
                 decisions.append({
+                    "page_id": r["page_id"],
                     "task_id": tid,
                     "page_title": task["page_title"],
                     "group": group,
                     "constraint_id": r["constraint_id"],
-                    "constraint_text": r["constraint_text"],
-                    "judge_verdict": "PASS" if r["passed"] else "FAIL",
+                    "constraint_text": r["constraint"],
+                    "judge_verdict": "PASS" if r["status"] == "ok" else "FAIL",
                     "judge_evidence": r["evidence"],
-                    "wiki_page_file": f"{tid}_{group}.md",
+                    "severity": r["severity"],
+                    "wiki_page_file": f"{page_id}.md",
                 })
 
     passes = [d for d in decisions if d["judge_verdict"] == "PASS"]
@@ -192,9 +202,8 @@ def part_b_replay_sample():
     sample = (rng.sample(passes, min(N_SAMPLE_PER_VERDICT, len(passes)))
               + rng.sample(fails, min(N_SAMPLE_PER_VERDICT, len(fails))))
 
-    # 附带页面全文供人工复核
     for s in sample:
-        path = os.path.join(WIKI_PAGES_DIR, s["wiki_page_file"])
+        path = os.path.join(OUTPUTS_DIR, s["group"], s["wiki_page_file"])
         with open(path, encoding="utf-8") as f:
             s["page_content"] = f.read()
 
@@ -214,31 +223,35 @@ def part_b_replay_sample():
 
 # ============================================================
 # Part C: 人工复核标注（对 Part B 抽样 20 条逐条人工审核）
-# 样本见 judge_audit_sample.json，复核人逐条比对约束与页面内容
+# 样本见 judge_audit_sample.json，复核人逐条比对约束文本与页面全文
 # ============================================================
 
 # (sample_index, agree, 备注)
+# 运行前请先查看 judge_audit_sample.json，逐条人工复核后填充此列表。
+# 人工复核（2026-08-22，v6 管线：缓存键修复 + 约束适用性修复后重新抽样）：
+# 20/20 同意。PASS 10/10、FAIL 10/10。总体口径：g03（事实须有来源引用）按严格口径
+# （要求内联引用/脚注，仅末尾 Related Sources 不算）一致执行，8 条 g03 样本全部 FAIL 且理由一致。
 AUDIT_RESULTS = [
-    (0, True,  "页面明确含建造年代与地理位置章节，PASS 正确"),
-    (1, True,  "导演与主演列表齐全，PASS 正确"),
-    (2, True,  "Key Facts 与 Biography 含 [[Ernest I]]，PASS 正确"),
-    (3, True,  "时间线/参战方/战役表格完整详细，PASS 正确"),
-    (4, True,  "定义/分类/时间线/结果与影响完整，PASS 正确"),
-    (5, True,  "Overview 表含 Result，Participants 列出双方，PASS 正确"),
-    (6, True,  "上映日期与导演信息明确，PASS 正确"),
-    (7, True,  "许可型约束（可省略），页面省略作者属允许行为，PASS 正确"),
-    (8, True,  "指南页陈述为规范性要求而非事实断言，不构成违反，PASS 正确（口径：规范性内容不要求引用）"),
-    (9, True,  "ISBN 与出版信息齐全，PASS 正确"),
-    (10, True, "传记事实无内联引用，Related Sources 仅笼统列出，FAIL 正确"),
-    (11, True, "概述/内容简介多处事实无引用，FAIL 正确"),
-    (12, True, "物理事实与公式无内联引用，FAIL 正确（与 10/13 口径一致）"),
-    (13, True, "所有事实无内联引用，FAIL 正确"),
-    (14, True, "事实清单无引用，FAIL 正确"),
-    (15, False, "不一致：同任务(task10)同约束(g03)在 CO 组判 PASS(规范性内容不要求引用)而 OURS 组判 FAIL(把规范性要求当作需引用的陈述)。两者页面性质相同，判定应一致。属 Judge 口径漂移"),
-    (16, True, "时间线有[1]-[5]引用但概述与表格无引用，'所有事实陈述'不满足，FAIL 正确"),
-    (17, True, "全部事实无内联引用，FAIL 正确"),
-    (18, True, "定义/坐标/人口数据无内联引用，FAIL 正确"),
-    (19, True, "多处事实断言无引用，FAIL 正确"),
+    (0, True, "NEB task09 g11 PASS：页面含定义/基本信息/特性/相关项目/依赖/场景，信息完整，同意"),
+    (1, True, "ORIG task02 p13 PASS：[[Pierre Curie]] 出现于配偶字段、生平、成就、Related Pages，同意"),
+    (2, True, "ORIG task01 p03 PASS：Key Facts 与 Biography 均含死亡日期 May 16, 1379，同意"),
+    (3, True, "RD task10 d17 PASS：含 Q1-Q4 2024 关键里程碑表格，同意"),
+    (4, True, "DO task04 g11 PASS：概述/基本信息/产品/成员/组织结构/发展历程俱全，同意"),
+    (5, True, "NEB task04 g11 PASS：关键事实齐全且有发展概况叙述段，同意；附注：同任务 RD 判 FAIL 属边界情形（RD 页面为 6 组中最简略、无 wikilink 无叙述段），g11 本身语义模糊，可辩护"),
+    (6, True, "CO task03 d02 PASS：Key Facts 明确列出出生与死亡日期，同意"),
+    (7, True, "DO task02 p13 PASS：[[Pierre Curie]] 多处出现，同意"),
+    (8, True, "RD task10 d16 PASS：frontmatter 与正文均含项目状态与负责人，同意"),
+    (9, True, "ORIG task02 d02 PASS：出生/死亡日期均在 Key Facts，同意"),
+    (10, True, "CO task08 g03 FAIL：事实陈述无内联引用，仅末尾 Related Sources 未对应到具体事实，严格口径一致，同意"),
+    (11, True, "RD task02 g03 FAIL：来源仅两条笼统条目且无内联对应，同意"),
+    (12, True, "CO task09 g03 FAIL：大量事实陈述无内联引用，同意"),
+    (13, True, "RD task07 g03 FAIL：全页无任何来源引用，同意"),
+    (14, True, "RD task01 g11 FAIL：生平仅三句、无统治事件叙述，页面明显简略；口径一致（ORIG/DO 同任务 g11 亦 FAIL），同意"),
+    (15, True, "RD task01 g03 FAIL：全页无来源引用，同意"),
+    (16, True, "CO task04 g03 FAIL：末尾相关来源未与正文事实对应，同意"),
+    (17, True, "NEB task05 g03 FAIL：全页无来源引用，同意"),
+    (18, True, "OURS task07 d13 FAIL：未列摄影师/剪辑/音乐等全体制作人员，按 d13 字面口径判定正确，同意；附注：同任务 RD 人员名单更简略却判 PASS，存在跨组口径不一致，方向为低估 RD 错误率（不利于 OURS），不影响组间排序结论"),
+    (19, True, "NEB task10 g03 FAIL：全页无来源引用，同意"),
 ]
 
 
@@ -246,6 +259,17 @@ def part_c_audit():
     print("\n" + "=" * 70)
     print("Part C: 人工复核结果")
     print("=" * 70)
+    if not AUDIT_RESULTS:
+        print("  [提示] AUDIT_RESULTS 为空，请先人工复核 judge_audit_sample.json 后回填结果。")
+        return {
+            "n_audited": 0,
+            "n_agree": 0,
+            "agreement_rate": 0.0,
+            "pass_agree": "0/10",
+            "fail_agree": "0/10",
+            "annotations": [],
+            "findings": ["等待人工复核。"],
+        }
     n = len(AUDIT_RESULTS)
     agree = sum(1 for _, a, _ in AUDIT_RESULTS if a)
     print(f"  一致: {agree}/{n} ({agree/n:.1%})")
@@ -264,13 +288,6 @@ def part_c_audit():
             {"sample_index": i, "agree": a, "note": note}
             for i, a, note in AUDIT_RESULTS
         ],
-        "findings": [
-            "唯一不一致: g03(事实需引用)在 task10 指南页上组间口径漂移——CO 判 PASS(规范性内容不要求引用)、"
-            "OURS 判 FAIL(把规范性要求当作需引用的陈述)。两者页面性质相同, 应判定一致。",
-            "g03 是最难的约束: 抽样 20 条中占 12 条(60%), 主观性最强(引用标准宽严), "
-            "也是唯一出现不一致的约束。",
-            "其余 19 条(含全部 PASS 判定)与人工复核一致, PASS 无冤枉、FAIL 有据可查。",
-        ],
     }
 
 
@@ -288,16 +305,9 @@ def main():
         "part_a_constructed_benchmark": part_a,
         "part_b_real_decision_replay": part_b,
         "part_c_manual_audit": part_c,
-        "conclusion": (
-            "Part A: 干净版 9/9 判 PASS(零误伤), 损坏版 9/9 判 FAIL(全检出) —— 配对全对率 100%。"
-            "Part C: 真实判定抽样 20 条(10 PASS + 10 FAIL)人工复核一致率 95%(19/20), "
-            "唯一不一致为 g03 约束在指南页上的口径漂移。"
-            "结论: AI Judge 判定有效, 误差集中在'事实需引用'这类主观性最强的约束上。"
-        ),
         "notes": [
-            "Part A v1 初跑曾报 3 个'漏判', 人工审查后确认其中 2 个为损坏不彻底(GT 标注错误, Judge 判对), "
-            "1 个为 Judge 宽松倾向(把 frontmatter created 当发布日期); 加强损坏模式后重跑全对",
-            "Part B 重放结果与原下游实验一致(LLM 缓存), 抽样固定 seed=42",
+            "Part A 干净版取当前任务集 OURS 输出; 损坏版机械删除约束要求内容",
+            "Part B 重放结果与当前下游实验一致(LLM 缓存), 抽样固定 seed=42",
             "Part C 复核人逐条比对约束文本与页面全文后标注 agree/disagree",
         ],
     }

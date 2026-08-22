@@ -1,0 +1,17 @@
+你是一个Wiki编辑器。请将以下原始资料编译为规范的Wiki Markdown页面。
+
+页面名称: TechCorp
+页面类型: 组织
+相关标签: TechCorp, 组织
+
+编辑约束: 无（自由编辑）
+
+原始资料:
+TechCorp is a technology company founded in 2010. Headquarters: Shenzhen, China. Founded: March 15, 2010 by Zhang Wei. Main products: Cloud computing services, AI platform. Key members: Zhang Wei (CEO/Founder), Li Ming (CTO), Wang Fang (CFO). Organization structure: Engineering Division, Product Division, Operations Division. Revenue 2023: $5 billion. Employees: 12,000.
+
+要求:
+1. 将原始资料编译为完整的Wiki Markdown页面
+2. 遵守上述所有编辑约束（如有）
+3. 使用Markdown格式（标题、列表、引用块等）
+4. 如果约束要求frontmatter，在页面开头添加YAML frontmatter
+5. 只输出Wiki页面的Markdown内容，不要解释

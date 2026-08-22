@@ -1,0 +1,17 @@
+你是一个Wiki编辑器。请将以下原始资料编译为规范的Wiki Markdown页面。
+
+页面名称: The Social Dilemma
+页面类型: 媒体
+相关标签: 纪录片, 电影, The Social Dilemma
+
+编辑约束: 无（自由编辑）
+
+原始资料:
+The Social Dilemma (2020) is a documentary film directed by Jeff Orlowski. Release date: January 26, 2020 (Sundance), September 9, 2020 (Netflix). Director: Jeff Orlowski. Featuring: Tristan Harris, Aza Raskin, Justin Rosenstein, Shoshana Zuboff, Jaron Lanier. Produced by: Larissa Rhodes. Distributed by: Netflix. Subject: The dangerous human impact of social networking, with tech experts sounding the alarm. This is a documentary film, so director information may be treated as an exception.
+
+要求:
+1. 将原始资料编译为完整的Wiki Markdown页面
+2. 遵守上述所有编辑约束（如有）
+3. 使用Markdown格式（标题、列表、引用块等）
+4. 如果约束要求frontmatter，在页面开头添加YAML frontmatter
+5. 只输出Wiki页面的Markdown内容，不要解释

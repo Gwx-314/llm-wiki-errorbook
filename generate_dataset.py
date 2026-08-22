@@ -1,7 +1,7 @@
 """
 数据集生成器
 ============
-生成 36 条三级 Wiki 编辑约束（原 34 + 新增 g11/d13），
+生成 43 条三级 Wiki 编辑约束（原 36 + 新增 d14-d17/p13-p15），
 并标注所有规则对为 redundant / conflict / compatible，附判断理由。
 
 输出文件：
@@ -13,7 +13,7 @@ import json
 from itertools import combinations
 
 # ============================================================
-# 36 条约束（g=global, d=domain, p=page）
+# 40 条约束（g=global, d=domain, p=page）
 # ============================================================
 
 constraints = [
@@ -29,7 +29,7 @@ constraints = [
     {"id": "g09", "level": "global", "content": "页面更新时必须在frontmatter中更新updated日期字段"},
     {"id": "g10", "level": "global", "content": "所有Wiki页面的标题必须与文件名保持一致"},
     {"id": "g11", "level": "global", "content": "所有页面内容必须包含完整详细的描述信息，不得省略关键细节"},
-    # --- 领域约束 (13 条) ---
+    # --- 领域约束 (17 条) ---
     {"id": "d01", "level": "domain", "content": "人物类型页面必须包含Key Facts章节，列出出生日期、国籍等关键事实"},
     {"id": "d02", "level": "domain", "content": "人物页面需要包含出生和死亡日期信息，如果适用的话"},
     {"id": "d03", "level": "domain", "content": "组织类型页面必须包含成立时间和总部地址"},
@@ -43,7 +43,11 @@ constraints = [
     {"id": "d11", "level": "domain", "content": "人物页面无需包含详细的履历描述，只需关键事实即可"},
     {"id": "d12", "level": "domain", "content": "媒体类型页面可以省略作者信息，如果无法确认的话"},
     {"id": "d13", "level": "domain", "content": "媒体类型页面必须列出所有参与制作的人员名单"},
-    # --- 局部约束 (12 条) ---
+    {"id": "d14", "level": "domain", "content": "产品类型页面必须包含版本号和主要功能描述"},
+    {"id": "d15", "level": "domain", "content": "产品类型页面必须包含相关项目或依赖信息"},
+    {"id": "d16", "level": "domain", "content": "项目类型页面必须包含项目状态和负责人"},
+    {"id": "d17", "level": "domain", "content": "项目类型页面必须包含关键里程碑或时间线"},
+    # --- 局部约束 (15 条) ---
     {"id": "p01", "level": "page", "content": "John V页面必须包含其父亲Ernest I的Wiki链接"},
     {"id": "p02", "level": "page", "content": "电影页面必须列出导演和主要演员"},
     {"id": "p03", "level": "page", "content": "对于deceased人物，页面必须包含死亡日期"},
@@ -56,6 +60,9 @@ constraints = [
     {"id": "p10", "level": "page", "content": "建筑类页面必须包含建造年代和地理位置"},
     {"id": "p11", "level": "page", "content": "电影页面的导演信息可以省略，如果该电影为纪录片"},
     {"id": "p12", "level": "page", "content": "人物页面的详细履历无需包含在Wiki中"},
+    {"id": "p13", "level": "page", "content": "Marie Curie页面必须包含其丈夫Pierre Curie的Wiki链接"},
+    {"id": "p14", "level": "page", "content": "Product A 3.0页面必须包含版本号和相关项目链接"},
+    {"id": "p15", "level": "page", "content": "智能报表项目页面必须包含项目负责人和关键里程碑"},
 ]
 
 # ============================================================

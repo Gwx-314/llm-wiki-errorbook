@@ -120,6 +120,26 @@
     "content": "媒体类型页面必须列出所有参与制作的人员名单"
   },
   {
+    "id": "d14",
+    "level": "domain",
+    "content": "产品类型页面必须包含版本号和主要功能描述"
+  },
+  {
+    "id": "d15",
+    "level": "domain",
+    "content": "产品类型页面必须包含相关项目或依赖信息"
+  },
+  {
+    "id": "d16",
+    "level": "domain",
+    "content": "项目类型页面必须包含项目状态和负责人"
+  },
+  {
+    "id": "d17",
+    "level": "domain",
+    "content": "项目类型页面必须包含关键里程碑或时间线"
+  },
+  {
     "id": "p01",
     "level": "page",
     "content": "John V页面必须包含其父亲Ernest I的Wiki链接"
@@ -178,5 +198,20 @@
     "id": "p12",
     "level": "page",
     "content": "人物页面的详细履历无需包含在Wiki中"
+  },
+  {
+    "id": "p13",
+    "level": "page",
+    "content": "Marie Curie页面必须包含其丈夫Pierre Curie的Wiki链接"
+  },
+  {
+    "id": "p14",
+    "level": "page",
+    "content": "Product A 3.0页面必须包含版本号和相关项目链接"
+  },
+  {
+    "id": "p15",
+    "level": "page",
+    "content": "智能报表项目页面必须包含项目负责人和关键里程碑"
   }
 ]

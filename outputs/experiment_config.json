@@ -1,0 +1,28 @@
+{
+  "description": "Wiki 编译下游实验：6 组对比 × 10 任务",
+  "created_at": "2026-08-22T22:08:40.585677",
+  "llm_model": "deepseek-chat",
+  "has_api": true,
+  "random_seed": 42,
+  "groups": [
+    "NEB",
+    "ORIG",
+    "RD",
+    "DO",
+    "CO",
+    "OURS"
+  ],
+  "n_tasks": 10,
+  "golden_constraint_count": 33,
+  "total_golden_checks": 111,
+  "dedup_sim_threshold": 0.6,
+  "conflict_sim_low": 0.35,
+  "conflict_sim_high": 0.9,
+  "task_distribution": {
+    "人物": 3,
+    "组织": 2,
+    "媒体": 2,
+    "产品": 2,
+    "项目": 1
+  }
+}

@@ -1,0 +1,17 @@
+你是一个Wiki编辑器。请将以下原始资料编译为规范的Wiki Markdown页面。
+
+页面名称: Inception
+页面类型: 媒体
+相关标签: 电影, Inception, 盗梦空间
+
+编辑约束: 无（自由编辑）
+
+原始资料:
+Inception (2010) is a science fiction action film directed by Christopher Nolan. Main cast: Leonardo DiCaprio (Cobb), Joseph Gordon-Levitt (Arthur), Elliot Page (Ariadne), Tom Hardy (Eames), Ken Watanabe (Saito). Release date: July 16, 2010. Director: Christopher Nolan. Production company: Legendary Pictures, Syncopy Inc. Not a documentary film. Key facts: Genre - Science Fiction/Action. Budget: $160 million. Box office: $836 million.
+
+要求:
+1. 将原始资料编译为完整的Wiki Markdown页面
+2. 遵守上述所有编辑约束（如有）
+3. 使用Markdown格式（标题、列表、引用块等）
+4. 如果约束要求frontmatter，在页面开头添加YAML frontmatter
+5. 只输出Wiki页面的Markdown内容，不要解释

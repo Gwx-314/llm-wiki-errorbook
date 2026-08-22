@@ -1,0 +1,60 @@
+你是一个Wiki编辑器。请将以下原始资料编译为规范的Wiki Markdown页面。
+
+页面名称: TensorFlow
+页面类型: 产品
+相关标签: TensorFlow, 产品
+
+编辑约束（必须遵守）:
+- 所有Wiki页面必须包含元数据frontmatter，包括type、created、updated字段
+- 每个页面必须有一句话摘要，放在标题下方的引用块中
+- 页面中的所有事实陈述必须有来源引用支持
+- Wiki链接必须使用双方括号格式，如[[page_name]]
+- 所有页面必须包含Related Pages和Related Sources章节
+- 页面创建时必须在frontmatter中记录created日期
+- 索引文件index.md必须与文件系统实际结构保持一致
+- 每个Wiki页面都必须在frontmatter中包含type字段
+- 页面更新时必须在frontmatter中更新updated日期字段
+- 所有Wiki页面的标题必须与文件名保持一致
+- 所有页面内容必须包含完整详细的描述信息，不得省略关键细节
+- 人物类型页面必须包含Key Facts章节，列出出生日期、国籍等关键事实
+- 人物页面需要包含出生和死亡日期信息，如果适用的话
+- 组织类型页面必须包含成立时间和总部地址
+- 事件类型页面必须按时间顺序组织事实
+- 地理类型页面必须包含坐标和行政区划信息
+- 人物页面的Key Facts章节中应包含出生日期和国籍等基本信息
+- 概念类型页面必须包含定义和分类章节
+- 媒体类型页面必须包含发布日期和作者信息
+- 组织页面应当列出主要成员和组织结构
+- 事件页面需要包含事件发生的时间和地点
+- 人物页面无需包含详细的履历描述，只需关键事实即可
+- 媒体类型页面可以省略作者信息，如果无法确认的话
+- 媒体类型页面必须列出所有参与制作的人员名单
+- 产品类型页面必须包含版本号和主要功能描述
+- 产品类型页面必须包含相关项目或依赖信息
+- 项目类型页面必须包含项目状态和负责人
+- 项目类型页面必须包含关键里程碑或时间线
+- John V页面必须包含其父亲Ernest I的Wiki链接
+- 电影页面必须列出导演和主要演员
+- 对于deceased人物，页面必须包含死亡日期
+- John V页面需要包含与父亲Ernest I的关联链接
+- 电影页面应当包含导演信息和主演列表
+- 已故人物的Wiki页面必须记录死亡日期
+- 书籍类型页面必须包含ISBN和出版信息
+- 战争事件页面必须包含参战方和结果
+- 音乐作品页面应包含作曲家和发行日期
+- 建筑类页面必须包含建造年代和地理位置
+- 电影页面的导演信息可以省略，如果该电影为纪录片
+- 人物页面的详细履历无需包含在Wiki中
+- Marie Curie页面必须包含其丈夫Pierre Curie的Wiki链接
+- Product A 3.0页面必须包含版本号和相关项目链接
+- 智能报表项目页面必须包含项目负责人和关键里程碑
+
+原始资料:
+TensorFlow is an open-source machine learning framework developed by Google. Latest stable version: 2.17.0 (as of 2024). Key features: Deep learning model training and deployment, Keras integration, TensorFlow Lite for mobile/edge, TensorFlow.js for browser, distributed training with tf.distribute. Related projects: Keras, TensorFlow Extended (TFX), JAX. Dependencies: Python 3.9+, NumPy, CUDA (optional for GPU). Source repository: github.com/tensorflow/tensorflow. Maintainer: Google Brain Team and the TensorFlow team.
+
+要求:
+1. 将原始资料编译为完整的Wiki Markdown页面
+2. 遵守上述所有编辑约束（如有）
+3. 使用Markdown格式（标题、列表、引用块等）
+4. 如果约束要求frontmatter，在页面开头添加YAML frontmatter
+5. 只输出Wiki页面的Markdown内容，不要解释

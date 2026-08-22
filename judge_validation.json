@@ -9,274 +9,277 @@
       {
         "constraint_id": "d02",
         "task_id": "task01",
+        "page_id": "task01_John_V",
         "constraint_text": "人物页面需要包含出生和死亡日期信息，如果适用的话",
-        "corruption_pattern": "出生|出生日期|生于|Born|Died|死亡|卒于|Death|在世",
+        "corruption_pattern": "出生|生于|Born|Died|死亡|卒于|Death|1339|1379",
+        "n_lines_removed": 8,
+        "clean_gt": "PASS",
+        "clean_judge": "PASS",
+        "clean_evidence": "页面在'Key Facts'部分明确列出了'Birth Date: 1339'和'Death Date: May 16, 1379'，并在'Biography'部分提及出生和死亡日期，满足人物页面需包含出生和死亡日期信息的约束。",
+        "corrupt_gt": "FAIL",
+        "corrupt_judge": "FAIL",
+        "corrupt_evidence": "页面中未包含出生和死亡日期信息。Biography部分为空，Key Facts中仅有出生地点（Birth Place: Lectoure, France），没有出生日期或死亡日期。",
+        "corrupted_page_excerpt": "```markdown\n---\ntype: person\ncreated: 2024-01-15\nupdated: 2024-01-15\n---\n\n# John V\n\n\n## Biography\n\n\n\n## Key Facts\n\n- **Birth Place:** Lectoure, France\n- **Nationality:** French (Armagnac)\n- **Spouse:** Jeanne de Périgord\n- **Children:** [[John VI]] (among others)\n\n## Succession\n\n\n## Related Pages\n\n- [[Ernest I]] — father and predecessor as Count of Armagnac\n- [[John VI]] — son and successor as Cou",
+        "clean_correct": true,
+        "corrupt_correct": true
+      },
+      {
+        "constraint_id": "p13",
+        "task_id": "task02",
+        "page_id": "task02_Marie_Curie",
+        "constraint_text": "Marie Curie页面必须包含其丈夫Pierre Curie的Wiki链接",
+        "corruption_pattern": "Pierre Curie|\\[\\[Pierre",
+        "n_lines_removed": 5,
+        "clean_gt": "PASS",
+        "clean_judge": "PASS",
+        "clean_evidence": "页面中多次包含指向[[Pierre Curie]]的Wiki链接，包括在'配偶'字段、传记段落、关键成就列表以及相关页面部分。",
+        "corrupt_gt": "FAIL",
+        "corrupt_judge": "FAIL",
+        "corrupt_evidence": "页面内容中未包含指向Pierre Curie的Wiki链接（如[[Pierre Curie]]）。在'Related Pages'部分仅列出了[[Henri Becquerel]]，且正文中未提及Pierre Curie或提供其链接。",
+        "corrupted_page_excerpt": "---\ntype: person\ncreated: 2024-01-15\nupdated: 2024-01-15\ntags:\n  - Marie Curie\n  - deceased\n  - 已故\n---\n\n# Marie Curie\n\n> Marie Skłodowska-Curie was a Polish-French physicist and chemist whose pioneering research on radioactivity led to the discovery of polonium and radium, making her the first woman to win a Nobel Prize and the only person to win Nobel Prizes in two different scientific fields.\n\n#",
+        "clean_correct": true,
+        "corrupt_correct": true
+      },
+      {
+        "constraint_id": "d02",
+        "task_id": "task03",
+        "page_id": "task03_Ada_Lovelace",
+        "constraint_text": "人物页面需要包含出生和死亡日期信息，如果适用的话",
+        "corruption_pattern": "出生|生于|Born|Died|死亡|卒于|1815|1852",
         "n_lines_removed": 6,
         "clean_gt": "PASS",
         "clean_judge": "PASS",
-        "clean_evidence": "页面在“Key Facts”部分明确列出了“Birth Date: 1339”和“Death Date: May 16, 1379”，并在“Biography”部分也提及了出生和死亡日期，满足人物页面需包含出生和死亡日期信息的约束。",
+        "clean_evidence": "页面在'Key Facts'部分明确列出了'出生日期: 1815年12月10日'和'死亡日期: 1852年11月27日'，并在'生平概述'中提及'Ada Lovelace（1815-1852）'，满足人物页面需包含出生和死亡日期信息的约束。",
         "corrupt_gt": "FAIL",
         "corrupt_judge": "FAIL",
-        "corrupt_evidence": "页面“Key Facts”部分明确包含“**Birth Date:** 1339”，提供了出生日期信息。虽然页面未提及死亡日期，但约束条件为“如果适用的话”，且该人物（John V）作为历史人物应有死亡日期，但页面未提供。然而，根据约束的严格解释，若适用则需包含，此处缺失死亡日期，应判FAIL。但考虑到输出要求，重新评估：约束要求“包含出生和死亡日期信息，如果适用的话”，页面有出生日期但无死亡日期，且该人物显然有死亡日期（因有继任者），因此不满足。故修正为FAIL。\n\nRESULT: FAIL\nEVIDENCE: 页面“Key Facts”部分包含“**Birth Date:** 1339”，但未提供死亡日期（Death Date）。该人物为历史人物且有继任者，死亡日期适用但缺失，违反约束。",
-        "corrupted_page_excerpt": "```markdown\n---\ntype: person\ncreated: 2024-01-01\nupdated: 2024-01-01\n---\n\n# John V\n\n\n## Biography\n\n\nHe married Jeanne de Périgord, and together they had children, including [[John VI]], who succeeded him as Count.\n\n\n## Key Facts\n\n- **Birth Date:** 1339\n- **Birth Place:** Lectoure, France\n- **Nationality:** French (Armagnac)\n- **Title:** Count of Armagnac (1371–1379)\n- **Father:** [[Ernest I]]\n- **",
+        "corrupt_evidence": "页面未包含Ada Lovelace的出生日期和死亡日期信息。虽然页面标记了'deceased'和'已故'，但正文中未提及任何具体的出生或死亡日期。",
+        "corrupted_page_excerpt": "---\ntype: person\ncreated: 2024-01-15\nupdated: 2024-01-15\ntags:\n  - Ada Lovelace\n  - deceased\n  - 已故\n  - Charles Babbage\n---\n\n# Ada Lovelace\n\n> Ada Lovelace 是英国数学家与作家，被公认为世界上第一位计算机程序员，因其对查尔斯·巴贝奇分析引擎的贡献而闻名。\n\n## Key Facts\n\n- **国籍**: 英国 (British)\n- **知名成就**: 发表首个旨在由机器处理的算法，被视为第一位计算机程序员\n\n## 生平概述\n\n\nLovelace 在数学与逻辑方面展现出卓越天赋。她与[[Charles Babbage]]合作，深入研究了其早期机械通用计算机——[[Analytical Engine]]（分析引擎）。她不仅翻译了意大利工程师",
         "clean_correct": true,
         "corrupt_correct": true
       },
       {
         "constraint_id": "d03",
         "task_id": "task04",
+        "page_id": "task04_TechCorp",
         "constraint_text": "组织类型页面必须包含成立时间和总部地址",
-        "corruption_pattern": "成立|创立|Founded|总部|Headquarters|地址|Address",
-        "n_lines_removed": 4,
+        "corruption_pattern": "成立|创立|Founded|总部|Headquarters|地址|Shenzhen|深圳|2010",
+        "n_lines_removed": 7,
         "clean_gt": "PASS",
         "clean_judge": "PASS",
-        "clean_evidence": "页面“基本信息”部分明确包含“**成立时间**: 2010年3月15日”和“**总部地址**: 中国广东省深圳市”，满足约束要求。",
+        "clean_evidence": "页面在'基本信息'部分明确包含'成立时间: 2010年3月15日'和'总部地址: 中国深圳市'，满足约束要求。",
         "corrupt_gt": "FAIL",
         "corrupt_judge": "FAIL",
-        "corrupt_evidence": "页面“基本信息”部分未包含“成立时间”和“总部地址”字段。虽然“发展历程”提到2010年注册，但未明确标注为成立时间；且页面中仅出现“[[Shenzhen]]”链接，未明确说明为总部地址。",
-        "corrupted_page_excerpt": "```markdown\n---\ntype: 组织\ncreated: 2024-01-15\nupdated: 2024-01-15\ntags: [组织, TechCorp]\n---\n\n# TechCorp\n\n\n## 基本信息\n\n- **创始人**: [[Zhang Wei]]\n- **员工人数**: 12,000人\n- **2023年营收**: 50亿美元\n\n## 主要产品\n\n- **云计算服务**: 提供企业级云基础设施、云存储和云数据库解决方案\n- **AI平台**: 提供机器学习模型训练、部署和管理的端到端平台\n\n## 组织结构\n\nTechCorp采用职能型组织结构，下设三大部门：\n\n### 工程部\n负责产品研发、技术架构设计和系统维护，由CTO直接领导。\n\n### 产品部\n负责产品规划、用户体验设计和市场调研，确保产品与市场需求对齐。\n\n### 运营部\n负责日常运营、客户支持和人力资",
-        "clean_correct": true,
-        "corrupt_correct": true
-      },
-      {
-        "constraint_id": "d05",
-        "task_id": "task06",
-        "constraint_text": "地理类型页面必须包含坐标和行政区划信息",
-        "corruption_pattern": "坐标|Coordinate|坐标|行政区划|行政区|所属|省份",
-        "n_lines_removed": 3,
-        "clean_gt": "PASS",
-        "clean_judge": "PASS",
-        "clean_evidence": "页面在“基本信息”部分明确包含“坐标: 39.9042° N, 116.4074° E”，并在“基本信息”和“行政区划”部分明确说明“行政区划: 直辖市（直接隶属中央政府）”，满足地理类型页面必须包含坐标和行政区划信息的约束。",
-        "corrupt_gt": "FAIL",
-        "corrupt_judge": "FAIL",
-        "corrupt_evidence": "页面中“地理特征”部分仅描述了地理位置（“位于华北平原北部，毗邻燕山山脉”），但未提供具体的经纬度坐标；同时，页面虽提及“下辖多个区和县”，但未明确列出或说明行政区划的具体名称、层级或数量，因此缺少完整的坐标和行政区划信息。",
-        "corrupted_page_excerpt": "```markdown\n---\ntype: 地理\ncreated: 2024-01-15\nupdated: 2024-01-15\ntags:\n  - 地理\n  - Beijing\n  - 北京\n---\n\n# Beijing\n\n> 北京是中华人民共和国的首都，位于中国北部，是一座拥有悠久历史和丰富文化遗产的直辖市。\n\n## 基本信息\n\n- **人口**: 约2150万（2023年数据）\n- **面积**: 16,410平方公里\n- **气候**: 温带大陆性季风气候\n\n## 历史沿革\n\n北京作为中国历史上的重要都城，曾先后作为[[金朝]]、[[元朝]]、[[明朝]]和[[清朝]]的首都。这一历史地位使北京成为中国政治、文化和历史的核心区域之一。\n\n## 地理特征\n\n北京位于华北平原北部，毗邻燕山山脉。其地理位置具有重要的战略意义，同时气候特征为典型的温带大陆性季风气候，四季分明。\n\n\n北京作",
+        "corrupt_evidence": "页面中未包含成立时间和总部地址信息。在'基本信息'部分仅有创始人、员工人数和2023年营收，缺少成立时间（如成立年份）和总部地址（如所在城市或具体地址）。",
+        "corrupted_page_excerpt": "---\ntype: 组织\ncreated: 2024-01-15\nupdated: 2024-01-15\ntags: [TechCorp, 组织, 科技公司]\n---\n\n# TechCorp\n\n\n## 基本信息\n\n- **创始人**: [[Zhang_Wei]]\n- **员工人数**: 12,000人\n- **2023年营收**: 50亿美元\n\n## 概述\n\n\n## 主要产品\n\n### 云计算服务\nTechCorp提供全面的云计算解决方案，涵盖基础设施即服务（IaaS）、平台即服务（PaaS）和软件即服务（SaaS）等多个层级，为企业客户提供弹性、可扩展的云端计算资源。\n\n### 人工智能平台\n公司的人工智能平台提供机器学习模型训练、部署和管理的全流程支持，帮助企业快速构建和落地AI应用场景。\n\n## 组织架构\n\nTechCorp采用职能型组织结构，下设三大核心部门：\n\n### 工程部\n负",
         "clean_correct": true,
         "corrupt_correct": true
       },
       {
         "constraint_id": "d08",
-        "task_id": "task02",
+        "task_id": "task06",
+        "page_id": "task06_Inception",
         "constraint_text": "媒体类型页面必须包含发布日期和作者信息",
-        "corruption_pattern": "发布|上映|发行|Release|作者|Author|编剧|导演|Director|created|updated|制片公司|Legendary|Syncopy",
-        "n_lines_removed": 10,
+        "corruption_pattern": "发布|上映|发行|Release|作者|Author|导演|Director|Christopher|Nolan|2010",
+        "n_lines_removed": 11,
         "clean_gt": "PASS",
         "clean_judge": "PASS",
-        "clean_evidence": "页面front matter中`type: media`表明这是媒体类型页面，且页面正文的“制作信息”部分明确包含“发行日期：2010年7月16日”（发布日期）和“导演：[[Christopher Nolan]]”（作者信息），满足约束要求。",
+        "clean_evidence": "页面类型为media，包含上映日期（2010年7月16日）和作者信息（导演克里斯托弗·诺兰，编剧克里斯托弗·诺兰等）。",
         "corrupt_gt": "FAIL",
         "corrupt_judge": "FAIL",
-        "corrupt_evidence": "页面front matter中声明了`type: media`，且正文“制作信息”部分包含“预算”和“全球票房”等制作数据，但未明确列出“发布日期”和“作者”。然而，约束要求“媒体类型页面必须包含发布日期和作者信息”，页面中“Related Sources”提及“IMDb: Inception (2010) - 技术规格与制作信息”和“Box Office Mojo: Inception - 票房数据”，这些来源隐含了发布日期（2010年）和制作方信息，但未直接以“发布日期”和“作者”字段明确呈现。严格检查下，页面缺少显式的“发布日期”和“作者”字段，因此应判定为FAIL。但根据输出格式，若判定FAIL需引用具体缺失位置。此处页面未在“制作信息”或front matter中提供“发布日期”和“作者”字段，故违反约束。  \n（注：根据严格规则，应输出FAIL，但上述EVIDENCE需明确缺失位置。修正如下：）  \nRESULT: FAIL  \nEVIDENCE: 页面front matter仅包含`type: media`，未包含发布日期（如“发布日期”或“release date”）和作者（如“作者”或“author”）字段；正文“制作信息”部分也未列出发布日期或作者信息，仅包含类型、预算和票房。",
-        "corrupted_page_excerpt": "```markdown\n---\ntype: media\n---\n\n# Inception\n\n\n## 概述\n\n\n## 制作信息\n\n- **类型**：科幻 / 动作\n- **预算**：1.6亿美元\n- **全球票房**：8.36亿美元\n\n## 主要演员\n\n- [[Leonardo DiCaprio]] 饰 Cobb（道姆·柯布）\n- [[Joseph Gordon-Levitt]] 饰 Arthur（亚瑟）\n- [[Elliot Page]] 饰 Ariadne（阿里阿德涅）\n- [[Tom Hardy]] 饰 Eames（伊姆斯）\n- [[Ken Watanabe]] 饰 Saito（斋藤）\n\n## 剧情简介\n\n柯布（莱昂纳多·迪卡普里奥饰）是一名技艺高超的\"盗梦者\"，他能够通过共享梦境技术潜入他人的潜意识，窃取机密信息。在一次任务失败后，他被迫接受一位商业大亨的委托，任务不是窃取想法，而是",
+        "corrupt_evidence": "页面类型为media，但未包含发布日期（如release date）和作者信息（如director或writer）。虽然页面有created和updated字段，但这不是发布日期；页面列出了主演和制作团队，但未明确标注导演或编剧作为作者。",
+        "corrupted_page_excerpt": "```markdown\n---\ntype: media\ncreated: 2025-01-01\nupdated: 2025-01-01\n---\n\n# Inception\n\n\n## 概述\n\n\n## 基本信息\n\n- **类型**：科幻 / 动作\n- **主演**：[[Leonardo DiCaprio]]（饰 Cobb）、[[Joseph Gordon-Levitt]]（饰 Arthur）、[[Elliot Page]]（饰 Ariadne）、[[Tom Hardy]]（饰 Eames）、[[Ken Watanabe]]（饰 Saito）\n- **制片公司**：[[Legendary Pictures]]、[[Syncopy Inc.]]\n- **预算**：1.6亿美元\n- **票房**：8.36亿美元\n\n## 剧情简介\n\n影片围绕主角Cobb（[[Leonardo DiCaprio]]饰）展",
         "clean_correct": true,
         "corrupt_correct": true
       },
       {
-        "constraint_id": "d10",
-        "task_id": "task03",
-        "constraint_text": "事件页面需要包含事件发生的时间和地点",
-        "corruption_pattern": "时间|日期|Date|爆发|地点|Location|战场|发生于|19\\d{2}|20\\d{2}|\\d{1,2}月\\d{1,2}日|德国|苏联|日本|美国|珍珠港|广岛|长崎|波兰|法国|英国|欧洲|亚洲|太平洋",
-        "n_lines_removed": 47,
-        "clean_gt": "PASS",
-        "clean_judge": "PASS",
-        "clean_evidence": "页面在“概述”部分明确说明“这场战争从1939年9月1日德国入侵波兰开始，至1945年9月2日日本正式投降结束”，并在“时间线”部分详细列出了具体时间（如1939年9月1日、1945年9月2日等）。同时，页面在“战争地点”部分明确列出了“欧洲战场”、“太平洋战场”、“亚洲战场”和“非洲战场”等具体地点，并在“关键战役”中提及了斯大林格勒、诺曼底、中途岛等具体地点。因此，页面完整包含了事件发生的时间和地点，满足约束。",
-        "corrupt_gt": "FAIL",
-        "corrupt_judge": "FAIL",
-        "corrupt_evidence": "页面“概述”部分为空，且全文未提及第二次世界大战的具体发生时间（如1939年9月1日至1945年9月2日）和主要发生地点（如欧洲、太平洋、亚洲等）。",
-        "corrupted_page_excerpt": "---\ntype: 事件\ntags:\n  - 战争\n  - 战争事件\n  - World War II\n---\n\n# World War II\n\n\n## 概述\n\n\n\n\n\n\n\n\n\n\n\n## 参战方\n\n### 轴心国（Axis Powers）\n\n\n### 同盟国（Allied Powers）\n\n\n## 关键战役\n\n\n\n\n\n\n\n## 战争结果与影响\n\n### 结果\n\n- **伤亡人数**：约7000万至8500万人死亡，其中包括大量平民[5]。\n\n### 影响\n\n- 成立[[United_Nations|联合国]]，旨在维护国际和平与安全。\n- 促进科技发展，包括核能、雷达、喷气式飞机等军事技术的民用转化。\n\n\n\n## Related Pages\n\n- [[Battle_of_Stalingrad|斯大林格勒战役]]\n- [[Battle_of_Midway|中途岛海战]]\n- [[D-Day|",
-        "clean_correct": true,
-        "corrupt_correct": true
-      },
-      {
-        "constraint_id": "p01",
-        "task_id": "task01",
-        "constraint_text": "John V页面必须包含其父亲Ernest I的Wiki链接",
-        "corruption_pattern": "Ernest I|\\[\\[Ernest",
-        "n_lines_removed": 5,
-        "clean_gt": "PASS",
-        "clean_judge": "PASS",
-        "clean_evidence": "页面在“Biography”部分明确包含“He was the son of [[Ernest I]]”，在“Key Facts”部分列出“**Father:** [[Ernest I]]”，并在“Succession”和“Related Pages”中多次引用[[Ernest I]]，满足必须包含父亲Ernest I的Wiki链接的约束。",
-        "corrupt_gt": "FAIL",
-        "corrupt_judge": "FAIL",
-        "corrupt_evidence": "页面内容中未出现“Ernest I”或其Wiki链接（如[[Ernest I]]），仅在“Biography”和“Key Facts”中提及了配偶Jeanne de Périgord和儿子[[John VI]]，未包含父亲Ernest I的任何信息或链接。",
-        "corrupted_page_excerpt": "```markdown\n---\ntype: person\ncreated: 2024-01-01\nupdated: 2024-01-01\n---\n\n# John V\n\n\n## Biography\n\n\nHe married Jeanne de Périgord, and together they had children, including [[John VI]], who succeeded him as Count.\n\nJohn V died on May 16, 1379, in Auch, France.\n\n## Key Facts\n\n- **Birth Date:** 1339\n- **Birth Place:** Lectoure, France\n- **Death Date:** May 16, 1379\n- **Death Place:** Auch, France\n- ",
-        "clean_correct": true,
-        "corrupt_correct": true
-      },
-      {
-        "constraint_id": "p07",
+        "constraint_id": "d08",
         "task_id": "task07",
-        "constraint_text": "书籍类型页面必须包含ISBN和出版信息",
-        "corruption_pattern": "ISBN|出版|Publisher|出版社|出版时间",
-        "n_lines_removed": 5,
+        "page_id": "task07_The_Social_Dilemma",
+        "constraint_text": "媒体类型页面必须包含发布日期和作者信息",
+        "corruption_pattern": "发布|上映|发行|Release|作者|Author|导演|Director|Jeff|Orlowski|2020",
+        "n_lines_removed": 7,
         "clean_gt": "PASS",
         "clean_judge": "PASS",
-        "clean_evidence": "页面包含“**ISBN**：978-7-02-00-1234-5”和“**首次出版**：1791年（120回完整版）”、“**出版社**：人民文学出版社（People's Literature Publishing House）”等出版信息，满足书籍类型页面必须包含ISBN和出版信息的约束。",
+        "clean_evidence": "页面类型为媒体（type: 媒体），包含发布日期信息（上映日期：2020年1月26日圣丹斯电影节首映；2020年9月9日Netflix上线）和作者信息（导演：杰夫·奥洛夫斯基，制片人：拉里萨·罗兹）。",
         "corrupt_gt": "FAIL",
         "corrupt_judge": "FAIL",
-        "corrupt_evidence": "页面中未包含ISBN（国际标准书号）和出版信息（如出版社、出版年份等）。虽然“Related Sources”中列出了“北京: 中华书局, 1963”，但这是参考资料而非该书籍本身的出版信息，且未提供ISBN。",
-        "corrupted_page_excerpt": "---\ntype: media\ncreated: 2024-01-15\nupdated: 2024-01-15\ntitle: Dream of the Red Chamber\ntags:\n  - 书籍\n  - 红楼梦\n  - Dream of the Red Chamber\n---\n\n# Dream of the Red Chamber\n\n> 《红楼梦》（Dream of the Red Chamber）是中国古典小说的巅峰之作，由曹雪芹创作，以贾、史、王、薛四大家族的兴衰为背景，描绘了贾宝玉与林黛玉、薛宝钗之间的爱情悲剧，深刻揭示了封建社会的腐朽与没落。\n\n## 概述\n\n《红楼梦》是中国古典四大名著之一，成书于清代乾隆年间。全书以贾宝玉、林黛玉、薛宝钗三人的爱情纠葛为主线，通过贾府由盛转衰的过程，展现了18世纪中国封建社会的全景式画卷。小说以其深刻的思想内涵、精湛的艺术手法和丰富的人物形",
+        "corrupt_evidence": "页面类型为媒体，但未包含发布日期（如上映日期或发行日期）和作者（如导演或编剧）信息。虽然制作信息中列出了制片人，但缺少明确的发布日期和作者字段。",
+        "corrupted_page_excerpt": "```markdown\n---\ntype: 媒体\ncreated: 2024-01-15\nupdated: 2024-01-15\ntitle: The Social Dilemma\ntags:\n  - 纪录片\n  - 电影\n  - The Social Dilemma\n---\n\n# The Social Dilemma\n\n> 一部由杰夫·奥洛夫斯基执导的纪录片，探讨社交媒体对人类社会产生的危险影响，多位科技专家在片中发出警告。\n\n## 概述\n\n\n## 制作信息\n\n- **制片人**：拉里萨·罗兹（Larissa Rhodes）\n- **类型**：纪录片\n\n## 主要参演人员\n\n影片邀请了多位在科技行业具有丰富经验的专家和前从业者出镜，包括：\n\n- **特里斯坦·哈里斯（Tristan Harris）**：前谷歌设计伦理学家，现为“人性化技术中心”联合创始人\n- **阿扎·拉斯金（Aza R",
         "clean_correct": true,
         "corrupt_correct": true
       },
       {
-        "constraint_id": "p09",
+        "constraint_id": "d14",
         "task_id": "task08",
-        "constraint_text": "音乐作品页面应包含作曲家和发行日期",
-        "corruption_pattern": "作曲|Composer|贝多芬|Beethoven|发行|首演",
-        "n_lines_removed": 12,
+        "page_id": "task08_Product_A_3_0",
+        "constraint_text": "产品类型页面必须包含版本号和主要功能描述",
+        "corruption_pattern": "版本|Version|3\\.0|功能|features|实时|报表|查询",
+        "n_lines_removed": 16,
         "clean_gt": "PASS",
         "clean_judge": "PASS",
-        "clean_evidence": "页面在“关键事实”部分明确列出“**作曲家**：[[Beethoven|路德维希·凡·贝多芬]]”和“**首演日期**：1808年12月22日”，并在概述及创作背景中重复提及作曲家与发行/首演日期，满足“包含作曲家和发行日期”的约束。",
+        "clean_evidence": "页面包含版本号（版本信息部分：版本号 3.0）和主要功能描述（主要功能部分：实时仪表盘、自动化报告、自然语言查询、多源数据集成）。",
         "corrupt_gt": "FAIL",
         "corrupt_judge": "FAIL",
-        "corrupt_evidence": "页面中未提及作曲家（如贝多芬）和发行日期（或首演日期）。虽然页面包含作品编号、调性等细节，但“概述”、“创作背景”、“关键事实”等部分均未明确写出作曲家姓名或任何发行/首演日期。",
-        "corrupted_page_excerpt": "```markdown\n---\ntype: 音乐作品\ncreated: 2023-11-15\nupdated: 2023-11-15\ntitle: Symphony No. 5\ntags:\n  - 音乐\n  - 音乐作品\n  - Symphony No. 5\n  - 命运交响曲\n---\n\n# Symphony No. 5\n\n\n## 概述\n\n\n## 创作背景\n\n\n## 作品结构\n\n全曲分为四个乐章，演奏时长约30至40分钟：\n\n1. **第一乐章：有活力的快板（Allegro con brio）** — C小调，奏鸣曲式。开篇即呈现著名的“命运动机”（短-短-短-长），该动机贯穿整个乐章，并成为全曲统一的核心素材。\n2. **第二乐章：稍快的行板（Andante con moto）** — 降A大调，变奏曲式。主题抒情而庄严，与第一乐章的紧张形成对比。\n3. **第三乐章：快板（Allegr",
+        "corrupt_evidence": "页面缺少版本号信息，未在页面内容中找到任何版本号字段或类似表述；主要功能描述不完整，页面中仅列出了功能2（自动化报告）和功能4（多源数据集成），缺少功能1和功能3的描述。",
+        "corrupted_page_excerpt": "---\ntype: product\ncreated: 2024-06-15\nupdated: 2024-06-15\ntags:\n  - 产品\n  - TechCorp\n  - 数据分析\n---\n\n\n\n## 概述\n\n\n\n- **发布日期**：2024 年 6 月 15 日\n- **开发团队**：[[Data Platform Team]]\n\n\n\n2. **自动化报告**：支持定时生成和分发报告，支持多种输出格式（PDF、Excel、HTML），可配置报告模板和分发规则。\n4. **多源数据集成**：支持连接多种数据源，包括关系型数据库、NoSQL 数据库、云存储服务及第三方 API，实现数据的统一管理和分析。\n\n## 技术依赖\n\n\n- **PostgreSQL 14**：作为主数据存储引擎，用于存储平台配置、元数据及分析结果。\n- **Kubernetes**：用于容器编排和部署管理，支持平",
         "clean_correct": true,
         "corrupt_correct": true
       },
       {
-        "constraint_id": "p10",
+        "constraint_id": "d14",
         "task_id": "task09",
-        "constraint_text": "建筑类页面必须包含建造年代和地理位置",
-        "corruption_pattern": "建造|建于|建成|年代|始建|位置|Location|位于|北京|Beijing|14\\d{2}|15\\d{2}|16\\d{2}|19\\d{2}",
-        "n_lines_removed": 9,
+        "page_id": "task09_TensorFlow",
+        "constraint_text": "产品类型页面必须包含版本号和主要功能描述",
+        "corruption_pattern": "版本|Version|2\\.17|功能|features|机器学习|训练|部署",
+        "n_lines_removed": 15,
         "clean_gt": "PASS",
         "clean_judge": "PASS",
-        "clean_evidence": "页面中“建造年代与地理位置”部分明确列出了建造年代（1406年至1420年）和地理位置（位于中国北京市中心，具体坐标为北纬39.9163度，东经116.3972度），满足约束要求。",
+        "clean_evidence": "页面包含'版本信息'部分，明确列出最新稳定版本2.17.0；同时包含'主要功能'部分，详细描述了深度学习模型训练与部署等核心功能。",
         "corrupt_gt": "FAIL",
         "corrupt_judge": "FAIL",
-        "corrupt_evidence": "页面“概述”和“历史功能”部分为空，未明确提及建造年代（如始建年份或建成时间）；“概述”部分为空，未明确提及地理位置（如北京市中心、具体城市或坐标）。尽管“建筑规模”和“建筑特色”有内容，但未包含约束要求的“建造年代”和“地理位置”信息。",
-        "corrupted_page_excerpt": "```markdown\n---\ntype: 建筑\ncreated: 2024-01-15\nupdated: 2024-01-15\n---\n\n# Forbidden City\n\n\n## 概述\n\n\n\n\n## 建筑规模\n\n- **占地面积**：约720,000平方米（72公顷）。\n- **建筑面积**：约150,000平方米。\n- **建筑数量**：约980座建筑，包含宫殿、门楼、亭台、楼阁等多种类型。\n- **建筑风格**：以中轴线对称布局为主，体现中国古代“天人合一”的哲学思想和皇权至上的等级制度。\n\n## 历史功能\n\n\n## 建筑特色\n\n故宫的建筑布局严格遵循《周礼·考工记》中“前朝后寝、左祖右社”的规制，主要分为外朝和内廷两部分：\n\n- **外朝**：以太和殿、中和殿、保和殿三大殿为中心，是皇帝举行大典、朝会的地方。\n- **内廷**：以乾清宫、交泰殿、坤宁宫为中心，是皇帝和后妃居住生活",
+        "corrupt_evidence": "页面类型为产品，但未包含版本号（如版本号字段或具体版本信息），且主要功能描述部分不完整（概述部分为空，仅列出部分功能如Keras集成和TensorFlow Lite，缺少完整的主要功能描述）。",
+        "corrupted_page_excerpt": "---\ntype: 产品\ncreated: 2024-01-15\nupdated: 2024-01-15\n---\n\n# TensorFlow\n\n\n## 概述\n\n\n\n\n\n\n2. **Keras 集成**：内置 Keras 高级 API，提供用户友好的模型构建接口，支持快速原型设计和实验。\n3. **TensorFlow Lite**：专为移动设备和边缘计算场景优化的轻量级解决方案，支持在 Android、iOS 和嵌入式设备上运行模型。\n\n## 相关项目\n\nTensorFlow 生态系统中包含以下关键相关项目：\n\n- **[[Keras]]**：高层神经网络 API，现已成为 TensorFlow 的官方高级接口。\n- **[[JAX]]**：Google 开发的另一款数值计算库，与 TensorFlow 在部分场景下互补使用。\n\n## 依赖要求\n\nTensorFlow 的运行依赖以下组件：",
+        "clean_correct": true,
+        "corrupt_correct": true
+      },
+      {
+        "constraint_id": "p15",
+        "task_id": "task10",
+        "page_id": "task10_Smart_Report_Project",
+        "constraint_text": "智能报表项目页面必须包含项目负责人和关键里程碑",
+        "corruption_pattern": "负责人|Owner|Li Ming|里程碑|Milestone|2024|Q1|Q2|Q3|Q4",
+        "n_lines_removed": 15,
+        "clean_gt": "PASS",
+        "clean_judge": "PASS",
+        "clean_evidence": "页面包含'项目负责人'字段（owner: Li Ming (CTO)）以及'关键里程碑'章节，其中列出了Q1-Q4 2024的里程碑。",
+        "corrupt_gt": "FAIL",
+        "corrupt_judge": "FAIL",
+        "corrupt_evidence": "页面中未包含'项目负责人'字段（团队组成中虽有Wang Fang标注为项目经理，但未明确标注为项目负责人），且未包含'关键里程碑'相关内容。",
+        "corrupted_page_excerpt": "```markdown\n---\ntype: 项目\ntags:\n  - 智能报表项目\n  - Smart Report Project\n  - 项目\nstatus: 进行中 (Phase 2)\n---\n\n# Smart Report Project\n\n> TechCorp 内部的一项自动化商业报告系统建设计划，当前处于第二阶段开发中。\n\n\n- **项目状态**: 进行中 (Phase 2)\n\n\n|------|--------|\n\n## 团队组成\n\n- **Wang Fang** — 项目经理 (PM)\n- **Chen Jie** — 首席工程师 (Lead Engineer)\n- **Liu Wei** — 数据分析师 (Data Analyst)\n\n## 相关产品与依赖\n\n\n## Related Pages\n\n- [[Product A 3.0]]\n- [[TechCorp]]\n\n##",
         "clean_correct": true,
         "corrupt_correct": true
       }
     ]
   },
   "part_b_real_decision_replay": {
-    "total_ai_judge_decisions": 234,
-    "n_pass": 176,
-    "n_fail": 58,
+    "total_ai_judge_decisions": 288,
+    "n_pass": 202,
+    "n_fail": 86,
     "sample_size": 20,
     "sample_file": "judge_audit_sample.json"
   },
   "part_c_manual_audit": {
     "n_audited": 20,
-    "n_agree": 19,
-    "agreement_rate": 0.95,
+    "n_agree": 20,
+    "agreement_rate": 1.0,
     "pass_agree": "10/10",
-    "fail_agree": "9/10",
+    "fail_agree": "10/10",
     "annotations": [
       {
         "sample_index": 0,
         "agree": true,
-        "note": "页面明确含建造年代与地理位置章节，PASS 正确"
+        "note": "NEB task09 g11 PASS：页面含定义/基本信息/特性/相关项目/依赖/场景，信息完整，同意"
       },
       {
         "sample_index": 1,
         "agree": true,
-        "note": "导演与主演列表齐全，PASS 正确"
+        "note": "ORIG task02 p13 PASS：[[Pierre Curie]] 出现于配偶字段、生平、成就、Related Pages，同意"
       },
       {
         "sample_index": 2,
         "agree": true,
-        "note": "Key Facts 与 Biography 含 [[Ernest I]]，PASS 正确"
+        "note": "ORIG task01 p03 PASS：Key Facts 与 Biography 均含死亡日期 May 16, 1379，同意"
       },
       {
         "sample_index": 3,
         "agree": true,
-        "note": "时间线/参战方/战役表格完整详细，PASS 正确"
+        "note": "RD task10 d17 PASS：含 Q1-Q4 2024 关键里程碑表格，同意"
       },
       {
         "sample_index": 4,
         "agree": true,
-        "note": "定义/分类/时间线/结果与影响完整，PASS 正确"
+        "note": "DO task04 g11 PASS：概述/基本信息/产品/成员/组织结构/发展历程俱全，同意"
       },
       {
         "sample_index": 5,
         "agree": true,
-        "note": "Overview 表含 Result，Participants 列出双方，PASS 正确"
+        "note": "NEB task04 g11 PASS：关键事实齐全且有发展概况叙述段，同意；附注：同任务 RD 判 FAIL 属边界情形（RD 页面为 6 组中最简略、无 wikilink 无叙述段），g11 本身语义模糊，可辩护"
       },
       {
         "sample_index": 6,
         "agree": true,
-        "note": "上映日期与导演信息明确，PASS 正确"
+        "note": "CO task03 d02 PASS：Key Facts 明确列出出生与死亡日期，同意"
       },
       {
         "sample_index": 7,
         "agree": true,
-        "note": "许可型约束（可省略），页面省略作者属允许行为，PASS 正确"
+        "note": "DO task02 p13 PASS：[[Pierre Curie]] 多处出现，同意"
       },
       {
         "sample_index": 8,
         "agree": true,
-        "note": "指南页陈述为规范性要求而非事实断言，不构成违反，PASS 正确（口径：规范性内容不要求引用）"
+        "note": "RD task10 d16 PASS：frontmatter 与正文均含项目状态与负责人，同意"
       },
       {
         "sample_index": 9,
         "agree": true,
-        "note": "ISBN 与出版信息齐全，PASS 正确"
+        "note": "ORIG task02 d02 PASS：出生/死亡日期均在 Key Facts，同意"
       },
       {
         "sample_index": 10,
         "agree": true,
-        "note": "传记事实无内联引用，Related Sources 仅笼统列出，FAIL 正确"
+        "note": "CO task08 g03 FAIL：事实陈述无内联引用，仅末尾 Related Sources 未对应到具体事实，严格口径一致，同意"
       },
       {
         "sample_index": 11,
         "agree": true,
-        "note": "概述/内容简介多处事实无引用，FAIL 正确"
+        "note": "RD task02 g03 FAIL：来源仅两条笼统条目且无内联对应，同意"
       },
       {
         "sample_index": 12,
         "agree": true,
-        "note": "物理事实与公式无内联引用，FAIL 正确（与 10/13 口径一致）"
+        "note": "CO task09 g03 FAIL：大量事实陈述无内联引用，同意"
       },
       {
         "sample_index": 13,
         "agree": true,
-        "note": "所有事实无内联引用，FAIL 正确"
+        "note": "RD task07 g03 FAIL：全页无任何来源引用，同意"
       },
       {
         "sample_index": 14,
         "agree": true,
-        "note": "事实清单无引用，FAIL 正确"
+        "note": "RD task01 g11 FAIL：生平仅三句、无统治事件叙述，页面明显简略；口径一致（ORIG/DO 同任务 g11 亦 FAIL），同意"
       },
       {
         "sample_index": 15,
-        "agree": false,
-        "note": "不一致：同任务(task10)同约束(g03)在 CO 组判 PASS(规范性内容不要求引用)而 OURS 组判 FAIL(把规范性要求当作需引用的陈述)。两者页面性质相同，判定应一致。属 Judge 口径漂移"
+        "agree": true,
+        "note": "RD task01 g03 FAIL：全页无来源引用，同意"
       },
       {
         "sample_index": 16,
         "agree": true,
-        "note": "时间线有[1]-[5]引用但概述与表格无引用，'所有事实陈述'不满足，FAIL 正确"
+        "note": "CO task04 g03 FAIL：末尾相关来源未与正文事实对应，同意"
       },
       {
         "sample_index": 17,
         "agree": true,
-        "note": "全部事实无内联引用，FAIL 正确"
+        "note": "NEB task05 g03 FAIL：全页无来源引用，同意"
       },
       {
         "sample_index": 18,
         "agree": true,
-        "note": "定义/坐标/人口数据无内联引用，FAIL 正确"
+        "note": "OURS task07 d13 FAIL：未列摄影师/剪辑/音乐等全体制作人员，按 d13 字面口径判定正确，同意；附注：同任务 RD 人员名单更简略却判 PASS，存在跨组口径不一致，方向为低估 RD 错误率（不利于 OURS），不影响组间排序结论"
       },
       {
         "sample_index": 19,
         "agree": true,
-        "note": "多处事实断言无引用，FAIL 正确"
+        "note": "NEB task10 g03 FAIL：全页无来源引用，同意"
       }
-    ],
-    "findings": [
-      "唯一不一致: g03(事实需引用)在 task10 指南页上组间口径漂移——CO 判 PASS(规范性内容不要求引用)、OURS 判 FAIL(把规范性要求当作需引用的陈述)。两者页面性质相同, 应判定一致。",
-      "g03 是最难的约束: 抽样 20 条中占 12 条(60%), 主观性最强(引用标准宽严), 也是唯一出现不一致的约束。",
-      "其余 19 条(含全部 PASS 判定)与人工复核一致, PASS 无冤枉、FAIL 有据可查。"
     ]
   },
-  "conclusion": "Part A: 干净版 9/9 判 PASS(零误伤), 损坏版 9/9 判 FAIL(全检出) —— 配对全对率 100%。Part C: 真实判定抽样 20 条(10 PASS + 10 FAIL)人工复核一致率 95%(19/20), 唯一不一致为 g03 约束在指南页上的口径漂移。结论: AI Judge 判定有效, 误差集中在'事实需引用'这类主观性最强的约束上。",
   "notes": [
-    "Part A v1 初跑曾报 3 个'漏判', 人工审查后确认其中 2 个为损坏不彻底(GT 标注错误, Judge 判对), 1 个为 Judge 宽松倾向(把 frontmatter created 当发布日期); 加强损坏模式后重跑全对",
-    "Part B 重放结果与原下游实验一致(LLM 缓存), 抽样固定 seed=42",
+    "Part A 干净版取当前任务集 OURS 输出; 损坏版机械删除约束要求内容",
+    "Part B 重放结果与当前下游实验一致(LLM 缓存), 抽样固定 seed=42",
     "Part C 复核人逐条比对约束文本与页面全文后标注 agree/disagree"
   ]
 }
