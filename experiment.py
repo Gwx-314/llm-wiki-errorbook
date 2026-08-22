@@ -39,6 +39,7 @@ from llm_utils import (
     check_redundant,
     check_conflict,
     merge_texts,
+    merge_conflict_pair,
     HAS_API,
 )
 
@@ -259,7 +260,7 @@ def detect_conflicts(constraints, sim_low, sim_high):
 
 def resolve_conflicts(constraints, conflict_pairs):
     """
-    冲突消解：按优先级 global > domain > page 删除低优先级约束。
+    冲突消解 v1（删除策略）：按优先级 global > domain > page 删除低优先级约束。
     同优先级不自动消解，标记为 unresolved。
     返回 (final_constraints, removed_count, unresolved_pairs)
     """
@@ -280,6 +281,38 @@ def resolve_conflicts(constraints, conflict_pairs):
             unresolved.append((a, b))
     final = [c for c in constraints if c["id"] not in removed]
     return final, len(removed), unresolved
+
+
+def resolve_conflicts_merge(constraints, conflict_pairs):
+    """
+    冲突消解 v2（合并策略）：把每对冲突约束合并为一条，而非删除低优先级——
+    高优先级约束保留 id 与 level，content 为两方合并结果
+    （强制要求主体 + 低优先级条件改写的例外子句），信息无损。
+    同优先级冲突对同样合并（保留第一条的 id）。
+    返回 (final_constraints, merged_count, unresolved_pairs, merge_edges)
+    merge_edges: [(保留id, 被并入id), ...]，供覆盖率计算把被并入方计为已覆盖。
+    """
+    items = {c["id"]: dict(c) for c in constraints}
+    order = [c["id"] for c in constraints]
+    edges = []
+    n_merged = 0
+    for a, b in conflict_pairs:
+        if a not in items or b not in items:
+            continue  # 任一方已在先前合并中消失，信息已保留在合并结果里
+        ca, cb = items[a], items[b]
+        pa, pb = LEVEL_PRIORITY[ca["level"]], LEVEL_PRIORITY[cb["level"]]
+        if pa >= pb:
+            keep, away = ca, cb
+        else:
+            keep, away = cb, ca
+        items[keep["id"]]["content"] = merge_conflict_pair(
+            keep["content"], away["content"], keep["level"], away["level"])
+        del items[away["id"]]
+        order.remove(away["id"])
+        edges.append((keep["id"], away["id"]))
+        n_merged += 1
+    final = [items[i] for i in order]
+    return final, n_merged, [], edges
 
 
 # ============================================================
@@ -373,6 +406,9 @@ def main():
     }
 
     # ---------- C: Conflict-only ----------
+    # 消解策略默认 v1（删除低优先级）；v2（合并，见 resolve_conflicts_merge）的
+    # 探索结果存档于 experiment_result_merge_v2.json，上游收益为覆盖率 85%->100%、
+    # 代价是 token 缩减 23.09%->11.41%，下游无改善（详见 README）。
     c_pairs = detect_conflicts(constraints, CONFLICT_SIM_LOW, CONFLICT_SIM_HIGH)
     c_final, c_removed, c_unresolved = resolve_conflicts(constraints, c_pairs)
     c_tokens = token_count(c_final)
@@ -387,6 +423,7 @@ def main():
         "conflict_detected": len(c_pairs),
         "conflict_resolved": c_removed,
         "conflict_unresolved": len(c_unresolved),
+        "resolution": "delete",
         "conflict": c_conf_eval,
     }
 
@@ -412,6 +449,7 @@ def main():
         "conflict_detected": len(f_conf_pairs),
         "conflict_resolved": f_removed,
         "conflict_unresolved": len(f_unresolved),
+        "resolution": "delete",
         "conflict": f_conf_eval,
         "key_coverage": round(f_coverage, 4),
     }

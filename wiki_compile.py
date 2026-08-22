@@ -37,6 +37,7 @@ from experiment import (
     dedup,
     detect_conflicts,
     resolve_conflicts,
+    resolve_conflicts_merge,
     token_count,
 )
 from llm_utils import HAS_API, call_llm, _load_dotenv, _cached_llm
@@ -59,7 +60,8 @@ def generate_error_books():
     with open("test_constraints.json", encoding="utf-8") as f:
         original = json.load(f)
 
-    # OURS: Full pipeline
+    # OURS: Full pipeline（冲突消解 v1=删除策略；v2=合并策略的探索结果
+    # 见 wiki_results_merge_v2.json，下游无改善，见 README）
     ours_kept, _ = dedup(original, DEDUP_SIM_THRESHOLD)
     ours_conf_pairs = detect_conflicts(ours_kept, CONFLICT_SIM_LOW, CONFLICT_SIM_HIGH)
     ours_final, _, _ = resolve_conflicts(ours_kept, ours_conf_pairs)

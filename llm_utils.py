@@ -460,6 +460,35 @@ def merge_texts(texts):
     return max(texts, key=len)
 
 
+def merge_conflict_pair(high_text, low_text, high_level="global", low_level="page"):
+    """
+    冲突消解 v2：把一对冲突约束（"必须X" vs "满足条件可省略X"）合并为一条，
+    而非删除低优先级——保留强制要求主体，把低优先级的适用条件改写为例外子句。
+    LLM 合并 > 分号拼接回退（拼接同样无损，只是不如 LLM 通顺）。
+    """
+    if not low_text:
+        return high_text
+
+    if HAS_API:
+        def _prompt_cmerge():
+            return (
+                "以下两条Wiki编辑规则存在冲突（一条强制要求，另一条允许省略/可选）：\n"
+                f"规则A（{high_level}层级，优先级高）：{high_text}\n"
+                f"规则B（{low_level}层级，优先级低）：{low_text}\n\n"
+                "请合并为一条规则：以规则A的强制要求为主体，"
+                "把规则B的适用条件改写为规则A的例外子句"
+                '（句式如"必须X；若…则可省略X"）。'
+                "不得丢失任何一方的适用条件，只输出合并后的规则文本。"
+            )
+        result = _cached_llm("conflict_merge", [high_text, low_text], _prompt_cmerge,
+                             system_prompt="你是规则冲突消解专家。", max_tokens=300)
+        if result:
+            return result
+
+    sep = "" if high_text.endswith(("；", ";")) else "；"
+    return high_text + sep + low_text
+
+
 def classify_level(text, examples):
     """
     将新规则分类为 global / domain / page。

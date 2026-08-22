@@ -22,6 +22,7 @@
     "conflict_detected": 7,
     "conflict_resolved": 3,
     "conflict_unresolved": 2,
+    "resolution": "delete",
     "conflict": {
       "tp": 6,
       "fp": 1,
@@ -47,6 +48,7 @@
     "conflict_detected": 7,
     "conflict_resolved": 3,
     "conflict_unresolved": 2,
+    "resolution": "delete",
     "conflict": {
       "tp": 6,
       "fp": 1,

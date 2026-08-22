@@ -1,0 +1,635 @@
+{
+  "description": "Wiki 编译下游实验：6 组对比 × 10 任务，统一用 Ours 输出作为 golden standard",
+  "groups": [
+    "NEB",
+    "ORIG",
+    "RD",
+    "DO",
+    "CO",
+    "OURS"
+  ],
+  "n_tasks": 10,
+  "error_book_tokens": {
+    "NEB": 0,
+    "ORIG": 771,
+    "RD": 552,
+    "DO": 665,
+    "CO": 789,
+    "OURS": 683
+  },
+  "golden_constraint_count": 25,
+  "total_golden_checks": 99,
+  "group_summary": {
+    "NEB": {
+      "error_book_tokens": 0,
+      "total_golden_checks": 99,
+      "total_evaluated": 89,
+      "total_fails": 33,
+      "total_skip": 10,
+      "error_rate": 0.3708
+    },
+    "ORIG": {
+      "error_book_tokens": 771,
+      "total_golden_checks": 99,
+      "total_evaluated": 89,
+      "total_fails": 20,
+      "total_skip": 10,
+      "error_rate": 0.2247
+    },
+    "RD": {
+      "error_book_tokens": 552,
+      "total_golden_checks": 99,
+      "total_evaluated": 89,
+      "total_fails": 22,
+      "total_skip": 10,
+      "error_rate": 0.2472
+    },
+    "DO": {
+      "error_book_tokens": 665,
+      "total_golden_checks": 99,
+      "total_evaluated": 89,
+      "total_fails": 18,
+      "total_skip": 10,
+      "error_rate": 0.2022
+    },
+    "CO": {
+      "error_book_tokens": 789,
+      "total_golden_checks": 99,
+      "total_evaluated": 89,
+      "total_fails": 18,
+      "total_skip": 10,
+      "error_rate": 0.2022
+    },
+    "OURS": {
+      "error_book_tokens": 683,
+      "total_golden_checks": 99,
+      "total_evaluated": 89,
+      "total_fails": 23,
+      "total_skip": 10,
+      "error_rate": 0.2584
+    }
+  },
+  "task_results": {
+    "task01": {
+      "NEB": {
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 6,
+        "n_fail": 5,
+        "n_skip": 1,
+        "error_rate": 0.4545,
+        "page_length": 866
+      },
+      "ORIG": {
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 9,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.1818,
+        "page_length": 1277
+      },
+      "RD": {
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 9,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.1818,
+        "page_length": 1199
+      },
+      "DO": {
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 9,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.1818,
+        "page_length": 1128
+      },
+      "CO": {
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 9,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.1818,
+        "page_length": 1442
+      },
+      "OURS": {
+        "n_golden_checks": 12,
+        "n_evaluated": 11,
+        "n_pass": 9,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.1818,
+        "page_length": 1108
+      }
+    },
+    "task02": {
+      "NEB": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 7,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.3,
+        "page_length": 713
+      },
+      "ORIG": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2,
+        "page_length": 1061
+      },
+      "RD": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2,
+        "page_length": 1430
+      },
+      "DO": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2,
+        "page_length": 1382
+      },
+      "CO": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2,
+        "page_length": 1525
+      },
+      "OURS": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 7,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.3,
+        "page_length": 1306
+      }
+    },
+    "task03": {
+      "NEB": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 7,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.3,
+        "page_length": 1363
+      },
+      "ORIG": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 7,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.3,
+        "page_length": 1232
+      },
+      "RD": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 9,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.1,
+        "page_length": 1325
+      },
+      "DO": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2,
+        "page_length": 1277
+      },
+      "CO": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2,
+        "page_length": 3764
+      },
+      "OURS": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 7,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.3,
+        "page_length": 1412
+      }
+    },
+    "task04": {
+      "NEB": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 7,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.3,
+        "page_length": 682
+      },
+      "ORIG": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2,
+        "page_length": 890
+      },
+      "RD": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2,
+        "page_length": 935
+      },
+      "DO": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 9,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.1,
+        "page_length": 858
+      },
+      "CO": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2,
+        "page_length": 714
+      },
+      "OURS": {
+        "n_golden_checks": 11,
+        "n_evaluated": 10,
+        "n_pass": 8,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2,
+        "page_length": 797
+      }
+    },
+    "task05": {
+      "NEB": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 6,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.25,
+        "page_length": 1813
+      },
+      "ORIG": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 7,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.125,
+        "page_length": 1425
+      },
+      "RD": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 5,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.375,
+        "page_length": 1333
+      },
+      "DO": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 7,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.125,
+        "page_length": 877
+      },
+      "CO": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 7,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.125,
+        "page_length": 1588
+      },
+      "OURS": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 7,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.125,
+        "page_length": 1866
+      }
+    },
+    "task06": {
+      "NEB": {
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 5,
+        "n_fail": 4,
+        "n_skip": 1,
+        "error_rate": 0.4444,
+        "page_length": 962
+      },
+      "ORIG": {
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 8,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.1111,
+        "page_length": 976
+      },
+      "RD": {
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 7,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2222,
+        "page_length": 1148
+      },
+      "DO": {
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 6,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.3333,
+        "page_length": 1021
+      },
+      "CO": {
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 8,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.1111,
+        "page_length": 897
+      },
+      "OURS": {
+        "n_golden_checks": 10,
+        "n_evaluated": 9,
+        "n_pass": 7,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2222,
+        "page_length": 1446
+      }
+    },
+    "task07": {
+      "NEB": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 5,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.375,
+        "page_length": 1011
+      },
+      "ORIG": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 7,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.125,
+        "page_length": 1116
+      },
+      "RD": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 7,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.125,
+        "page_length": 1137
+      },
+      "DO": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 6,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.25,
+        "page_length": 1148
+      },
+      "CO": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 7,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.125,
+        "page_length": 1373
+      },
+      "OURS": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 6,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.25,
+        "page_length": 1438
+      }
+    },
+    "task08": {
+      "NEB": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 4,
+        "n_fail": 4,
+        "n_skip": 1,
+        "error_rate": 0.5,
+        "page_length": 911
+      },
+      "ORIG": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 5,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.375,
+        "page_length": 1016
+      },
+      "RD": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 4,
+        "n_fail": 4,
+        "n_skip": 1,
+        "error_rate": 0.5,
+        "page_length": 1296
+      },
+      "DO": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 6,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.25,
+        "page_length": 1388
+      },
+      "CO": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 5,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.375,
+        "page_length": 874
+      },
+      "OURS": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 4,
+        "n_fail": 4,
+        "n_skip": 1,
+        "error_rate": 0.5,
+        "page_length": 1505
+      }
+    },
+    "task09": {
+      "NEB": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 4,
+        "n_fail": 4,
+        "n_skip": 1,
+        "error_rate": 0.5,
+        "page_length": 1336
+      },
+      "ORIG": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 6,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.25,
+        "page_length": 949
+      },
+      "RD": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 5,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.375,
+        "page_length": 889
+      },
+      "DO": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 6,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.25,
+        "page_length": 816
+      },
+      "CO": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 6,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.25,
+        "page_length": 747
+      },
+      "OURS": {
+        "n_golden_checks": 9,
+        "n_evaluated": 8,
+        "n_pass": 5,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.375,
+        "page_length": 767
+      }
+    },
+    "task10": {
+      "NEB": {
+        "n_golden_checks": 8,
+        "n_evaluated": 7,
+        "n_pass": 5,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2857,
+        "page_length": 1347
+      },
+      "ORIG": {
+        "n_golden_checks": 8,
+        "n_evaluated": 7,
+        "n_pass": 4,
+        "n_fail": 3,
+        "n_skip": 1,
+        "error_rate": 0.4286,
+        "page_length": 1251
+      },
+      "RD": {
+        "n_golden_checks": 8,
+        "n_evaluated": 7,
+        "n_pass": 5,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2857,
+        "page_length": 1281
+      },
+      "DO": {
+        "n_golden_checks": 8,
+        "n_evaluated": 7,
+        "n_pass": 6,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.1429,
+        "page_length": 2015
+      },
+      "CO": {
+        "n_golden_checks": 8,
+        "n_evaluated": 7,
+        "n_pass": 5,
+        "n_fail": 2,
+        "n_skip": 1,
+        "error_rate": 0.2857,
+        "page_length": 1667
+      },
+      "OURS": {
+        "n_golden_checks": 8,
+        "n_evaluated": 7,
+        "n_pass": 6,
+        "n_fail": 1,
+        "n_skip": 1,
+        "error_rate": 0.1429,
+        "page_length": 1867
+      }
+    }
+  },
+  "n_failure_cases": 134
+}

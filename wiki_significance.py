@@ -164,12 +164,16 @@ def main():
         % (p_neb_ours, "显著" if p_neb_ours < 0.05 else "不显著",
            "（显著）" if p_neb_ours < 0.05 else "（10 任务样本量下未达显著，需扩任务数）"))
 
+    def _er(g):
+        return 100 * error_rate(fails[g], evals[g])
+
     p_do_ours = pair_table["DO_vs_OURS"]["p_value"]
     p_rd_ours = pair_table["RD_vs_OURS"]["p_value"]
     p_rd_do = pair_table["RD_vs_DO"]["p_value"]
     conclusions.append(
-        "DO vs OURS: p=%.3f（20.00%% vs 22.22%% 仅差 2 次检查，%s显著）"
-        % (p_do_ours, "" if p_do_ours < 0.05 else "不"))
+        "DO vs OURS: p=%.3f（%.2f%% vs %.2f%%，%s显著）"
+        % (p_do_ours, _er("DO"), _er("OURS"),
+           "" if p_do_ours < 0.05 else "不"))
     conclusions.append(
         "RD vs OURS: p=%.3f；RD vs DO: p=%.3f —— 智能删减优于随机删减的下游证据%s"
         % (p_rd_ours, p_rd_do,

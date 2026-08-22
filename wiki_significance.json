@@ -355,7 +355,7 @@
   },
   "conclusions": [
     "NEB vs OURS: p=0.000 显著 —— Error Book 整体有效性的下游证据（显著）",
-    "DO vs OURS: p=0.673（20.00% vs 22.22% 仅差 2 次检查，不显著）",
+    "DO vs OURS: p=0.673（20.00% vs 22.22%，不显著）",
     "RD vs OURS: p=0.620；RD vs DO: p=0.219 —— 智能删减优于随机删减的下游证据在当前样本量下不显著",
     "NEB vs ORIG: p=0.001 —— 原版 Error Book 36 条规则 vs 无规则的差异显著"
   ]
