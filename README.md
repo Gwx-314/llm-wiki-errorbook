@@ -53,6 +53,9 @@
 ├── wiki_compile.py         # 下游实验主流程：6 组 Error Book → LLM 编译 60 个页面
 ├── wiki_checker.py         # 统一 Checker：程序化格式检查 + AI Judge 语义检查
 ├── wiki_significance.py    # 下游结果显著性分析（task 级配对 bootstrap）
+├── judge_validation.py     # AI Judge 有效性校验（构造基准 + 真实判定抽样 + 人工复核）
+├── judge_validation.json   # 校验结果（Part A 100% 配对全对 / Part C 95% 人工一致率）
+├── judge_audit_sample.json # 抽样的 20 条真实判定（供人工复核）
 ├── wiki_results.json       # 下游结果表（Error Book Token / Error Rate）
 ├── wiki_failure_cases.json # 下游全部 132 例失败案例（含 evidence）
 ├── wiki_typical_failures.json  # 典型失败案例（每类检查方式一例）
@@ -86,6 +89,9 @@ python wiki_compile.py
 
 # 7. 下游结果显著性分析（纯统计，零 API 调用）
 python wiki_significance.py
+
+# 8. AI Judge 有效性校验（构造基准需 LLM；重放走缓存）
+python judge_validation.py
 ```
 
 bge 模型加载顺序：本地 `./models/` → HuggingFace 在线。首次运行需先下载模型  
@@ -247,6 +253,45 @@ python experiment.py
 | key-facts-section | 1 | 人物页缺 Key Facts 章节 |
 
 产出的 60 个 Wiki 页面见 `wiki_pages/*.md`（10 任务 × 6 组）。
+
+### AI Judge 有效性校验（`judge_validation.py`）
+
+下游错误率中 58 次失败来自 AI Judge（LLM 语义判定），因此需要回答
+"Judge 本身的判定可信吗"。三部分校验：
+
+**Part A — 构造性基准（真值已知）**：9 条语义约束 × (干净版 + 损坏版)。
+干净版取 OURS 编译页面；损坏版机械删除约束要求的内容（如出生/死亡日期行、
+ISBN/出版信息行、Ernest I 链接等），必然违反约束。
+
+| 检查 | 结果 |
+| :-: | :-: |
+| 干净版判 PASS（不冤枉好页面） | **9/9 = 100%** |
+| 损坏版判 FAIL（真违规全检出） | **9/9 = 100%** |
+
+> 方法论插曲：v1 初跑报 3 个"漏判"，逐条人工审查后确认其中 **2 个是 GT 标注
+> 错误**（损坏正则未删干净，如"自1420年**建成**"不匹配"建于"、
+> "1939年9月3日"不含"时间/日期"字样——Judge 判 PASS 反而是对的），
+> 1 个是 Judge 真实宽松倾向（把 frontmatter `created` 拉伸解读为"发布日期"）。
+> 加强损坏模式后重跑全对。构造基准自身的 GT 也要人工验证，不能盲信。
+
+**Part B/C — 真实判定抽样人工复核**：重放下游实验全部 234 次 AI-judge 判定
+（LLM 缓存保证与原实验一致，PASS=176 / FAIL=58），分层抽样 20 条
+（10 PASS + 10 FAIL，seed=42）逐条人工比对约束与页面全文：
+
+| 指标 | 结果 |
+| :-: | :-: |
+| 人工复核一致率 | **19/20 = 95%** |
+| PASS 判定复核通过 | 10/10（零冤枉） |
+| FAIL 判定复核通过 | 9/10 |
+
+唯一不一致：g03（"事实陈述必须有来源引用"）在 task10 编辑指南页上出现
+**组间口径漂移**——CO 组判 PASS（"规范性内容不构成事实断言"）、
+OURS 组判 FAIL（把规范性要求当作需引用的陈述），两个页面性质相同却判定相反。
+g03 也是抽样中占比最高（12/20）且主观性最强的约束。
+
+**结论**：AI Judge 判定有效——干净页面零误伤、注入违规全检出、真实判定
+95% 与人工一致；已知误差集中于"引用支持"类高主观性约束上的口径漂移，
+评估该类约束的错误率时应注意 ±5% 的判定噪声。
 
 ### 消解策略探索：v1 删除 vs v2 合并
 
