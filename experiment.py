@@ -190,7 +190,12 @@ def dedup(constraints, sim_threshold):
             members = [constraints[i] for i in idxs]
             merged_text = merge_texts([m["content"] for m in members])
             # 代表保留最高优先级层级，id 取该层级中内容最长的一条
-            top_level = min(members, key=lambda m: LEVEL_PRIORITY[m["level"]])["level"]
+            # 2026-08-30 代码审计：原 min(...) 在 LEVEL_PRIORITY 数值越大越优先
+            # 的定义下会选到最低层（page），应改为 max。最小例子验证：global+page
+            # 同簇时 min->page（错），max->global（正确）。真实 43 条测试集上
+            # 跨层合并组为 0（LLM 精判普遍对跨层约束判非冗余），本 fix 不影响
+            # 当前已落盘的 experiment_result.json，但作为 latent 风险已修复。
+            top_level = max(members, key=lambda m: LEVEL_PRIORITY[m["level"]])["level"]
             rep = max((m for m in members if m["level"] == top_level),
                       key=lambda m: len(m["content"]))
             kept.append({"id": rep["id"], "level": rep["level"], "content": merged_text})
