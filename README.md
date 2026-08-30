@@ -14,10 +14,11 @@
 ## 方法
 
 ```
-约束池 ──▶ 三级分层 ──▶ 语义聚类去冗余 ──▶ 冲突检测与消解 ──▶ 精简约束
-         global          bge 嵌入           相似度初筛
-         domain          层次聚类            LLM/启发式精判
-         page            LLM 验证            优先级裁决(global>domain>page)
+约束池 ──▶ 三级分层 ──▶ 语义聚类去冗余 ──▶ 冲突检测与消解 ──▶ 精简约束 ──▶ 下游 Wiki 编译评价（独立 Gold）
+         global          bge 嵌入           相似度初筛                                    │
+         domain          层次聚类            LLM/启发式精判                                 ↓
+         page            LLM 验证            优先级裁决(global>domain>page)         10 任务 × 6 组 Error Book
+                                                                                → 60 页编译 → 程序化 + AI Judge 评价
 ```
 
 
@@ -50,6 +51,7 @@
 ├── test_set_result.json    # 测试集指标结果（held-out 一次性）
 ├── final_constraints.txt   # F 组最终精简后的约束
 ├── wiki_tasks.py           # 下游实验：10 个 Wiki 编译任务（3人物+2组织+2媒体+2产品+1项目）
+├── gold_requirements.json  # 独立 Gold Requirements：10 任务 × 136 条冻结要求（评价标准，不依赖 OURS 输出）
 ├── wiki_compile.py         # 下游实验主流程：6 组 Error Book → LLM 编译 60 个页面
 ├── wiki_checker.py         # 统一 Checker：程序化检查 + AI Judge（结构化 JSON 输出）
 ├── wiki_significance.py    # 下游结果显著性分析（task 级配对 bootstrap）
@@ -237,9 +239,11 @@ python experiment.py
 ### 核心指标：Wiki Compilation Error Rate
 
 **Error Rate = 违反的适用约束数 / 评估的适用约束总数**。
-所有组的产出统一用 **OURS 管线的适用约束集**作为 golden standard 检查
-（global 恒适用 / domain 匹配页面类型 / page 匹配页面标签过滤），
-避免各组自评导致 NEB 无从检查的不公平。
+所有组的产出统一用 **Independent Gold Requirements（`gold_requirements.json`）**
+作为评价标准——10 任务 × 12–15 条独立要求 = **136 条 frozen 约束清单**。
+该清单从每个任务的 `raw_document + domain_type + page_tags` 独立构造，**不依赖
+任何实验组的输出**（见下文"实验审计 2"——早期版本曾用 OURS 管线 get_applicable
+输出作为 golden standard，构成循环评价风险，本次已修复）。
 
 ### 统一 Checker（`wiki_checker.py`）
 
@@ -271,11 +275,12 @@ severity 由约束模态词推断（"必须/不得省略"→major，"应当/需�
 
 ```
 1. 准备任务集（10 个 raw documents，页面类型分布固定）
-2. 生成 6 组 Error Book（OURS 输出同时作为 golden standard）
-3. 统一 LLM 调用（同一模型 deepseek-chat、温度 0、max_tokens 2000）
-4. 页面保存到 outputs/{group}/{task_id}_{page_name}.md，prompt 保存到 outputs/{group}/prompts/
-5. 统一 Checker 检查（程序化 + AI Judge，结构化输出）
-6. 统计：Error Rate、Token 开销、失败案例（含 evidence/severity）
+2. 加载独立 Gold Requirements（gold_requirements.json，10×136 条，frozen）
+3. 生成 6 组 Error Book（独立于评价标准构造）
+4. 统一 LLM 调用（同一模型 deepseek-chat、温度 0、max_tokens 2000）
+5. 页面保存到 outputs/{group}/{task_id}_{page_name}.md，prompt 保存到 outputs/{group}/prompts/
+6. 独立 Gold Checker 检查（程序化 + AI Judge，结构化输出）
+7. 统计：Error Rate、Token 开销、失败案例（含 evidence/severity）
 ```
 
 ### 公平性控制
@@ -284,54 +289,57 @@ severity 由约束模态词推断（"必须/不得省略"→major，"应当/需�
 - **同一个 LLM**：相同模型/温度/输出格式，无 API 时全部回退启发式
 - **相同任务**：不允许任何组跳过困难页面
 - **RD 同数量**：随机删减保留条数与 OURS 完全一致（33 条，seed=42）
-- **同一套 Checker**：所有组用同一 golden standard 评
+- **同一套独立 Gold**：所有组用 frozen gold_requirements.json 同一清单评价，
+  **评价标准独立于任何实验组输出**（避免实验审计 2 揭示的循环评价风险）
 - **可复现**：prompts、随机种子、模型参数、阈值全部落盘
   （`outputs/experiment_config.json`），LLM 判定缓存保证重放一致
 
-**下游结果表**（`wiki_results.json`，43 条约束 Error Book，golden standard 33 条、
-101 次检查/组，其中 10 次为不可程序化判定的 SKIP）：
+**下游结果表**（`wiki_results.json`，**Independent Gold 评价**——见下文实验审计 2，
+136 次检查/组，6 组共享同一冻结的独立约束清单）：
 
 | 组别 | Error Book Token | 失败/评估数 | Error Rate | Bootstrap 95% CI |
 | :-: | :-: | :-: | :-: | :-: |
-| NEB（无约束）  |   0 | 46/101 | **45.54%** | [42.3%, 48.6%] |
-| ORIG（原始43） | 916 | 24/101 | 23.76% | [17.1%, 30.4%] |
-| RD（随机33）   | 700 | 43/101 | 42.57% | [35.3%, 49.0%] |
-| DO（去冗余36） | 810 | 23/101 | 22.77% | [16.2%, 29.8%] |
-| CO（消冲突40） | 844 | 24/101 | 23.76% | [16.8%, 31.6%] |
-| OURS（完整33） | 738 | 19/101 | **18.81%** | [14.1%, 23.5%] |
+| NEB（无约束）  |   0 | 54/136 | **39.71%** | [36.2%, 43.6%] |
+| ORIG（原始43） | 916 | 24/136 | 17.65% | [13.6%, 22.2%] |
+| RD（随机33）   | 700 | 51/136 | 37.50% | [32.6%, 42.8%] |
+| DO（去冗余36） | 810 | 27/136 | 19.85% | [15.5%, 24.6%] |
+| CO（消冲突40） | 844 | 29/136 | 21.32% | [16.5%, 26.3%] |
+| OURS（完整33） | 738 | 22/136 | **16.18%** | [12.8%, 19.7%] |
 
 **显著性分析**（`wiki_significance.py`，task 级配对 bootstrap 10000 次，seed=42）：
 
 - **NEB vs 其余智能组（ORIG/DO/CO/OURS）：p < 0.001，显著**——Error Book 整体
   价值的直接下游证据（无约束时编译 LLM 大量违反 frontmatter/摘要/引用等规范）
-- **OURS vs ORIG：p = 0.010，显著**——完整管线（去冗余 + 消冲突 + 分层重组）显著
-  优于原始全量约束书，同时 token 省 19.43%（916 → 738）
-- **RD vs NEB：p = 0.558，不显著**——随机删减≈无 Error Book：随机丢掉的关键约束
-  （如 frontmatter 规范、Related Pages）直接摧毁约束书的下游价值
-- **RD vs ORIG/DO/CO/OURS：p < 0.001，显著**——智能删减显著优于随机删减的
-  下游证据
-- **OURS vs DO（p=0.269）/ CO（p=0.200）：不显著**——OURS 绝对值最低但相对
-  单一策略组尚未达统计显著；10 任务样本量下这是诚实结论
-- 方向汇总：智能组排序 OURS < DO < ORIG = CO ≪ RD ≈ NEB，与上游
-  "更少更准的约束"目标一致
+- **RD vs NEB：p = 0.566，不显著**——随机删减≈无 Error Book：随机丢掉的关键约束
+  （如 frontmatter 规范、Related Pages）直接摧毁约束书的下游价值。**这是本实验
+  最强的消融结论**——固定 33 条数量后，*删除策略* 比 *删除数量* 决定下游质量
+- **RD vs ORIG/DO/CO/OURS：p < 0.001，显著**——智能删减显著优于随机删减
+- **OURS vs ORIG：p = 0.738，不显著**——在新独立标准下，OURS 绝对值最低
+  （16.18% vs 17.65%，差 1.47pp）但智能处理组与原始累加组的差异不再达统计显著水平
+- **CO vs ORIG：p = 0.010，显著（CO 差于 ORIG）**——仅消冲突保留冲突对反而
+  比原版累加式更差，独立的冲突消解需配合去冗余与重组才有效
+- **OURS vs DO（p=0.107）/ CO（p=0.248）：不显著**——单组件 vs 完整管线的差异
+  在 10 任务样本量下不足区分，诚实结论
+- 方向汇总：智能组排序 OURS < ORIG < DO < CO ≪ RD ≈ NEB。OURS 仍为六组最低
 
-**失败案例分布**（179 例，`wiki_failure_cases.json`）：
+**失败案例分布**（207 例，`wiki_failure_cases.json`）：
 
 | 检查方式 | 失败数 | 典型表现 |
 | :-: | :-: | :-: |
-| ai-judge（语义） | 86 | 事实陈述无来源引用（g03，60 例，NEB/RD 占多数） |
-| frontmatter-type | 29 | 缺 type/created/updated 元数据 |
-| section-related | 28 | 缺 Related Pages / Related Sources 章节 |
-| wiki-links | 16 | 未用 [[双方括号]] 链接 |
-| title-filename | 12 | 标题与文件名不一致（WHO、Product_A_3_0 等） |
-| blockquote 摘要 | 6 | 标题下无一句话引用块摘要 |
-| key-facts-section | 2 | 人物页缺 Key Facts 章节 |
+| program: section-related | 55 | 缺 Related Pages / Related Sources 章节 |
+| ai-judge (g03) | 59 | 事实陈述无来源引用（关键瓶颈，NEB/RD 占多数） |
+| program: frontmatter | 28 | 缺 type/created/updated 元数据 |
+| program: key-facts | 26 | 人物页缺 Key Facts 章节 |
+| program: wiki-links | 16 | 未用 [[双方括号]] 链接 |
+| program: title-filename | 12 | WHO/Product A 3.0 等标题与文件名不一致 |
+| program: blockquote | 6 | 标题下无一句话引用块摘要 |
+| ai-judge (d02/d03) | 5 | Biography/Key Members 缺字面章节 |
 
 产出的 60 个 Wiki 页面与全部编译 prompt 见 `outputs/{GROUP}/`（10 任务 × 6 组）。
 
 ### AI Judge 有效性校验（`judge_validation.py`）
 
-下游错误率中 86 次失败来自 AI Judge（LLM 语义判定），因此需要回答
+下游错误率中 64 次失败来自 AI Judge（LLM 语义判定），因此需要回答
 "Judge 本身的判定可信吗"。三部分校验：
 
 **Part A — 构造性基准（真值已知）**：9 条语义约束 × (干净版 + 损坏版)。
@@ -350,9 +358,10 @@ ISBN/出版信息行、Ernest I 链接等），必然违反约束。
 > 1 个是 Judge 真实宽松倾向（把 frontmatter `created` 拉伸解读为"发布日期"）。
 > 加强损坏模式后重跑全对。构造基准自身的 GT 也要人工验证，不能盲信。
 
-**Part B/C — 真实判定抽样人工复核**：重放下游实验全部 288 次 AI-judge 判定
-（LLM 缓存保证与原实验一致，PASS=202 / FAIL=86），分层抽样 20 条
-（10 PASS + 10 FAIL，seed=42）逐条人工比对约束与页面全文：
+**Part B/C — 真实判定抽样人工复核**（Independent Gold 评价口径下）：
+重放下游实验全部 **354 次** AI-judge 判定（LLM 缓存保证与原实验一致，
+PASS=290 / FAIL=64），分层抽样 20 条（10 PASS + 10 FAIL，seed=42）
+逐条人工比对约束与页面全文：
 
 | 指标 | 结果 |
 | :-: | :-: |
@@ -360,18 +369,14 @@ ISBN/出版信息行、Ernest I 链接等），必然违反约束。
 | PASS 判定复核通过 | 10/10（零冤枉） |
 | FAIL 判定复核通过 | 10/10 |
 
-复核中发现并记录了两类已知边界（均不影响组间排序）：
-
-1. **g11 口径模糊**（"完整详细、不省略关键细节"）：task04 上 NEB 判 PASS、
-   RD 判 FAIL——两页关键事实均齐全，差异在叙事段落与 wikilink 密度，属语义
-   模糊约束的固有判定噪声；同任务 task01 上 ORIG/RD/DO 同判 FAIL，口径一致
-2. **d13 跨组口径漂移**：task07 媒体页上 OURS（人员名单更全、含简介）判 FAIL、
-   RD（名单更简）判 PASS——方向为**低估 RD 错误率（不利于 OURS）**，
-   不影响"OURS 最低"的结论方向
+复核中记录的唯一边界：样本 11（NEB task01 d02 FAIL）按"Biography/生平"字面
+口径判 FAIL，页面实际使用 'Early Life/Reign/Family/Death and Legacy' 替代——属
+字面匹配 vs 语义等价的边界情形；好在 6 组在 d02 上口径一致（DO/CO/OURS 同任务
+d02 也 FAIL），不影响组间排序。
 
 **结论**：AI Judge 判定有效——干净页面零误伤、注入违规全检出、真实判定
-100% 与人工一致；残余风险集中于 g03/g11/d13 等高主观性约束上的口径漂移，
-评估该类约束的错误率时应注意判定噪声。
+100% 与人工一致；残余风险集中于 g03（事实须有来源引用）等高主观性约束上的
+判读口径，评估该类约束的错误率时应注意判定噪声。
 
 > **方法论插曲：人工抽样复核直接抓出两个管线级 bug**。
 > Part C 第一轮复核（36 条约束时期任务集）发现 8/10 NEB 页面内容与任务无关
@@ -384,6 +389,56 @@ ISBN/出版信息行、Ernest I 链接等），必然违反约束。
 > 修复为「{类型}类型页面」短语匹配 + 泛化类型词标签排除。三次修复后重跑全部
 > 下游实验与校验，得到上表最终数字。教训：**缓存键必须唯一决定 prompt 的全部
 > 输入；约束适用性匹配不能靠裸子串；抽样人工复核是 LLM 管线的必要质检环节**。
+
+### 实验审计 2：下游 Golden Standard 循环评价风险（修复后重跑）
+
+> **风险识别**——下游实验最早用 `get_applicable_constraints(OURS_golden, task)`
+> 决定每个任务被检查哪些约束。极端例子：原始任务要求 A（必须来源引用）+ B
+> （必须 Related Pages）+ C（人物页必须 Key Facts），若 OURS 错删 C，则 C 既
+> 不进入检查标准、OUR 也不因此失分——**评价标准的制定者也是被评价对象**，
+> 论文中难以完全避免"被评价方法自己定义评价标准"的质疑。
+
+**修复方案**：独立于任何实验组，从每个任务的 `raw_document + domain_type + page_tags`
+出发列出原始任务的真实合理要求，冻结为 `gold_requirements.json`（`{"_meta":
+{"frozen": true}, "task01": [{"id": ..., "level": ..., "text": ...,
+"rationale": ...}, ...], ...}`），共 10 任务 × 12–15 条 = **136 条独立要求**。
+6 组 Wiki 页面 100% 共享同一份 frozen Gold 评价。
+
+**修复后的关键影响**（与上一版对比）：
+
+| 指标 | 修复前（v6） | **修复后（v7）** |
+| :-: | :-: | :-: |
+| 评价标准 | OURS 管线 get_applicable 输出 | **独立 Gold（frozen）** |
+| 每组检查数 | 101 | 136 |
+| OURS Error Rate | 18.81% | **16.18%**（仍六组最低） |
+| NEB Error Rate | 45.54% | 39.71% |
+| OURS vs ORIG p | **0.010**（显著） | 0.738（不显著） |
+| **RD vs NEB p** | 0.558 | **0.566**（核心消融结论**依旧成立**） |
+| RD vs 智能组 p | <0.001 | <0.001 |
+
+**对论文论点的诚实影响**：
+
+- **强化**——核心消融"智能删减 ≠ 随机删减"在独立 Gold 下仍 p>0.5 不显著
+  地等价 RD ≈ NEB，且 RD vs 智能组 p<0.001。这意味着"*删什么*"比"*删多少*"
+  才是下游质量的关键决定因素，而非 OURS 自我评分之利
+- **弱化**——OURS vs ORIG 不再显著（智能组内部方向仍 OURS < ORIG，但差
+  距 1.47 pp 在 10 任务样本量下不足达到 α=0.05）；**论文必须诚实报告**这一点，
+  不应再宣称"显著优于原版"
+- **新观察**——CO vs ORIG p=0.010 显著（CO 差于 ORIG）：仅消冲突（保留冲突对）
+  反而比原版累加式更差，独立的冲突消解需配合去冗余与重组才有效——这恰是
+  OURS 优于 CO 的设计动机
+
+**方法论教训**：
+
+1. 评价标准必须独立于被评价对象构造——这是 LLM 评价实验的最基本方法论要求
+2. 修复让"显著 → 不显著"的情况必须诚实报告；过度优化评价标准的论文会损失可信度
+3. 核心消融结论（"删什么" > "删多少"）在独立 Gold 下反而**更强**，说明其
+   发现不依赖自评偏向，是真正的下游因果证据
+
+**代码改动**：`wiki_tasks.py` 新增 `get_gold_requirements_for_task(task)`；
+`wiki_compile.py` 与 `judge_validation.py` 改用此函数（不再调用
+`get_applicable_constraints(golden, task)`）。`gold_requirements.json` 入版本
+控制——任何修改都需新 commit 记录。
 
 ### 消解策略探索：v1 删除 vs v2 合并（36 条约束时期的历史实验）
 

@@ -162,9 +162,9 @@
     ]
   },
   "part_b_real_decision_replay": {
-    "total_ai_judge_decisions": 288,
-    "n_pass": 202,
-    "n_fail": 86,
+    "total_ai_judge_decisions": 354,
+    "n_pass": 290,
+    "n_fail": 64,
     "sample_size": 20,
     "sample_file": "judge_audit_sample.json"
   },
@@ -178,102 +178,102 @@
       {
         "sample_index": 0,
         "agree": true,
-        "note": "NEB task09 g11 PASS：页面含定义/基本信息/特性/相关项目/依赖/场景，信息完整，同意"
+        "note": "CO task03 p01 PASS：'生平简介'与'与查尔斯·巴贝奇的关系'部分均提及 Analytical Engine 工作贡献，evidence 完整，同意"
       },
       {
         "sample_index": 1,
         "agree": true,
-        "note": "ORIG task02 p13 PASS：[[Pierre Curie]] 出现于配偶字段、生平、成就、Related Pages，同意"
+        "note": "DO task01 p01 PASS：[[Ernest I]] 在 Key Facts、Biography、Family、Related Pages 多处出现，evidence 详尽，同意"
       },
       {
         "sample_index": 2,
         "agree": true,
-        "note": "ORIG task01 p03 PASS：Key Facts 与 Biography 均含死亡日期 May 16, 1379，同意"
+        "note": "CO task06 d04 PASS：'基本信息'和'关键事实'部分均明确标注 2010年7月16日 上映日期，同意"
       },
       {
         "sample_index": 3,
         "agree": true,
-        "note": "RD task10 d17 PASS：含 Q1-Q4 2024 关键里程碑表格，同意"
+        "note": "RD task06 d03 PASS：'制作人员'部分明确标注'导演：克里斯托弗·诺兰'，同意"
       },
       {
         "sample_index": 4,
         "agree": true,
-        "note": "DO task04 g11 PASS：概述/基本信息/产品/成员/组织结构/发展历程俱全，同意"
+        "note": "NEB task06 p01 PASS：基本信息含'导演：克里斯托弗·诺兰'，同意"
       },
       {
         "sample_index": 5,
         "agree": true,
-        "note": "NEB task04 g11 PASS：关键事实齐全且有发展概况叙述段，同意；附注：同任务 RD 判 FAIL 属边界情形（RD 页面为 6 组中最简略、无 wikilink 无叙述段），g11 本身语义模糊，可辩护"
+        "note": "RD task04 d03 PASS：'组织架构'->'主要成员'表格列出 Zhang Wei(CEO)/Li Ming(CTO)/Wang Fang(CFO)，evidence 具体，同意"
       },
       {
         "sample_index": 6,
         "agree": true,
-        "note": "CO task03 d02 PASS：Key Facts 明确列出出生与死亡日期，同意"
+        "note": "RD task03 p01 PASS：'生平概述'提及 '她与 [[Charles Babbage]] 合作，深入研究其提出的分析引擎'，evidence 完整，同意"
       },
       {
         "sample_index": 7,
         "agree": true,
-        "note": "DO task02 p13 PASS：[[Pierre Curie]] 多处出现，同意"
+        "note": "DO task10 p02 PASS：'关键里程碑'与'相关产品'部分均含 [[Product A 3.0]]，evidence 多处，同意"
       },
       {
         "sample_index": 8,
         "agree": true,
-        "note": "RD task10 d16 PASS：frontmatter 与正文均含项目状态与负责人，同意"
+        "note": "OURS task02 p01 PASS：Key Facts 含 'Nobel Prize in Physics (1903), Nobel Prize in Chemistry (1911)'，evidence 具体，同意"
       },
       {
         "sample_index": 9,
         "agree": true,
-        "note": "ORIG task02 d02 PASS：出生/死亡日期均在 Key Facts，同意"
+        "note": "DO task08 p02 PASS：'相关项目'和 'Related Pages' 均含 [[Smart Report Project]]，evidence 多处，同意"
       },
       {
         "sample_index": 10,
         "agree": true,
-        "note": "CO task08 g03 FAIL：事实陈述无内联引用，仅末尾 Related Sources 未对应到具体事实，严格口径一致，同意"
+        "note": "DO task01 g03 FAIL：所有事实陈述（生卒年份/头衔/父子关系）均无内联引用，仅末尾笼统 Related Sources，同意"
       },
       {
         "sample_index": 11,
         "agree": true,
-        "note": "RD task02 g03 FAIL：来源仅两条笼统条目且无内联对应，同意"
+        "note": "NEB task01 d02 FAIL：页面用 'Early Life'/'Reign'/'Family'/'Death and Legacy' 替代，缺字面 Biography/生平 标题；按 d02 字面严格口径一致性（DO/CO/OURS 同任务 d02 也 FAIL），同意"
       },
       {
         "sample_index": 12,
         "agree": true,
-        "note": "CO task09 g03 FAIL：大量事实陈述无内联引用，同意"
+        "note": "CO task01 g03 FAIL：所有事实陈述无内联引用，evidence 列举具体缺失项，同意"
       },
       {
         "sample_index": 13,
         "agree": true,
-        "note": "RD task07 g03 FAIL：全页无任何来源引用，同意"
+        "note": "OURS task02 g03 FAIL：Key Facts + Biography 多处事实（出生年份/诺贝尔奖年份/发现元素）均无内联引用，同意"
       },
       {
         "sample_index": 14,
         "agree": true,
-        "note": "RD task01 g11 FAIL：生平仅三句、无统治事件叙述，页面明显简略；口径一致（ORIG/DO 同任务 g11 亦 FAIL），同意"
+        "note": "NEB task03 g03 FAIL：全页事实（生卒年份/国籍/成就）均无来源，evidence 列举具体缺失项，同意"
       },
       {
         "sample_index": 15,
         "agree": true,
-        "note": "RD task01 g03 FAIL：全页无来源引用，同意"
+        "note": "DO task05 g03 FAIL：事实（1948年成立/日内瓦总部/34 名执行委员/六大区域办事处）均无引用，evidence 列举具体缺失项，同意"
       },
       {
         "sample_index": 16,
         "agree": true,
-        "note": "CO task04 g03 FAIL：末尾相关来源未与正文事实对应，同意"
+        "note": "DO task06 g03 FAIL：上映日期/演员/预算/票房/制作背景均无内联引用，仅末尾 Related Sources 但未对应具体事实，同意"
       },
       {
         "sample_index": 17,
         "agree": true,
-        "note": "NEB task05 g03 FAIL：全页无来源引用，同意"
+        "note": "CO task10 g03 FAIL：项目状态/负责人/里程碑/团队/相关产品均无引用，evidence 列举具体缺失项，同意"
       },
       {
         "sample_index": 18,
         "agree": true,
-        "note": "OURS task07 d13 FAIL：未列摄影师/剪辑/音乐等全体制作人员，按 d13 字面口径判定正确，同意；附注：同任务 RD 人员名单更简略却判 PASS，存在跨组口径不一致，方向为低估 RD 错误率（不利于 OURS），不影响组间排序结论"
+        "note": "NEB task06 g03 FAIL：上映日期/导演/演员/预算/票房/剧情均无内联引用，evidence 列举'8.36亿美元'等具体缺失，同意"
       },
       {
         "sample_index": 19,
         "agree": true,
-        "note": "NEB task10 g03 FAIL：全页无来源引用，同意"
+        "note": "CO task02 g03 FAIL：生卒年份/诺贝尔奖年份/科学成就均无内联引用，evidence 详尽，同意"
       }
     ]
   },

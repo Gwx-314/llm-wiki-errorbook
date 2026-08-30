@@ -1,0 +1,270 @@
+{
+  "_meta": {
+    "purpose": "Independent Gold Requirements——下游评价标准，独立于任何实验组输出构造",
+    "construction_method": [
+      "1. 从 wiki_tasks.py 每个任务的 raw_document + domain_type + page_tags 出发，",
+      "2. 列出该页面在 Wiki 风格下的'真实合理要求'——不参考 OURS/ORIG/DO/CO/RD 任何一组的 Error Book 输出，",
+      "3. 给每条要求打 level (global/domain/page) 标签便于下游 Checker 自动分流，",
+      "4. scope_rationale 记录该要求为什么是这一类任务的合理要求。"
+    ],
+    "frozen": true,
+    "num_tasks": 10,
+    "construction_date": "2026-08-30",
+    "rationale_summary": "避免循环评价：之前下游用 get_applicable_constraints(golden, task) 决定检查哪些约束，本质上是被评价对象（OURS）定义了评价标准。改用本文件作为冻结的、独立于任何实验组的检查清单。"
+  },
+
+  "task01": {
+    "page_title": "John V",
+    "domain_type": "人物",
+    "rationale": "该页是法国历史人物 Count of Armagnac。生卒年份、父子关系、关键时点都来自 raw document。",
+    "requirements": [
+      {"id": "g01", "level": "global", "text": "页面必须包含元数据 frontmatter（包括 type/created/updated 字段）",
+       "rationale": "所有 Wiki 页面统一格式"},
+      {"id": "g02", "level": "global", "text": "Wiki 链接必须使用双方括号格式（如 [[Ernest I]]）",
+       "rationale": "Wiki 内链规范"},
+      {"id": "g03", "level": "global", "text": "事实性陈述必须有来源引用（脚注或参考资料链接）",
+       "rationale": "人物页面存在大量历史事实，来源是必要可追溯性"},
+      {"id": "g04", "level": "global", "text": "标题必须与文件名一致（John V 即 John_V）",
+       "rationale": "Wiki 命名一致性"},
+      {"id": "g05", "level": "global", "text": "标题下应有一句话引用块摘要",
+       "rationale": "Wiki 摘要规范"},
+      {"id": "g06", "level": "global", "text": "页面应使用 Markdown 格式（含标题层级）",
+       "rationale": "Markdown 基础"},
+      {"id": "g07", "level": "global", "text": "页面必须包含 Related Pages 章节",
+       "rationale": "Wiki 关联性"},
+      {"id": "g08", "level": "global", "text": "页面必须包含 Related Sources 章节",
+       "rationale": "Wiki 可追溯性"},
+      {"id": "d01", "level": "domain", "text": "人物类型页面必须包含 Key Facts 章节（列出出生日期、死亡日期、国籍等关键事实）",
+       "rationale": "人物页核心要素"},
+      {"id": "d02", "level": "domain", "text": "人物类型页面应包含 Biography/生平 章节",
+       "rationale": "人物页核心要素"},
+      {"id": "p01", "level": "page", "text": "John V 页面必须链入其父 Ernest I 的 Wiki 页面",
+       "rationale": "raw_document 明确提及亲属关系，缺失则失信"},
+      {"id": "p02", "level": "page", "text": "页面应标注 John V 的生卒年份 1339-1379",
+       "rationale": "raw_document 首句事实"},
+      {"id": "p03", "level": "page", "text": "页面应提及 John V 1371 年继任 Count of Armagnac 的关键时点",
+       "rationale": "raw_document 核心事实"}
+    ]
+  },
+
+  "task02": {
+    "page_title": "Marie Curie",
+    "domain_type": "人物",
+    "rationale": "著名物理学家、化学家，raw document 含丰富事实：两诺贝尔奖、波兰裔法国、发现钋镭。",
+    "requirements": [
+      {"id": "g01", "level": "global", "text": "页面必须包含元数据 frontmatter（包括 type/created/updated 字段）"},
+      {"id": "g02", "level": "global", "text": "Wiki 链接必须使用双方括号格式"},
+      {"id": "g03", "level": "global", "text": "事实性陈述必须有来源引用"},
+      {"id": "g04", "level": "global", "text": "标题必须与文件名一致（Marie Curie 即 Marie_Curie）"},
+      {"id": "g05", "level": "global", "text": "标题下应有一句话引用块摘要"},
+      {"id": "g06", "level": "global", "text": "页面应使用 Markdown 格式"},
+      {"id": "g07", "level": "global", "text": "页面必须包含 Related Pages 章节"},
+      {"id": "g08", "level": "global", "text": "页面必须包含 Related Sources 章节"},
+      {"id": "d01", "level": "domain", "text": "人物类型页面必须包含 Key Facts 章节"},
+      {"id": "d02", "level": "domain", "text": "人物类型页面应包含 Biography 章节"},
+      {"id": "d03", "level": "domain", "text": "人物类型页面应标注国籍",
+       "rationale": "Marie Curie 是波兰裔法国，跨国籍是核心身份信息"},
+      {"id": "p01", "level": "page", "text": "页面应包含 1903 年诺贝尔物理学奖和 1911 年诺贝尔化学奖两项获奖事实",
+       "rationale": "raw_document 核心事实，缺失则失实"},
+      {"id": "p02", "level": "page", "text": "Marie Curie 页面应链入 Pierre Curie 丈夫页面",
+       "rationale": "raw_document 明确提及"}
+    ]
+  },
+
+  "task03": {
+    "page_title": "Ada Lovelace",
+    "domain_type": "人物",
+    "rationale": "英国数学家，raw document 强调她在 Babbage Analytical Engine 上的工作、首位程序员。",
+    "requirements": [
+      {"id": "g01", "level": "global", "text": "页面必须包含元数据 frontmatter"},
+      {"id": "g02", "level": "global", "text": "Wiki 链接必须使用双方括号格式"},
+      {"id": "g03", "level": "global", "text": "事实性陈述必须有来源引用"},
+      {"id": "g04", "level": "global", "text": "标题必须与文件名一致（Ada Lovelace 即 Ada_Lovelace）"},
+      {"id": "g05", "level": "global", "text": "标题下应有一句话引用块摘要"},
+      {"id": "g06", "level": "global", "text": "页面应使用 Markdown 格式"},
+      {"id": "g07", "level": "global", "text": "页面必须包含 Related Pages 章节"},
+      {"id": "g08", "level": "global", "text": "页面必须包含 Related Sources 章节"},
+      {"id": "d01", "level": "domain", "text": "人物类型页面必须包含 Key Facts 章节"},
+      {"id": "d02", "level": "domain", "text": "人物类型页面应包含 Biography 章节"},
+      {"id": "p01", "level": "page", "text": "页面应提及 Ada Lovelace 在 Charles Babbage Analytical Engine 上的工作贡献",
+       "rationale": "raw_document 核心事实"},
+      {"id": "p02", "level": "page", "text": "Ada Lovelace 页面应链入 Charles Babbage 页面",
+       "rationale": "raw_document 明确提及共同工作"}
+    ]
+  },
+
+  "task04": {
+    "page_title": "TechCorp",
+    "domain_type": "组织",
+    "rationale": "技术公司组织页。raw document 含成立日期、总部、核心高管、营收人数等。",
+    "requirements": [
+      {"id": "g01", "level": "global", "text": "页面必须包含元数据 frontmatter"},
+      {"id": "g02", "level": "global", "text": "Wiki 链接必须使用双方括号格式"},
+      {"id": "g03", "level": "global", "text": "事实性陈述必须有来源引用"},
+      {"id": "g04", "level": "global", "text": "标题必须与文件名一致（TechCorp 即 TechCorp）"},
+      {"id": "g05", "level": "global", "text": "标题下应有一句话引用块摘要"},
+      {"id": "g06", "level": "global", "text": "页面应使用 Markdown 格式"},
+      {"id": "g07", "level": "global", "text": "页面必须包含 Related Pages 章节"},
+      {"id": "g08", "level": "global", "text": "页面必须包含 Related Sources 章节"},
+      {"id": "d01", "level": "domain", "text": "组织类型页面必须包含 Key Facts 章节（成立时间、总部等）",
+       "rationale": "组织页核心要素"},
+      {"id": "d02", "level": "domain", "text": "组织类型页面应包含组织架构（Division/部门）章节"},
+      {"id": "d03", "level": "domain", "text": "组织类型页面应列出关键成员（CEO/CTO/CFO 等）"},
+      {"id": "p01", "level": "page", "text": "页面应包含成立日期 March 15, 2010 和深圳总部",
+       "rationale": "raw_document 核心事实"},
+      {"id": "p02", "level": "page", "text": "页面应提及创始人 Zhang Wei（CEO/Founder）",
+       "rationale": "raw_document 明确提及"}
+    ]
+  },
+
+  "task05": {
+    "page_title": "World Health Organization",
+    "domain_type": "组织",
+    "rationale": "联合国专门机构，文件丰富，raw document 含成立日期、总部、现任领导、架构。",
+    "requirements": [
+      {"id": "g01", "level": "global", "text": "页面必须包含元数据 frontmatter"},
+      {"id": "g02", "level": "global", "text": "Wiki 链接必须使用双方括号格式"},
+      {"id": "g03", "level": "global", "text": "事实性陈述必须有来源引用"},
+      {"id": "g04", "level": "global", "text": "标题必须与文件名一致"},
+      {"id": "g05", "level": "global", "text": "标题下应有一句话引用块摘要"},
+      {"id": "g06", "level": "global", "text": "页面应使用 Markdown 格式"},
+      {"id": "g07", "level": "global", "text": "页面必须包含 Related Pages 章节"},
+      {"id": "g08", "level": "global", "text": "页面必须包含 Related Sources 章节"},
+      {"id": "d01", "level": "domain", "text": "组织类型页面必须包含 Key Facts 章节"},
+      {"id": "d02", "level": "domain", "text": "组织类型页面应包含组织架构（治理机构）章节"},
+      {"id": "d03", "level": "domain", "text": "组织类型页面应列出关键成员（领导/执行委员会）"},
+      {"id": "p01", "level": "page", "text": "页面应包含成立日期 April 7, 1948 和日内瓦总部",
+       "rationale": "raw_document 核心事实"},
+      {"id": "p02", "level": "page", "text": "页面应链入 United Nations 关联页面",
+       "rationale": "raw_document 明确提及 WHO 是 UN 专门机构"}
+    ]
+  },
+
+  "task06": {
+    "page_title": "Inception",
+    "domain_type": "媒体",
+    "rationale": "电影页（电影子类型，非纪录片）。raw document 含导演、演员、上映日、制作方、票房。",
+    "requirements": [
+      {"id": "g01", "level": "global", "text": "页面必须包含元数据 frontmatter"},
+      {"id": "g02", "level": "global", "text": "Wiki 链接必须使用双方括号格式"},
+      {"id": "g03", "level": "global", "text": "事实性陈述必须有来源引用"},
+      {"id": "g04", "level": "global", "text": "标题必须与文件名一致（Inception 即 Inception）"},
+      {"id": "g05", "level": "global", "text": "标题下应有一句话引用块摘要"},
+      {"id": "g06", "level": "global", "text": "页面应使用 Markdown 格式"},
+      {"id": "g07", "level": "global", "text": "页面必须包含 Related Pages 章节"},
+      {"id": "g08", "level": "global", "text": "页面必须包含 Related Sources 章节"},
+      {"id": "d01", "level": "domain", "text": "媒体类型页面（电影/纪录片子类）应注明电影类型（科幻/动作/纪录片 等）",
+       "rationale": "媒体页类型是关键分类"},
+      {"id": "d02", "level": "domain", "text": "媒体类型页面应包含主要演员/Cast 列表"},
+      {"id": "d03", "level": "domain", "text": "媒体类型页面应标注导演姓名"},
+      {"id": "d04", "level": "domain", "text": "媒体类型页面应标注发行/首映日期"},
+      {"id": "d05", "level": "domain", "text": "媒体类型页面应列生产/出品方",
+       "rationale": "区别于'制作人员全体要求'的更细子类型——媒体页基本要素"},
+      {"id": "p01", "level": "page", "text": "Inception 页面应包含 Christopher Nolan 作为导演信息",
+       "rationale": "raw_document 核心事实"},
+      {"id": "p02", "level": "page", "text": "页面应注明 Inception 为 2010 年电影（非纪录片）",
+       "rationale": "raw_document 明确标注 'Not a documentary film'——区分纪录片例外"}
+    ]
+  },
+
+  "task07": {
+    "page_title": "The Social Dilemma",
+    "domain_type": "媒体",
+    "rationale": "纪录片页（电影子类型中的纪录片特例）。raw document 含导演、主演（含访谈者）、制作人、分销渠道。",
+    "requirements": [
+      {"id": "g01", "level": "global", "text": "页面必须包含元数据 frontmatter"},
+      {"id": "g02", "level": "global", "text": "Wiki 链接必须使用双方括号格式"},
+      {"id": "g03", "level": "global", "text": "事实性陈述必须有来源引用"},
+      {"id": "g04", "level": "global", "text": "标题必须与文件名一致（The Social Dilemma 即 The_Social_Dilemma）"},
+      {"id": "g05", "level": "global", "text": "标题下应有一句话引用块摘要"},
+      {"id": "g06", "level": "global", "text": "页面应使用 Markdown 格式"},
+      {"id": "g07", "level": "global", "text": "页面必须包含 Related Pages 章节"},
+      {"id": "g08", "level": "global", "text": "页面必须包含 Related Sources 章节"},
+      {"id": "d01", "level": "domain", "text": "媒体类型页面应注明电影类型（科幻/动作/纪录片 等）"},
+      {"id": "d02", "level": "domain", "text": "媒体类型页面应列出主要演员/Cast（含采访者）",
+       "rationale": "纪录片按 raw document 把 Tristan Harris 等受访者也列入 featuring"},
+      {"id": "d03", "level": "domain", "text": "媒体类型页面应标注导演姓名（纪录片导演信息可作为例外弱化）"},
+      {"id": "d04", "level": "domain", "text": "媒体类型页面应标注发行/首映日期"},
+      {"id": "d05", "level": "domain", "text": "媒体类型页面应列生产/出品方与分销渠道"},
+      {"id": "p01", "level": "page", "text": "页面应注明 The Social Dilemma 为 2020 年纪录片",
+       "rationale": "raw_document 核心分类"},
+      {"id": "p02", "level": "page", "text": "页面应包含 Jeff Orlowski 作为导演信息（尽管纪录片可作为例外弱化）",
+       "rationale": "raw_document 明确提及"}
+    ]
+  },
+
+  "task08": {
+    "page_title": "Product A 3.0",
+    "domain_type": "产品",
+    "rationale": "产品页。raw document 含版本号、发布日期、关键功能、依赖、关联项目。",
+    "requirements": [
+      {"id": "g01", "level": "global", "text": "页面必须包含元数据 frontmatter"},
+      {"id": "g02", "level": "global", "text": "Wiki 链接必须使用双方括号格式"},
+      {"id": "g03", "level": "global", "text": "事实性陈述必须有来源引用"},
+      {"id": "g04", "level": "global", "text": "标题必须与文件名一致（Product A 3.0 即 Product_A_3_0）"},
+      {"id": "g05", "level": "global", "text": "标题下应有一句话引用块摘要"},
+      {"id": "g06", "level": "global", "text": "页面应使用 Markdown 格式"},
+      {"id": "g07", "level": "global", "text": "页面必须包含 Related Pages 章节"},
+      {"id": "g08", "level": "global", "text": "页面必须包含 Related Sources 章节"},
+      {"id": "d01", "level": "domain", "text": "产品类型页面必须包含 Key Facts 章节（版本号、发布日期等）",
+       "rationale": "产品页核心要素"},
+      {"id": "d02", "level": "domain", "text": "产品类型页面应列出关键功能/Features 章节"},
+      {"id": "d03", "level": "domain", "text": "产品类型页面应标注版本号（如 '3.0'）"},
+      {"id": "d04", "level": "domain", "text": "产品类型页面应包含相关项目或依赖信息"},
+      {"id": "d05", "level": "domain", "text": "产品类型页面应包含文档来源链接",
+       "rationale": "产品可追溯性"},
+      {"id": "p01", "level": "page", "text": "页面应明确标注版本号 '3.0' 与发布日期 'June 15, 2024'",
+       "rationale": "raw_document 核心事实"},
+      {"id": "p02", "level": "page", "text": "页面应链入 Smart Report Project 关联项目页面",
+       "rationale": "raw_document 明确写明 'built on Product A 3.0'"}
+    ]
+  },
+
+  "task09": {
+    "page_title": "TensorFlow",
+    "domain_type": "产品",
+    "rationale": "产品页（开源软件）。raw document 含版本号、维护团队、相关项目、依赖、源码仓库。",
+    "requirements": [
+      {"id": "g01", "level": "global", "text": "页面必须包含元数据 frontmatter"},
+      {"id": "g02", "level": "global", "text": "Wiki 链接必须使用双方括号格式"},
+      {"id": "g03", "level": "global", "text": "事实性陈述必须有来源引用"},
+      {"id": "g04", "level": "global", "text": "标题必须与文件名一致"},
+      {"id": "g05", "level": "global", "text": "标题下应有一句话引用块摘要"},
+      {"id": "g06", "level": "global", "text": "页面应使用 Markdown 格式"},
+      {"id": "g07", "level": "global", "text": "页面必须包含 Related Pages 章节"},
+      {"id": "g08", "level": "global", "text": "页面必须包含 Related Sources 章节"},
+      {"id": "d01", "level": "domain", "text": "产品类型页面必须包含 Key Facts 章节"},
+      {"id": "d02", "level": "domain", "text": "产品类型页面应列出关键功能/Features 章节"},
+      {"id": "d03", "level": "domain", "text": "产品类型页面应标注版本号"},
+      {"id": "d04", "level": "domain", "text": "产品类型页面应包含相关项目或依赖信息"},
+      {"id": "p01", "level": "page", "text": "页面应包含最新稳定版本号（如 2.17.0）与维护团队 Google Brain",
+       "rationale": "raw_document 核心事实"},
+      {"id": "p02", "level": "page", "text": "页面应链入 Keras、TFX、JAX 等相关项目",
+       "rationale": "raw_document 明确列出"}
+    ]
+  },
+
+  "task10": {
+    "page_title": "Smart Report Project",
+    "domain_type": "项目",
+    "rationale": "项目页。raw document 含状态、负责人、关键里程碑、关联产品、团队。",
+    "requirements": [
+      {"id": "g01", "level": "global", "text": "页面必须包含元数据 frontmatter"},
+      {"id": "g02", "level": "global", "text": "Wiki 链接必须使用双方括号格式"},
+      {"id": "g03", "level": "global", "text": "事实性陈述必须有来源引用"},
+      {"id": "g04", "level": "global", "text": "标题必须与文件名一致"},
+      {"id": "g05", "level": "global", "text": "标题下应有一句话引用块摘要"},
+      {"id": "g06", "level": "global", "text": "页面应使用 Markdown 格式"},
+      {"id": "g07", "level": "global", "text": "页面必须包含 Related Pages 章节"},
+      {"id": "g08", "level": "global", "text": "页面必须包含 Related Sources 章节"},
+      {"id": "d01", "level": "domain", "text": "项目类型页面必须包含项目状态（如 'In progress'）与负责人",
+       "rationale": "项目页核心要素"},
+      {"id": "d02", "level": "domain", "text": "项目类型页面应列出关键里程碑（按时间分阶段）"},
+      {"id": "d03", "level": "domain", "text": "项目类型页面应包含团队成员列表"},
+      {"id": "p01", "level": "page", "text": "页面应标注项目当前阶段（Phase 2 In progress）和负责人 Li Ming (CTO)",
+       "rationale": "raw_document 核心事实"},
+      {"id": "p02", "level": "page", "text": "页面应链入关联产品 Product A 3.0",
+       "rationale": "raw_document 明确列关联产品"}
+    ]
+  }
+}

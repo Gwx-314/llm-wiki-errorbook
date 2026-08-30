@@ -1,6 +1,6 @@
 {
   "description": "Wiki 编译下游实验：6 组对比 × 10 任务",
-  "created_at": "2026-08-22T22:08:40.585677",
+  "created_at": "2026-08-30T17:48:41.204231",
   "llm_model": "deepseek-chat",
   "has_api": true,
   "random_seed": 42,
@@ -14,7 +14,7 @@
   ],
   "n_tasks": 10,
   "golden_constraint_count": 33,
-  "total_golden_checks": 111,
+  "total_golden_checks": 136,
   "dedup_sim_threshold": 0.6,
   "conflict_sim_low": 0.35,
   "conflict_sim_high": 0.9,

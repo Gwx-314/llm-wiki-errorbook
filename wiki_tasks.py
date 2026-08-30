@@ -225,6 +225,60 @@ def get_applicable_constraints(constraints, task):
     return applicable
 
 
+# ============================================================
+# Independent Gold Requirements（修复循环评价风险）
+# ============================================================
+# 实验审计 2 发现下游评价标准由 OURS 管线自输出决定，构成循环评价风险
+# （如果 OURS 错漏了一条重要约束，该约束就不会进入检查标准，Ours 也不会失分）。
+# 修复方案：每个任务的真实合理要求从 raw_document + domain_type + page_tags
+# 独立列出，冻结为 gold_requirements.json，6 组统一使用此清单作为评价标准。
+
+import os as _os
+_GOLD_PATH = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
+                           "gold_requirements.json")
+
+
+def _load_gold():
+    if not _os.path.exists(_GOLD_PATH):
+        raise FileNotFoundError(f"独立 Gold 文件不存在：{_GOLD_PATH}")
+    import json as _json
+    with open(_GOLD_PATH, encoding="utf-8") as _f:
+        return _json.load(_f)
+
+
+_GOLD_CACHE = None
+def get_gold_data(force_reload=False):
+    global _GOLD_CACHE
+    if _GOLD_CACHE is None or force_reload:
+        _GOLD_CACHE = _load_gold()
+    return _GOLD_CACHE
+
+
+def get_gold_requirements_for_task(task):
+    """
+    从 gold_requirements.json 取出该任务的独立约束清单。
+    返回 schema 与 get_applicable_constraints 一致：
+        [{'id': str, 'level': str, 'content': str}, ...]
+    供 check_page / check_constraint 直接消费，无需任何上游管线输出。
+    """
+    data = get_gold_data()
+    tid = task["task_id"]
+    block = data.get(tid)
+    if not block:
+        raise KeyError(
+            f"Gold 未定义任务 {tid} 的独立要求。请补 gold_requirements.json。"
+        )
+    return [
+        {
+            "id": r["id"],
+            "level": r["level"],
+            "content": r["text"],
+            "_source": "independent_gold",
+        }
+        for r in block["requirements"]
+    ]
+
+
 if __name__ == "__main__":
     import json
     print(f"共 {len(WIKI_TASKS)} 个 Wiki 编译任务:\n")

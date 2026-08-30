@@ -45,7 +45,7 @@ from experiment import (
     token_count,
 )
 from llm_utils import HAS_API, call_llm, _load_dotenv, _cached_llm, LLM_MODEL
-from wiki_tasks import WIKI_TASKS, get_applicable_constraints
+from wiki_tasks import WIKI_TASKS, get_applicable_constraints, get_gold_requirements_for_task
 from wiki_checker import check_page
 
 _load_dotenv()
@@ -177,13 +177,14 @@ def main():
         group_tokens[name] = token_count(error_books[name]) if error_books[name] else 0
 
     # 3. 为每个任务生成 golden 适用约束（所有组共用同一检查标准）
+    # 实验审计 2 修复：从"OURS 管线 get_applicable_constraints 输出"改为"独立 Gold"
     golden_applicable = {}
     for task in WIKI_TASKS:
-        golden_applicable[task["task_id"]] = get_applicable_constraints(golden_constraints, task)
+        golden_applicable[task["task_id"]] = get_gold_requirements_for_task(task)
 
-    print(f"\nGolden Standard: {len(golden_constraints)} 条约束")
+    print(f"\nIndependent Gold: 每个任务独立列出合计 {sum(len(v) for v in golden_applicable.values())} 条要求")
     total_golden_checks = sum(len(v) for v in golden_applicable.values())
-    print(f"Golden 检查总数（10 任务合计）: {total_golden_checks}")
+    print(f"Gold 检查总数（10 任务合计）: {total_golden_checks}")
 
     # 4. 遍历 10 任务 × 6 组
     all_results = {}

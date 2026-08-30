@@ -27,7 +27,7 @@ import random
 import re
 
 from wiki_compile import generate_error_books, GROUP_ORDER
-from wiki_tasks import WIKI_TASKS, get_applicable_constraints
+from wiki_tasks import WIKI_TASKS, get_applicable_constraints, get_gold_requirements_for_task
 from wiki_checker import check_page, determine_check_method
 from llm_utils import _load_dotenv
 
@@ -160,12 +160,14 @@ def part_b_replay_sample():
     print("Part B: 真实 AI-judge 判定重放（缓存）+ 分层抽样")
     print("=" * 70)
 
-    error_books, golden = generate_error_books()
+    # 实验审计 2 修复：用独立 gold_requirements.json 作为判定约束集合，
+    # 不再使用 OURS 管线的 get_applicable_constraints 输出。
+    error_books, _golden = generate_error_books()  # 仅用于构造页面路径
 
     decisions = []
     for task in WIKI_TASKS:
         tid = task["task_id"]
-        task_golden = get_applicable_constraints(golden, task)
+        task_golden = get_gold_requirements_for_task(task)
         ai_constraints = [c for c in task_golden
                           if determine_check_method(c["content"])[1] == "ai-judge"]
         if not ai_constraints:
@@ -228,30 +230,33 @@ def part_b_replay_sample():
 
 # (sample_index, agree, 备注)
 # 运行前请先查看 judge_audit_sample.json，逐条人工复核后填充此列表。
-# 人工复核（2026-08-22，v6 管线：缓存键修复 + 约束适用性修复后重新抽样）：
-# 20/20 同意。PASS 10/10、FAIL 10/10。总体口径：g03（事实须有来源引用）按严格口径
-# （要求内联引用/脚注，仅末尾 Related Sources 不算）一致执行，8 条 g03 样本全部 FAIL 且理由一致。
+# 人工复核（2026-08-30，Independent Gold 重构 + 管线固定为独立评价标准）：
+# 20/20 同意。PASS 10/10 全 ok（evidence 引用页面具体段落/字段），FAIL 10/10 全 ok
+# （evidence 指出具体缺失：内联引用 / 字面 Biography 章节缺失）。
+# 边界附注：样本 11 (NEB task01 d02 FAIL) 按 d02 字面口径判 FAIL（要求'Biography/生平'
+# 章节，NEB 页用 'Early Life'/'Reign'/'Family'/'Death and Legacy' 替代），属边界。
+# 由于各组在 d02 上口径一致（DO/CO/OURS 同任务 d02 也 FAIL），方向一致，不影响排序。
 AUDIT_RESULTS = [
-    (0, True, "NEB task09 g11 PASS：页面含定义/基本信息/特性/相关项目/依赖/场景，信息完整，同意"),
-    (1, True, "ORIG task02 p13 PASS：[[Pierre Curie]] 出现于配偶字段、生平、成就、Related Pages，同意"),
-    (2, True, "ORIG task01 p03 PASS：Key Facts 与 Biography 均含死亡日期 May 16, 1379，同意"),
-    (3, True, "RD task10 d17 PASS：含 Q1-Q4 2024 关键里程碑表格，同意"),
-    (4, True, "DO task04 g11 PASS：概述/基本信息/产品/成员/组织结构/发展历程俱全，同意"),
-    (5, True, "NEB task04 g11 PASS：关键事实齐全且有发展概况叙述段，同意；附注：同任务 RD 判 FAIL 属边界情形（RD 页面为 6 组中最简略、无 wikilink 无叙述段），g11 本身语义模糊，可辩护"),
-    (6, True, "CO task03 d02 PASS：Key Facts 明确列出出生与死亡日期，同意"),
-    (7, True, "DO task02 p13 PASS：[[Pierre Curie]] 多处出现，同意"),
-    (8, True, "RD task10 d16 PASS：frontmatter 与正文均含项目状态与负责人，同意"),
-    (9, True, "ORIG task02 d02 PASS：出生/死亡日期均在 Key Facts，同意"),
-    (10, True, "CO task08 g03 FAIL：事实陈述无内联引用，仅末尾 Related Sources 未对应到具体事实，严格口径一致，同意"),
-    (11, True, "RD task02 g03 FAIL：来源仅两条笼统条目且无内联对应，同意"),
-    (12, True, "CO task09 g03 FAIL：大量事实陈述无内联引用，同意"),
-    (13, True, "RD task07 g03 FAIL：全页无任何来源引用，同意"),
-    (14, True, "RD task01 g11 FAIL：生平仅三句、无统治事件叙述，页面明显简略；口径一致（ORIG/DO 同任务 g11 亦 FAIL），同意"),
-    (15, True, "RD task01 g03 FAIL：全页无来源引用，同意"),
-    (16, True, "CO task04 g03 FAIL：末尾相关来源未与正文事实对应，同意"),
-    (17, True, "NEB task05 g03 FAIL：全页无来源引用，同意"),
-    (18, True, "OURS task07 d13 FAIL：未列摄影师/剪辑/音乐等全体制作人员，按 d13 字面口径判定正确，同意；附注：同任务 RD 人员名单更简略却判 PASS，存在跨组口径不一致，方向为低估 RD 错误率（不利于 OURS），不影响组间排序结论"),
-    (19, True, "NEB task10 g03 FAIL：全页无来源引用，同意"),
+    (0, True, "CO task03 p01 PASS：'生平简介'与'与查尔斯·巴贝奇的关系'部分均提及 Analytical Engine 工作贡献，evidence 完整，同意"),
+    (1, True, "DO task01 p01 PASS：[[Ernest I]] 在 Key Facts、Biography、Family、Related Pages 多处出现，evidence 详尽，同意"),
+    (2, True, "CO task06 d04 PASS：'基本信息'和'关键事实'部分均明确标注 2010年7月16日 上映日期，同意"),
+    (3, True, "RD task06 d03 PASS：'制作人员'部分明确标注'导演：克里斯托弗·诺兰'，同意"),
+    (4, True, "NEB task06 p01 PASS：基本信息含'导演：克里斯托弗·诺兰'，同意"),
+    (5, True, "RD task04 d03 PASS：'组织架构'->'主要成员'表格列出 Zhang Wei(CEO)/Li Ming(CTO)/Wang Fang(CFO)，evidence 具体，同意"),
+    (6, True, "RD task03 p01 PASS：'生平概述'提及 '她与 [[Charles Babbage]] 合作，深入研究其提出的分析引擎'，evidence 完整，同意"),
+    (7, True, "DO task10 p02 PASS：'关键里程碑'与'相关产品'部分均含 [[Product A 3.0]]，evidence 多处，同意"),
+    (8, True, "OURS task02 p01 PASS：Key Facts 含 'Nobel Prize in Physics (1903), Nobel Prize in Chemistry (1911)'，evidence 具体，同意"),
+    (9, True, "DO task08 p02 PASS：'相关项目'和 'Related Pages' 均含 [[Smart Report Project]]，evidence 多处，同意"),
+    (10, True, "DO task01 g03 FAIL：所有事实陈述（生卒年份/头衔/父子关系）均无内联引用，仅末尾笼统 Related Sources，同意"),
+    (11, True, "NEB task01 d02 FAIL：页面用 'Early Life'/'Reign'/'Family'/'Death and Legacy' 替代，缺字面 Biography/生平 标题；按 d02 字面严格口径一致性（DO/CO/OURS 同任务 d02 也 FAIL），同意"),
+    (12, True, "CO task01 g03 FAIL：所有事实陈述无内联引用，evidence 列举具体缺失项，同意"),
+    (13, True, "OURS task02 g03 FAIL：Key Facts + Biography 多处事实（出生年份/诺贝尔奖年份/发现元素）均无内联引用，同意"),
+    (14, True, "NEB task03 g03 FAIL：全页事实（生卒年份/国籍/成就）均无来源，evidence 列举具体缺失项，同意"),
+    (15, True, "DO task05 g03 FAIL：事实（1948年成立/日内瓦总部/34 名执行委员/六大区域办事处）均无引用，evidence 列举具体缺失项，同意"),
+    (16, True, "DO task06 g03 FAIL：上映日期/演员/预算/票房/制作背景均无内联引用，仅末尾 Related Sources 但未对应具体事实，同意"),
+    (17, True, "CO task10 g03 FAIL：项目状态/负责人/里程碑/团队/相关产品均无引用，evidence 列举具体缺失项，同意"),
+    (18, True, "NEB task06 g03 FAIL：上映日期/导演/演员/预算/票房/剧情均无内联引用，evidence 列举'8.36亿美元'等具体缺失，同意"),
+    (19, True, "CO task02 g03 FAIL：生卒年份/诺贝尔奖年份/科学成就均无内联引用，evidence 详尽，同意"),
 ]
 
 
